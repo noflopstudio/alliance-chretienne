@@ -4630,8 +4630,109 @@ body.dark-mode .profile-modal-profile {
 }
 </style>
 
+
+<style id="alliance-profile-photo-auto-zoom">
+/* Animation automatique des photos des cartes de profils */
+.profile-card-image {
+    overflow: hidden;
+}
+
+.profile-card-image img.profile-card-photo {
+    animation: allianceProfilePhotoZoom 5s ease-in-out infinite alternate !important;
+    transform-origin: center center;
+    will-change: transform;
+}
+
+@keyframes allianceProfilePhotoZoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-card-image img.profile-card-photo {
+        animation: none !important;
+        will-change: auto;
+    }
+}
+</style>
+
+
+<style id="alliance-full-screen-layout">
+/* PAGE EN PLEINE LARGEUR : aucun conteneur central limité */
+.main-content {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 5rem 10px 90px !important;
+    box-sizing: border-box !important;
+}
+
+.main-content > .container,
+.main-content .container {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Publicités et contenu principal */
+.ads-section,
+.discover-section,
+.search-header,
+.countries-container,
+.discover-shortcuts,
+#profilesContainer {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+.discover-section {
+    margin: 16px 0 24px !important;
+}
+
+/* Profils : exploiter toute la largeur disponible */
+#profilesContainer.profile-grid {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)) !important;
+}
+
+/* Tablettes */
+@media (max-width: 900px) {
+    .main-content {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+}
+
+/* Téléphones */
+@media (max-width: 600px) {
+    .main-content {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 4.5rem 8px 2rem !important;
+    }
+
+    .discover-section {
+        margin: 12px 0 20px !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    #profilesContainer.profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+}
+</style>
+
 </head>
-<body>
 <body>
 
     <div id="installBanner">
