@@ -3024,42 +3024,33 @@ body.dark-mode .notification-unread-dot {
     }
 
     /* Modal */
-
     .profile-modal-overlay {
         padding:
             10px;
     }
-
     .profile-modal {
-
         max-height:
             94vh;
 
         border-radius:
             20px;
     }
-
     .profile-modal-gallery {
-
         height:
             270px;
-
         border-radius:
             20px 20px 0 0;
     }
-
     .profile-modal-identity {
 
         padding:
             14px 16px 0;
     }
-
     .profile-modal-name {
 
         font-size:
             22px;
     }
-
     .profile-info-box {
 
         margin:
@@ -3068,7 +3059,6 @@ body.dark-mode .notification-unread-dot {
         padding:
             14px;
     }
-
     .profile-info-box p,
     .profile-info-list div {
 
@@ -3100,10 +3090,8 @@ body.dark-mode .notification-unread-dot {
     /* PWA */
 
     #installBanner {
-
         width:
             calc(100% - 30px);
-
         max-width:
             450px;
 
@@ -3126,12 +3114,10 @@ body.dark-mode .notification-unread-dot {
             0.5rem
             2rem;
     }
-
     .discover-section {
         padding:
             1.4rem 0.7rem;
     }
-
     .search-header {
         padding:
             1rem;
@@ -3164,25 +3150,17 @@ body.dark-mode .notification-unread-dot {
     position: fixed !important;
     left: 50% !important;
     bottom: 16px !important;
-
     transform: translateX(-50%) !important;
 
     width: 225px;
     height: 60px;
-
     display: flex !important;
     align-items: center;
-
     gap: 9px;
-
     padding: 5px 7px 5px 5px;
-
     box-sizing: border-box;
-
     text-decoration: none !important;
-
     color: #ffffff !important;
-
     /* 💙💗 Fond bleu + rose */
     background:
         linear-gradient(
@@ -3190,9 +3168,7 @@ body.dark-mode .notification-unread-dot {
             rgba(37, 99, 235, 0.97),
             rgba(244, 63, 94, 0.94)
         );
-
     border: 1px solid rgba(255, 255, 255, 0.28);
-
     border-radius: 32px;
 
     box-shadow:
@@ -3201,29 +3177,20 @@ body.dark-mode .notification-unread-dot {
 
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-
     z-index: 99999 !important;
-
     opacity: 1 !important;
     visibility: visible !important;
-
     overflow: visible;
-
     transition:
         transform 0.3s ease,
         box-shadow 0.3s ease;
 }
 
 .floating-profile::before {
-
     content: "";
-
     position: absolute;
-
     inset: -2px;
-
     border-radius: 34px;
-
     background:
         linear-gradient(
             120deg,
@@ -3231,48 +3198,33 @@ body.dark-mode .notification-unread-dot {
             #f43f5e,
             #2563eb
         );
-
     background-size: 200% 200%;
-
     z-index: -1;
-
     opacity: 0.65;
-
     filter: blur(5px);
-
     animation: floatingProfileGlow 5s ease infinite;
 }
 
-
 @keyframes floatingProfileGlow {
-
     0% {
         background-position: 0% 50%;
         opacity: 0.45;
     }
-
     50% {
         background-position: 100% 50%;
         opacity: 0.75;
     }
-
     100% {
         background-position: 0% 50%;
         opacity: 0.45;
     }
 }
-
 .floating-profile-avatar {
-
     position: relative;
-
     width: 47px;
     height: 47px;
-
     min-width: 47px;
-
     border-radius: 50%;
-
     padding: 2px;
 
     background:
@@ -3283,73 +3235,50 @@ body.dark-mode .notification-unread-dot {
             #2563eb,
             #ffffff
         );
-
     background-size: 250% 250%;
-
     animation: avatarBorderAnimation 4s ease infinite;
-
     box-shadow:
         0 4px 15px rgba(0, 0, 0, 0.25);
 
     z-index: 2;
 }
 
-
 @keyframes avatarBorderAnimation {
-
     0% {
         background-position: 0% 50%;
     }
-
     50% {
         background-position: 100% 50%;
     }
-
     100% {
         background-position: 0% 50%;
     }
 }
 
 .floating-profile-avatar img {
-
     width: 100%;
     height: 100%;
-
     display: block;
-
     object-fit: cover;
-
     border-radius: 50%;
-
     background: #e5e7eb;
-
     border: 2px solid rgba(255, 255, 255, 0.95);
-
     box-sizing: border-box;
 }
 
 .floating-profile-status {
-
     position: absolute;
-
     right: -1px;
     bottom: 1px;
-
     width: 11px;
     height: 11px;
-
     border-radius: 50%;
-
     background: #22c55e;
-
     border: 2px solid #2563eb;
-
     box-shadow:
         0 0 0 2px rgba(34, 197, 94, 0.25);
-
     animation: onlinePulse 2s ease-in-out infinite;
 }
-
 
 @keyframes onlinePulse {
 
@@ -3364,7 +3293,6 @@ body.dark-mode .notification-unread-dot {
         box-shadow:
             0 0 0 5px rgba(34, 197, 94, 0.08);
     }
-
     100% {
         transform: scale(1);
         box-shadow:
@@ -3373,52 +3301,32 @@ body.dark-mode .notification-unread-dot {
 }
 
 .floating-profile-content {
-
     flex: 1;
-
     min-width: 0;
-
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
-
     gap: 3px;
 }
 
-
 .floating-profile-content strong {
-
     display: block;
-
     overflow: hidden;
-
     color: #ffffff !important;
-
     font-size: 13px;
-
     font-weight: 800;
-
     white-space: nowrap;
-
     text-overflow: ellipsis;
 
     text-shadow:
         0 1px 3px rgba(0, 0, 0, 0.20);
 }
 
-
 .floating-profile-content small {
-
     display: block;
-
     color: rgba(255, 255, 255, 0.82) !important;
-
     font-size: 9px;
-
     font-weight: 500;
-
     white-space: nowrap;
 }
 
@@ -3426,17 +3334,11 @@ body.dark-mode .notification-unread-dot {
 
     width: 31px;
     height: 31px;
-
     min-width: 31px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     border-radius: 50%;
-
     background: rgba(255, 255, 255, 0.18);
 
     color: #ffffff;
@@ -3460,9 +3362,7 @@ body.dark-mode .notification-unread-dot {
 
 
 .floating-profile:hover .floating-profile-arrow {
-
     transform: translateX(3px);
-
     background: rgba(255, 255, 255, 0.30);
 }
 
@@ -3495,18 +3395,15 @@ body.dark-mode .notification-unread-dot {
         min-width: 44px;
     }
 
-
     .floating-profile-content strong {
 
         font-size: 12px;
     }
 
-
     .floating-profile-content small {
 
         font-size: 8px;
     }
-
 
     .floating-profile-arrow {
 
@@ -3627,6 +3524,873 @@ body.dark-mode .notification-unread-dot {
 }
 
 </style>
+
+<style id="discover-shortcuts-style">
+.discover-shortcuts {
+    width: min(100%, 620px);
+    margin: 22px auto 38px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    background: #fff;
+    border: 1px solid rgba(225, 29, 72, 0.10);
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(190, 24, 93, 0.08);
+}
+
+.discover-shortcut {
+    position: relative;
+    min-width: 0;
+    min-height: 88px;
+    padding: 12px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #9f1239;
+    text-decoration: none;
+    border-radius: 16px;
+    background: #fff5f7;
+    transition: transform .22s ease, background .22s ease, box-shadow .22s ease;
+}
+
+.discover-shortcut:hover {
+    transform: translateY(-3px);
+    background: #ffe4eb;
+    box-shadow: 0 7px 18px rgba(225, 29, 72, .10);
+}
+
+.shortcut-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #fb315f, #be123c);
+    color: white;
+    font-size: 21px;
+    font-weight: 800;
+    box-shadow: 0 5px 12px rgba(190, 18, 60, .20);
+}
+
+.shortcut-label {
+    font-size: 12px;
+    font-weight: 750;
+    text-align: center;
+    line-height: 1.25;
+}
+
+.discover-shortcut .profile-views-menu-dot,
+.discover-shortcut .notification-menu-dot {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+}
+
+body.dark-mode .discover-shortcuts {
+    background: #1e293b;
+    border-color: rgba(251, 49, 95, .18);
+}
+
+body.dark-mode .discover-shortcut {
+    background: #293449;
+    color: #fecdd3;
+}
+
+body.dark-mode .discover-shortcut:hover {
+    background: #3b2636;
+}
+
+@media (max-width: 420px) {
+    .discover-shortcuts {
+        gap: 6px;
+        padding: 7px;
+        border-radius: 18px;
+    }
+
+    .discover-shortcut {
+        min-height: 82px;
+        padding: 9px 3px;
+    }
+
+    .shortcut-label {
+        font-size: 10px;
+    }
+
+    .shortcut-icon {
+        width: 35px;
+        height: 35px;
+    }
+}
+</style>
+
+
+<style>
+/* ALLIANCE FILTERS PREMIUM DESIGN */
+
+.search-header {
+    width: min(100%, 980px) !important;
+    margin: 0 auto 30px !important;
+    padding: 26px !important;
+    background: linear-gradient(145deg, #ffffff, #fff8fa) !important;
+    border: 1px solid rgba(225, 29, 72, .12) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 14px 40px rgba(159, 18, 57, .07) !important;
+}
+
+.search-header h3 {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin: 0 0 24px !important;
+    color: #881337 !important;
+    font-size: 1.25rem !important;
+    font-weight: 800 !important;
+}
+
+.search-header h3::before {
+    content: "☷";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    color: #e11d48;
+    background: #fff0f3;
+    border-radius: 14px;
+    font-size: 25px;
+}
+
+.search-filters {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-areas:
+        "gender age denomination"
+        "city faith faith"
+        "actions actions actions" !important;
+    gap: 20px 16px !important;
+}
+
+.search-filters .form-group:nth-child(1) { grid-area: gender; }
+.search-filters .form-group:nth-child(2) { grid-area: age; }
+.search-filters .form-group:nth-child(3) { grid-area: denomination; }
+.search-filters .form-group:nth-child(4) { grid-area: city; }
+.search-filters .form-group:nth-child(5) { grid-area: faith; }
+
+.search-filters .form-group {
+    min-width: 0;
+    margin: 0 !important;
+}
+
+.search-filters .form-group label {
+    display: block !important;
+    margin-bottom: 9px !important;
+    color: #881337 !important;
+    font-size: .82rem !important;
+    font-weight: 750 !important;
+    letter-spacing: .1px !important;
+    text-transform: none !important;
+}
+
+.search-filters input,
+.search-filters select {
+    width: 100% !important;
+    min-height: 49px !important;
+    padding: 0 14px !important;
+    color: #334155 !important;
+    background: #ffffff !important;
+    border: 1px solid #f1cbd5 !important;
+    border-radius: 13px !important;
+    font-size: .92rem !important;
+    outline: none !important;
+    box-shadow: 0 3px 10px rgba(159, 18, 57, .025) !important;
+    transition: border-color .2s ease, box-shadow .2s ease !important;
+}
+
+.search-filters input:focus,
+.search-filters select:focus {
+    border-color: #e11d48 !important;
+    box-shadow: 0 0 0 4px rgba(225, 29, 72, .10) !important;
+}
+
+.search-actions {
+    grid-area: actions;
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+    margin-top: 5px !important;
+}
+
+.search-actions button {
+    flex: 0 1 190px !important;
+    min-height: 49px !important;
+    padding: 0 20px !important;
+    border-radius: 13px !important;
+    font-size: .92rem !important;
+    font-weight: 750 !important;
+    cursor: pointer;
+}
+
+.search-actions .btn-search {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #e11d48, #be123c) !important;
+    border: none !important;
+    box-shadow: 0 7px 18px rgba(225, 29, 72, .20) !important;
+}
+
+.search-actions .btn-search:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 23px rgba(225, 29, 72, .27) !important;
+}
+
+.search-actions .btn-reset {
+    color: #be123c !important;
+    background: #fff0f3 !important;
+    border: 1px solid #f4c3cf !important;
+}
+
+.search-actions .btn-reset:hover {
+    background: #ffe4e9 !important;
+}
+
+body.dark-mode .search-header {
+    background: linear-gradient(145deg, #1e293b, #251d2b) !important;
+    border-color: rgba(251, 113, 133, .20) !important;
+}
+
+body.dark-mode .search-header h3,
+body.dark-mode .search-filters .form-group label {
+    color: #ffe4e9 !important;
+}
+
+body.dark-mode .search-filters input,
+body.dark-mode .search-filters select {
+    color: #f1f5f9 !important;
+    background: #293449 !important;
+    border-color: rgba(251, 113, 133, .22) !important;
+}
+
+body.dark-mode .search-actions .btn-reset {
+    color: #fecdd3 !important;
+    background: #3b2636 !important;
+    border-color: rgba(251, 113, 133, .25) !important;
+}
+
+@media (max-width: 650px) {
+    .search-header {
+        padding: 19px 15px !important;
+        border-radius: 20px !important;
+    }
+
+    .search-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-areas:
+            "gender age"
+            "denomination denomination"
+            "city city"
+            "faith faith"
+            "actions actions" !important;
+        gap: 16px 11px !important;
+    }
+
+    .search-actions {
+        flex-direction: column !important;
+    }
+
+    .search-actions button {
+        flex: 1 1 auto !important;
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .search-filters {
+        grid-template-columns: 1fr !important;
+        grid-template-areas:
+            "gender"
+            "age"
+            "denomination"
+            "city"
+            "faith"
+            "actions" !important;
+    }
+}
+</style>
+
+<style>
+/* ALLIANCE WORLD PREMIUM DESIGN */
+
+.discover-section {
+    position: relative !important;
+    width: min(100%, 1100px) !important;
+    margin: 28px auto 36px !important;
+    padding: 42px 30px !important;
+    overflow: hidden !important;
+    text-align: center !important;
+    background: linear-gradient(145deg, #ffffff 0%, #fff5f7 100%) !important;
+    border: 1px solid rgba(225, 29, 72, .13) !important;
+    border-radius: 28px !important;
+    box-shadow: 0 16px 45px rgba(159, 18, 57, .07) !important;
+}
+
+.discover-section::before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    right: -80px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(251, 113, 133, .12), transparent 70%);
+    pointer-events: none;
+}
+
+.discover-section::after {
+    content: "";
+    position: absolute;
+    bottom: -130px;
+    left: -90px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(225, 29, 72, .07), transparent 70%);
+    pointer-events: none;
+}
+
+.discover-header,
+.countries-container {
+    position: relative;
+    z-index: 1;
+}
+
+.discover-header {
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.discover-badge {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px !important;
+    padding: 9px 17px !important;
+    color: #be123c !important;
+    background: #fff0f3 !important;
+    border: 1px solid #fecdd3 !important;
+    border-radius: 999px !important;
+    font-size: .78rem !important;
+    font-weight: 800 !important;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.discover-badge::before {
+    content: "🌍";
+    font-size: 17px;
+}
+
+.discover-title {
+    margin: 0 auto 18px !important;
+    color: #881337 !important;
+    font-size: clamp(1.8rem, 4vw, 2.7rem) !important;
+    font-weight: 850 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -1px;
+}
+
+.discover-title span {
+    background: none !important;
+    -webkit-text-fill-color: initial !important;
+    color: #881337 !important;
+}
+
+.discover-title .highlight-text {
+    background: linear-gradient(110deg, #e11d48, #be123c) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+.discover-subtitle {
+    max-width: 720px !important;
+    margin: 0 auto 30px !important;
+    color: #64748b !important;
+    font-size: .98rem !important;
+    line-height: 1.85 !important;
+}
+
+.countries-container {
+    width: min(100%, 900px) !important;
+    margin: 0 auto !important;
+    padding: 22px 18px 18px !important;
+    background: rgba(255, 255, 255, .88) !important;
+    border: 1px solid rgba(225, 29, 72, .12) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 9px 28px rgba(159, 18, 57, .055) !important;
+}
+
+.countries-title {
+    gap: 13px !important;
+    margin-bottom: 22px !important;
+    color: #be123c !important;
+}
+
+.countries-title .line {
+    max-width: 110px !important;
+    height: 2px !important;
+    background: linear-gradient(90deg, transparent, #fda4af) !important;
+}
+
+.countries-title .line:last-child {
+    background: linear-gradient(90deg, #fda4af, transparent) !important;
+}
+
+.countries-title strong {
+    color: #9f1239 !important;
+    font-size: .82rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.1px !important;
+}
+
+.globe-icon {
+    font-size: 25px !important;
+    animation: globeSpin 18s linear infinite !important;
+}
+
+.countries-scroll-wrapper {
+    padding: 8px 0 12px !important;
+}
+
+.flag-track {
+    gap: 12px !important;
+    animation: scrollFlags 30s linear infinite !important;
+}
+
+.country-item {
+    min-width: 125px !important;
+    min-height: 55px;
+    flex-direction: row !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    padding: 10px 14px !important;
+    color: #334155 !important;
+    background: #fff7f8 !important;
+    border: 1px solid #fbcbd5 !important;
+    border-radius: 14px !important;
+    font-size: 1.45rem !important;
+    box-shadow: 0 3px 10px rgba(159, 18, 57, .035);
+    transition: background .2s ease, transform .2s ease;
+}
+
+.country-item:hover {
+    background: #ffe9ee !important;
+    transform: translateY(-3px);
+}
+
+.country-item small {
+    color: #9f1239 !important;
+    font-size: .78rem !important;
+    font-weight: 750 !important;
+    white-space: nowrap;
+}
+
+.countries-more {
+    margin: 20px 0 0 !important;
+    color: #be123c !important;
+    font-size: .88rem !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+}
+
+body.dark-mode .discover-section {
+    background: linear-gradient(145deg, #1e293b, #291d2b) !important;
+    border-color: rgba(251, 113, 133, .20) !important;
+}
+
+body.dark-mode .discover-title,
+body.dark-mode .discover-title span {
+    color: #ffe4e9 !important;
+}
+
+body.dark-mode .discover-title .highlight-text {
+    background: linear-gradient(110deg, #fb7185, #fda4af) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+body.dark-mode .discover-subtitle {
+    color: #cbd5e1 !important;
+}
+
+body.dark-mode .countries-container {
+    background: rgba(15, 23, 42, .72) !important;
+    border-color: rgba(251, 113, 133, .18) !important;
+}
+
+body.dark-mode .countries-title strong,
+body.dark-mode .countries-more {
+    color: #fda4af !important;
+}
+
+body.dark-mode .country-item {
+    color: #f1f5f9 !important;
+    background: #293449 !important;
+    border-color: rgba(251, 113, 133, .20) !important;
+}
+
+body.dark-mode .country-item small {
+    color: #fecdd3 !important;
+}
+
+@media (max-width: 600px) {
+    .discover-section {
+        margin: 20px 0 28px !important;
+        padding: 30px 14px !important;
+        border-radius: 22px !important;
+    }
+
+    .discover-badge {
+        margin-bottom: 16px !important;
+        padding: 8px 13px !important;
+        font-size: .69rem !important;
+    }
+
+    .discover-title {
+        font-size: 1.65rem !important;
+        line-height: 1.3 !important;
+        letter-spacing: -.5px;
+    }
+
+    .discover-subtitle {
+        margin-bottom: 23px !important;
+        padding: 0 5px;
+        font-size: .88rem !important;
+        line-height: 1.75 !important;
+    }
+
+    .countries-container {
+        padding: 17px 9px 14px !important;
+        border-radius: 18px !important;
+    }
+
+    .countries-title {
+        gap: 8px !important;
+        margin-bottom: 15px !important;
+    }
+
+    .countries-title .line {
+        max-width: 38px !important;
+    }
+
+    .countries-title strong {
+        font-size: .68rem !important;
+        letter-spacing: .6px !important;
+    }
+
+    .country-item {
+        min-width: 112px !important;
+        min-height: 48px;
+        padding: 8px 11px !important;
+        font-size: 1.25rem !important;
+    }
+
+    .country-item small {
+        font-size: .72rem !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .globe-icon,
+    .flag-track {
+        animation: none !important;
+    }
+}
+
+
+/* ALLIANCE PROFILE PREMIUM V2 */
+
+/* Identité du membre */
+.profile-modal-identity {
+    padding: 22px 24px 10px;
+}
+
+.profile-modal-name {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.profile-modal-name h2 {
+    margin: 0;
+    color: #881337;
+    font-size: 25px;
+    font-weight: 850;
+    letter-spacing: -0.7px;
+}
+
+.profile-modal-location {
+    display: inline-flex;
+    align-items: center;
+    margin: 9px 0 0;
+    padding: 7px 12px;
+    border: 1px solid #ffe0e7;
+    border-radius: 30px;
+    background: #fff5f7;
+    color: #9f1239;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* Blocs d'informations */
+.profile-info-box {
+    margin: 16px 22px 0;
+    padding: 19px;
+    border: 1px solid #f3dce3;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #ffffff, #fff8fa);
+    box-shadow: 0 5px 18px rgba(136, 19, 55, 0.045);
+}
+
+.profile-info-box h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 15px;
+    color: #9f1239;
+    font-size: 15px;
+    font-weight: 850;
+}
+
+/* Informations spirituelles */
+.spiritual-box {
+    border-color: #f5d5df;
+    background: linear-gradient(145deg, #fff7f9, #ffffff);
+}
+
+.spiritual-box h3 {
+    color: #be123c;
+}
+
+.profile-info-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.profile-info-list > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #f4e3e8;
+    border-radius: 13px;
+    background: #ffffff;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.profile-info-list strong {
+    color: #9f1239;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .45px;
+}
+
+/* Verset : pleine largeur et mise en valeur */
+.profile-info-list > div:has(strong) {
+    transition: border-color .2s ease, transform .2s ease;
+}
+
+.profile-info-list > div:has(strong):last-child {
+    /* Les informations restent dans leur ordre dynamique */
+}
+
+.profile-info-list > div:has(strong):has(span) {
+    min-height: 70px;
+}
+
+/* À propos */
+.about-box {
+    border-color: #f1dce2;
+    background: #fffafb;
+}
+
+.about-box h3 {
+    color: #9f1239;
+}
+
+.profile-info-box p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* Recherche du partenaire */
+.looking-box {
+    border-color: #f5d0dc;
+    background: linear-gradient(145deg, #fff3f6, #ffffff);
+}
+
+.looking-box h3 {
+    color: #be123c;
+}
+
+/* Actions */
+.profile-modal-actions {
+    display: flex;
+    gap: 10px;
+    padding: 20px 22px 24px;
+}
+
+.profile-modal-actions button {
+    min-height: 48px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(136, 19, 55, .07);
+}
+
+.profile-modal-like {
+    background: #fff0f3;
+    color: #be123c;
+    border-color: #fecdd8 !important;
+}
+
+.profile-modal-like:hover {
+    background: #ffe1e8;
+}
+
+.profile-modal-message {
+    background: linear-gradient(135deg, #e11d48, #9f1239);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(190, 18, 60, .2);
+}
+
+.profile-modal-message:hover {
+    background: linear-gradient(135deg, #be123c, #881337);
+}
+
+.profile-modal-profile {
+    background: #ffffff;
+    color: #9f1239;
+    border-color: #f3cbd7 !important;
+}
+
+.profile-modal-profile:hover {
+    background: #fff5f7;
+}
+
+/* Mode sombre */
+body.dark-mode .profile-modal-name h2 {
+    color: #fda4af;
+}
+
+body.dark-mode .profile-modal-location {
+    background: #3b1726;
+    border-color: #713047;
+    color: #fecdd3;
+}
+
+body.dark-mode .profile-info-box,
+body.dark-mode .spiritual-box,
+body.dark-mode .about-box,
+body.dark-mode .looking-box {
+    background: #1e293b;
+    border-color: #475569;
+}
+
+body.dark-mode .profile-info-box h3,
+body.dark-mode .spiritual-box h3,
+body.dark-mode .about-box h3,
+body.dark-mode .looking-box h3 {
+    color: #fda4af;
+}
+
+body.dark-mode .profile-info-list > div {
+    background: #172033;
+    border-color: #475569;
+    color: #cbd5e1;
+}
+
+body.dark-mode .profile-info-list strong {
+    color: #fda4af;
+}
+
+body.dark-mode .profile-info-box p {
+    color: #cbd5e1;
+}
+
+body.dark-mode .profile-modal-profile {
+    background: #273449;
+    border-color: #475569 !important;
+    color: #fecdd3;
+}
+
+/* Adaptation mobile */
+@media (max-width: 480px) {
+    .profile-modal-identity {
+        padding: 18px 16px 8px;
+    }
+
+    .profile-modal-name h2 {
+        font-size: 22px;
+    }
+
+    .profile-info-box {
+        margin: 13px 13px 0;
+        padding: 15px;
+        border-radius: 16px;
+    }
+
+    .profile-info-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .profile-info-list > div {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .profile-info-list strong {
+        font-size: 10px;
+    }
+
+    .profile-modal-actions {
+        gap: 7px;
+        padding: 17px 13px 20px;
+    }
+
+    .profile-modal-actions button {
+        min-height: 44px;
+        padding: 8px 5px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 350px) {
+    .profile-info-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+</style>
+
 </head>
 <body>
 <body>
@@ -3636,7 +4400,7 @@ body.dark-mode .notification-unread-dot {
         <button id="installButton">Installer</button>
     </div>
 
-   
+
 <div class="animated-bg">
 
     <div class="floating-shape"></div>
@@ -3686,23 +4450,7 @@ body.dark-mode .notification-unread-dot {
         <span data-i18n="search.messages">Messages</span>
         <span id="messageMenuDot" class="message-menu-dot"></span>
     </a>
-
-    <a href="membre-favoris.html">
-        <span data-i18n="search.favorites">Mes favoris</span>
-    </a>
-
-
-    <a href="membre-visites.html" id="profileViewsMenuLink">
-        <span>Mes visiteurs</span>
-        <span id="profileViewsMenuDot" class="profile-views-menu-dot"></span>
-    </a>
-
-    <a href="membre-notifications.html" id="notificationsMenuLink">
-        <span data-i18n="search.notifications">Notifications</span>
-        <span id="notificationMenuDot" class="notification-menu-dot"></span>
-    </a>
-
-    <a href="membre-certification.html">
+<a href="membre-certification.html">
         <span data-i18n="search.certification">Demande de certification</span>
     </a>
 
@@ -4006,6 +4754,29 @@ body.dark-mode .notification-unread-dot {
     id="profilesContainer"
     class="profile-grid">
 </div>
+
+<!-- Raccourcis de navigation sous les profils -->
+<nav class="discover-shortcuts" aria-label="Navigation des membres">
+
+    <a href="membre-favoris.html" class="discover-shortcut">
+        <span class="shortcut-icon">♥</span>
+        <span class="shortcut-label" data-i18n="search.favorites">Mes favoris</span>
+    </a>
+
+    <a href="membre-visites.html" id="profileViewsMenuLink" class="discover-shortcut">
+        <span class="shortcut-icon">◉</span>
+        <span class="shortcut-label">Mes visiteurs</span>
+        <span id="profileViewsMenuDot" class="profile-views-menu-dot"></span>
+    </a>
+
+    <a href="membre-notifications.html" id="notificationsMenuLink" class="discover-shortcut">
+        <span class="shortcut-icon">♧</span>
+        <span class="shortcut-label" data-i18n="search.notifications">Notifications</span>
+        <span id="notificationMenuDot" class="notification-menu-dot"></span>
+    </a>
+
+</nav>
+
 <div
     id="noResultsContainer"
     class="no-results"

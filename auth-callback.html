@@ -3,164 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Connexion - Alliance Chrétienne</title>
-
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-config.js"></script>
 </head>
-
 <body>
-
-    <div style="
-        min-height:100vh;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        font-family:Arial,sans-serif;
-        text-align:center;
-    ">
-
+    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;text-align:center;">
         <div>
-
             <div style="font-size:45px;">✝️</div>
-
             <h2>Connexion en cours...</h2>
-
-            <p id="message">
-                Vérification de votre compte...
-            </p>
-
+            <p id="message">Vérification de votre compte...</p>
         </div>
-
     </div>
 
-
     <script>
+    async function checkUserRole() {
+        const message = document.getElementById('message');
 
-        async function checkUserRole() {
+        try {
+            const { data: { user }, error } =
+                await window.supabaseClient.auth.getUser();
 
-            try {
+            if (error || !user) {
+                window.location.href = 'login.html';
+                return;
+            }
 
-                console.log('🔐 Vérification du compte...');
+            const { data: profile, error: profileError } =
+                await window.supabaseClient
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', user.id)
+                    .maybeSingle();
 
-                const {
-                    data: {
-                        user
-                    },
-                    error
-                } =
-                    await window.supabaseClient
-                        .auth
-                        .getUser();
+            if (profileError || !profile) {
+                console.error('Erreur profil :', profileError);
+                message.textContent =
+                    'Impossible de récupérer votre profil. Contactez le support.';
+                return;
+            }
 
+            if (profile.is_admin === true) {
+                message.textContent = 'Bienvenue administrateur...';
+                setTimeout(() => {
+                    window.location.href = 'admin-dashboard.html';
+                }, 500);
+                return;
+            }
 
-                if (error || !user) {
+            const requiredFields = [
+                'first_name',
+                'birth_date',
+                'gender',
+                'city',
+                'country',
+                'denomination',
+                'church_frequency',
+                'faith_engagement',
+                'bio',
+                'looking_for',
+                'search_gender'
+            ];
 
-                    console.error(
-                        '❌ Aucun utilisateur:',
-                        error
-                    );
+            const missingFields = requiredFields.some(field =>
+                !profile[field] ||
+                String(profile[field]).trim() === ''
+            );
 
-                    window.location.href =
-                        'login.html';
+            const birthDate = new Date(profile.birth_date);
+            const today = new Date();
 
-                    return;
-                }
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
 
+            if (
+                monthDiff < 0 ||
+                (monthDiff === 0 && today.getDate() < birthDate.getDate())
+            ) {
+                age--;
+            }
 
-                console.log(
-                    '👤 Utilisateur connecté:',
-                    user.id
-                );
+            const validBirthDate =
+                profile.birth_date &&
+                !Number.isNaN(birthDate.getTime()) &&
+                age >= 18;
 
+            const validPreferences =
+                Number.isFinite(Number(profile.search_min_age)) &&
+                Number.isFinite(Number(profile.search_max_age)) &&
+                Number.isFinite(Number(profile.search_distance)) &&
+                Number(profile.search_min_age) >= 18 &&
+                Number(profile.search_min_age) < Number(profile.search_max_age) &&
+                Number(profile.search_distance) > 0;
 
-                // Vérifier le rôle dans profiles
-                const {
-                    data: profile,
-                    error: profileError
-                } =
-                    await window.supabaseClient
-                        .from('profiles')
-                        .select('is_admin')
-                        .eq('id', user.id)
-                        .single();
+            const isComplete =
+                !missingFields &&
+                validBirthDate &&
+                validPreferences;
 
-
-                if (profileError) {
-
-                    console.error(
-                        '❌ Erreur profil:',
-                        profileError
-                    );
-
-                    document.getElementById(
-                        'message'
-                    ).textContent =
-                        'Impossible de vérifier votre compte.';
-
-                    return;
-                }
-
-
-                // ADMIN
-                if (profile?.is_admin === true) {
-
-                    console.log(
-                        '👑 ADMIN détecté'
-                    );
-
-                    document.getElementById(
-                        'message'
-                    ).textContent =
-                        '👑 Bienvenue administrateur...';
-
-                    setTimeout(() => {
-
-                        window.location.href =
-                            'admin-dashboard.html';
-
-                    }, 500);
-
-
-                    return;
-                }
-
-
-                // MEMBRE
-                console.log(
-                    '👤 MEMBRE détecté'
-                );
-
-                document.getElementById(
-                    'message'
-                ).textContent =
-                    'Bienvenue sur Alliance Chrétienne...';
+            if (!isComplete) {
+                message.textContent =
+                    'Quelques informations sont nécessaires pour finaliser votre profil...';
 
                 setTimeout(() => {
-
-                    window.location.href =
-                        'search.html';
-
+                    window.location.href = 'register.html?complete=google';
                 }, 500);
 
-
-            } catch (error) {
-
-                console.error(
-                    '❌ Erreur générale:',
-                    error
-                );
-
-                window.location.href =
-                    'login.html';
+                return;
             }
+
+            message.textContent = 'Bienvenue sur Alliance Chrétienne...';
+
+            setTimeout(() => {
+                window.location.href = 'search.html';
+            }, 500);
+
+        } catch (error) {
+            console.error('Erreur générale :', error);
+            message.textContent =
+                'Une erreur est survenue. Veuillez réessayer.';
         }
+    }
 
-
-        checkUserRole();
-
+    checkUserRole();
     </script>
-
 </body>
 </html>

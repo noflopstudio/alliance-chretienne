@@ -624,7 +624,7 @@ function displayProfile(profile) {
                 color: var(--dark-color);
                 margin: 0;
             ">
-                ${profile.first_name}, ${age} ans
+                ${profile.first_name}
             </h2>
 
             ${

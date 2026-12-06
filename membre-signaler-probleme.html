@@ -401,17 +401,69 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.5rem;
-        background:
-            linear-gradient(
-                135deg,
-                var(--accent-pink),
-                #ec4899
-            );
-        color: white;
-        box-shadow:
-            0 6px 15px
-            rgba(244, 63, 94, 0.25);
+        background: transparent;
+        color: var(--accent-pink);
+        box-shadow: none;
+    }
+
+    .help-icon svg {
+        width: 27px;
+        height: 27px;
+        display: block;
+    }
+
+    .confidential-title {
+        display: flex !important;
+        align-items: center;
+        gap: 0.55rem;
+    }
+
+    .confidential-title svg {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+    }
+
+    .report-form-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+    }
+
+    .report-form-title svg {
+        width: 25px;
+        height: 25px;
+        flex-shrink: 0;
+        color: var(--accent-pink);
+    }
+
+    .btn-submit {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+    }
+
+    .btn-submit svg {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+    }
+
+    .report-footer-help {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+    }
+
+    .report-footer-help svg {
+        width: 17px;
+        height: 17px;
+        color: var(--accent-pink);
+        flex-shrink: 0;
+    }
     }
 
     .help-card h3 {
@@ -917,8 +969,11 @@
 
             <div class="help-card">
 
-                <div class="help-icon">
-                    🛠️
+                <div class="help-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m14.7 6.3 3 3M5 19l4.2-1 9.5-9.5a2.1 2.1 0 0 0-3-3L6.2 15 5 19Z"/>
+                        <path d="m13 8 3 3"/>
+                    </svg>
                 </div>
 
                 <div>
@@ -939,8 +994,11 @@
 
             <div class="help-card">
 
-                <div class="help-icon">
-                    🛡️
+                <div class="help-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
                 </div>
 
                 <div>
@@ -962,8 +1020,11 @@
 
             <div class="help-card">
 
-                <div class="help-icon">
-                    💬
+                <div class="help-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/>
+                        <path d="M8 12h8M8 9h5"/>
+                    </svg>
                 </div>
 
                 <div>
@@ -984,8 +1045,12 @@
 
             <div class="security-box">
 
-                <strong data-i18n="report.confidential.title">
-                    🔒 Vos informations restent confidentielles
+                <strong class="confidential-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="10" width="16" height="11" rx="2"/>
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                    </svg>
+                    <span data-i18n="report.confidential.title">Vos informations restent confidentielles</span>
                 </strong>
 
                 <span data-i18n="report.confidential.description">
@@ -1003,8 +1068,12 @@
 
         <div class="form-card">
 
-            <h2 data-i18n="report.form.title">
-                🚨 Signaler un problème
+            <h2 class="report-form-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3 2.8 19a1.3 1.3 0 0 0 1.1 2h16.2a1.3 1.3 0 0 0 1.1-2L12 3Z"/>
+                    <path d="M12 9v5M12 17h.01"/>
+                </svg>
+                <span data-i18n="report.form.title">Signaler un problème</span>
             </h2>
 
             <p
@@ -1146,9 +1215,12 @@
                     type="submit"
                     class="btn-submit"
                     id="submitButton"
-                    data-i18n="report.form.submit"
                 >
-                    Envoyer le signalement
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m22 2-7 20-4-9-9-4 20-7Z"/>
+                        <path d="M22 2 11 13"/>
+                    </svg>
+                    <span data-i18n="report.form.submit">Envoyer le signalement</span>
                 </button>
 
             </form>
@@ -1169,8 +1241,11 @@
         Tous droits réservés.
     </p>
 
-    <p data-i18n="report.footer.help">
-        Nous sommes là pour vous aider ❤️
+    <p class="report-footer-help">
+        <span data-i18n="report.footer.help">Nous sommes là pour vous aider</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+        </svg>
     </p>
 
 </footer>
@@ -1349,11 +1424,8 @@
 
             submitButton.disabled = true;
 
-            submitButton.textContent =
-                t(
-                    'report.form.sending',
-                    '⏳ Envoi en cours...'
-                );
+            submitButton.querySelector('span').textContent =
+                t('report.form.sending', 'Envoi en cours...');
 
 
             try {
@@ -1456,11 +1528,8 @@
                 submitButton.disabled =
                     false;
 
-                submitButton.textContent =
-                    t(
-                        'report.form.submit',
-                        '🚨 Envoyer le signalement'
-                    );
+                submitButton.querySelector('span').textContent =
+                    t('report.form.submit', 'Envoyer le signalement');
 
             }
 

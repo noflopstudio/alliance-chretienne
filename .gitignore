@@ -1,0 +1,22 @@
+node_modules/
+www/
+.venv/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+.idea/
+.DS_Store
+
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Secrets Supabase
+supabase/.env
+supabase/.env.*
+!supabase/.env.example
+.vercel
+.env*

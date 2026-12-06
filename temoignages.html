@@ -1057,18 +1057,23 @@
         const profile =
             profilesById[testimonial.user_id] || {};
 
+        const isAnonymized =
+            !testimonial.user_id;
+
         const firstName =
-            profile.first_name ||
-            t(
-                "testimonials.member",
-                "Membre"
-            );
+            isAnonymized
+                ? "Ancien membre"
+                : profile.first_name ||
+                    t(
+                        "testimonials.member",
+                        "Membre"
+                    );
 
         const city =
-            profile.city || "";
+            isAnonymized ? "" : profile.city || "";
 
         const country =
-            profile.country || "";
+            isAnonymized ? "" : profile.country || "";
 
         const location = [
             city,
@@ -1078,7 +1083,7 @@
             .join(", ");
 
         const photoUrl =
-            profile.photo_url || "";
+            isAnonymized ? "" : profile.photo_url || "";
 
         const initial =
             firstName
@@ -1130,28 +1135,38 @@
                             ${escapeHtml(firstName)}
                         </strong>
 
-                        <span>
-                            ${escapeHtml(
-                                location ||
-                                t(
-                                    "testimonials.member_of_alliance",
-                                    "Membre d'Alliance Chrétienne"
-                                )
-                            )}
-                        </span>
+                        ${
+                            isAnonymized
+                                ? ""
+                                : `
+                                    <span>
+                                        ${escapeHtml(
+                                            location ||
+                                            t(
+                                                "testimonials.member_of_alliance",
+                                                "Membre d'Alliance Chrétienne"
+                                            )
+                                        )}
+                                    </span>
+                                `
+                        }
 
                     </div>
 
-                    <div class="verified">
-
-                        ${escapeHtml(
-                            t(
-                                "testimonials.verified_member",
-                                "✓ Membre"
-                            )
-                        )}
-
-                    </div>
+                    ${
+                        isAnonymized
+                            ? ""
+                            : `
+                                <div class="verified">
+                                    ${escapeHtml(
+                                        t(
+                                            "testimonials.verified_member",
+                                            "✓ Membre"
+                                        )
+                                    )}
+                                </div>
+                            `
+                    }
 
                 </div>
 

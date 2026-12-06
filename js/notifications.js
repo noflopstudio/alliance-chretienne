@@ -120,6 +120,27 @@ function normalizeNotification(notification) {
     return notification;
 }
 
+
+function notificationIcon(name) {
+    const icons = {
+        inbox: '<path d="M4 4h16v13h-5l-2 3h-2l-2-3H4z"/><path d="M4 12h4l2 3h4l2-3h4"/>',
+        heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>',
+        message: '<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/>',
+        phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 1.7L7 9.9a16 16 0 0 0 6 6l1.7-1.9a2 2 0 0 1 1.7-.6l2.8.4a2 2 0 0 1 1.8 2.1Z"/>',
+        video: '<rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',
+        user: '<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+        close: '<path d="m18 6-12 12M6 6l12 12"/>',
+        alert: '<path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/>',
+        check: '<path d="m5 12 4 4L19 6"/>'
+    };
+    const path = icons[name] || '';
+    return `<svg class="notification-inline-icon" viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
+}
+
+function notificationActionContent(icon, label) {
+    return `${notificationIcon(icon)}<span>${escapeHtml(label)}</span>`;
+}
+
 function displayNotifications() {
     const notificationsList =
         document.getElementById('notificationsList');
@@ -161,11 +182,14 @@ function displayNotifications() {
     if (filtered.length === 0) {
         notificationsList.innerHTML = `
             <div class="empty-notifications">
+                <div class="notifications-empty-icon">
+                    ${notificationIcon('inbox')}
+                </div>
                 <h3>
                     ${escapeHtml(
                         t(
                             'notifications.empty_title',
-                            '📭 Aucune notification'
+                            'Aucune notification'
                         )
                     )}
                 </h3>
@@ -210,7 +234,7 @@ function createNotificationElement(notification) {
                 'notifications.new_like',
                 'Nouveau like'
             ),
-            class: 'badge-like'
+            class: 'badge-like', icon: 'heart'
         },
 
         match: {
@@ -218,7 +242,7 @@ function createNotificationElement(notification) {
                 'notifications.new_match',
                 ' Nouveau match'
             ),
-            class: 'badge-match'
+            class: 'badge-match', icon: 'heart'
         },
 
         message: {
@@ -226,7 +250,7 @@ function createNotificationElement(notification) {
                 'notifications.new_message',
                 'Nouveau message'
             ),
-            class: 'badge-message'
+            class: 'badge-message', icon: 'message'
         },
 
         audio_call: {
@@ -234,7 +258,7 @@ function createNotificationElement(notification) {
                 'notifications.incoming_audio_call',
                 'Appel audio entrantss'
             ),
-            class: 'badge-message'
+            class: 'badge-message', icon: 'phone'
         },
 
         call: {
@@ -242,7 +266,7 @@ function createNotificationElement(notification) {
                 'notifications.incoming_audio_call',
                 ' Appel audio entrant'
             ),
-            class: 'badge-message'
+            class: 'badge-message', icon: 'phone'
         },
 
         video_call: {
@@ -250,7 +274,7 @@ function createNotificationElement(notification) {
                 'notifications.incoming_video_call',
                 ' Appel vidéo entrant'
             ),
-            class: 'badge-match'
+            class: 'badge-match', icon: 'video'
         },
 
         problem_report: {
@@ -258,7 +282,7 @@ function createNotificationElement(notification) {
                 'notifications.report',
                 ' Signalement'
             ),
-            class: 'badge-message'
+            class: 'badge-message', icon: 'alert'
         },
 
         testimonial_approved: {
@@ -266,25 +290,25 @@ function createNotificationElement(notification) {
                 'notifications.testimonial_approved_badge',
                 ' Témoignage approuvé'
             ),
-            class: 'badge-match'
+            class: 'badge-match', icon: 'check'
         },
 
        photo_rejected: {
-    text: '❌ Rejetée',
-    class: 'badge-message'
+    text: 'Rejetée',
+    class: 'badge-message', icon: 'alert'
 },
 
      photo_approved: {
-    text: '✅ Approuvée',
-    class: 'badge-match'
+    text: 'Approuvée',
+    class: 'badge-match', icon: 'check'
 },
 
         testimonial_rejected: {
             text: t(
                 'notifications.testimonial_rejected_badge',
-                '🔴 Témoignage refusé'
+                'Témoignage refusé'
             ),
-            class: 'badge-message'
+            class: 'badge-message', icon: 'alert'
         }
     };
 
@@ -306,7 +330,7 @@ if (
 ) {
     senderName = t(
         'notifications.alliance_chretienne',
-        '🚨 Alliance Chrétienne'
+        'Alliance Chrétienne'
     );
 } else {
     senderName =
@@ -339,24 +363,14 @@ if (
                         class="btn-action-primary"
                         onclick="goToProfile('${escapeJs(senderId)}')"
                     >
-                        ${escapeHtml(
-                            t(
-                                'notifications.view_profile',
-                                'Voir le profil'
-                            )
-                        )}
+                        ${notificationActionContent('user', t('notifications.view_profile', 'Voir le profil'))}
                     </button>
 
                     <button
                         class="btn-action-secondary"
                         onclick="markAsRead('${escapeJs(notification.id)}')"
                     >
-                        ${escapeHtml(
-                            t(
-                                'notifications.close',
-                                'Fermer'
-                            )
-                        )}
+                        ${notificationActionContent('close', t('notifications.close', 'Fermer'))}
                     </button>
                 </div>
             `;
@@ -373,24 +387,14 @@ if (
                         '${escapeJs(senderName)}'
                     )"
                 >
-                    ${escapeHtml(
-                        t(
-                            'notifications.write_message',
-                            '💬 Écrire un message'
-                        )
-                    )}
+                    ${notificationActionContent('message', t('notifications.write_message', '💬 Écrire un message'))}
                 </button>
 
                 <button
                     class="btn-action-secondary"
                     onclick="markAsRead('${escapeJs(notification.id)}')"
                 >
-                    ${escapeHtml(
-                        t(
-                            'notifications.close',
-                            'Fermer'
-                        )
-                    )}
+                    ${notificationActionContent('close', t('notifications.close', 'Fermer'))}
                 </button>
             </div>
         `;
@@ -406,24 +410,14 @@ if (
                         '${escapeJs(senderName)}'
                     )"
                 >
-                    ${escapeHtml(
-                        t(
-                            'notifications.reply',
-                            '💬 Répondre'
-                        )
-                    )}
+                    ${notificationActionContent('message', t('notifications.reply', '💬 Répondre'))}
                 </button>
 
                 <button
                     class="btn-action-secondary"
                     onclick="markAsRead('${escapeJs(notification.id)}')"
                 >
-                    ${escapeHtml(
-                        t(
-                            'notifications.close',
-                            'Fermer'
-                        )
-                    )}
+                    ${notificationActionContent('close', t('notifications.close', 'Fermer'))}
                 </button>
             </div>
         `;
@@ -442,12 +436,7 @@ if (
                         'audio'
                     )"
                 >
-                    ${escapeHtml(
-                        t(
-                            'notifications.answer',
-                            '📞 Répondre'
-                        )
-                    )}
+                    ${notificationActionContent('phone', t('notifications.answer', '📞 Répondre'))}
                 </button>
 
                 <button
@@ -456,12 +445,7 @@ if (
                         '${escapeJs(notification.id)}'
                     )"
                 >
-                    ${escapeHtml(
-                        t(
-                            'notifications.ignore',
-                            '✕ Ignorer'
-                        )
-                    )}
+                    ${notificationActionContent('close', t('notifications.ignore', '✕ Ignorer'))}
                 </button>
             </div>
         `;
@@ -477,12 +461,7 @@ if (
                         'video'
                     )"
                 >
-                    ${escapeHtml(
-                        t(
-                            'notifications.answer_video',
-                            '🎥 Répondre'
-                        )
-                    )}
+                    ${notificationActionContent('video', t('notifications.answer_video', '🎥 Répondre'))}
                 </button>
 
                 <button
@@ -491,12 +470,7 @@ if (
                         '${escapeJs(notification.id)}'
                     )"
                 >
-                    ${escapeHtml(
-                        t(
-                            'notifications.ignore',
-                            '✕ Ignorer'
-                        )
-                    )}
+                    ${notificationActionContent('close', t('notifications.ignore', '✕ Ignorer'))}
                 </button>
             </div>
         `;
@@ -515,12 +489,7 @@ if (
                         '${escapeJs(notification.id)}'
                     )"
                 >
-                    ${escapeHtml(
-                        t(
-                            'notifications.close',
-                            'Fermer'
-                        )
-                    )}
+                    ${notificationActionContent('close', t('notifications.close', 'Fermer'))}
                 </button>
             </div>
         `;
@@ -554,7 +523,8 @@ if (
             </div>
 
             <span class="notification-badge ${badge.class}">
-                ${escapeHtml(badge.text)}
+                ${notificationIcon(badge.icon)}
+                <span>${escapeHtml(badge.text)}</span>
             </span>
 
             ${actionsHTML}
@@ -590,8 +560,8 @@ function getNotificationText(notification) {
             data.message ||
             (
                 type === 'photo_approved'
-                    ? '✅ Photo approuvée. Elle est maintenant visible.'
-                    : '❌ Photo rejetée. Veuillez en envoyer une nouvelle.'
+                    ? 'Photo approuvée. Elle est maintenant visible.'
+                    : 'Photo rejetée. Veuillez en envoyer une nouvelle.'
             );
     }
 
@@ -636,13 +606,13 @@ function getNotificationText(notification) {
     // 🚨 Signalement sans contenu personnalisé
     if (type === 'problem_report') {
         return data.message ||
-            '🚨 Message de l’équipe d’Alliance Chrétienne.';
+            'Message de l’équipe d’Alliance Chrétienne.';
     }
 
     if (type === 'testimonial_approved') {
         return t(
             'notifications.default_testimonial_approved',
-            '✅ Votre témoignage a été approuvé et publié sur Alliance Chrétienne.'
+            'Votre témoignage a été approuvé et publié sur Alliance Chrétienne.'
         );
     }
 

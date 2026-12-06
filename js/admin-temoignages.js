@@ -171,10 +171,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         container.innerHTML = filtered.map(testimonial => {
             const profile = testimonial.profiles || {};
+            const isAnonymized = !testimonial.user_id;
 
-            const firstName = profile.first_name || "Membre";
-            const city = profile.city || "";
-            const country = profile.country || "";
+            const firstName = isAnonymized
+                ? "Ancien membre"
+                : profile.first_name || "Membre";
+
+            const city = isAnonymized ? "" : profile.city || "";
+            const country = isAnonymized ? "" : profile.country || "";
 
             const location = [city, country]
                 .filter(Boolean)
@@ -182,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const initial = firstName.charAt(0).toUpperCase();
 
-            const avatar = profile.photo_url
+            const avatar = !isAnonymized && profile.photo_url
                 ? `
                     <img
                         src="${escapeHtml(profile.photo_url)}"
@@ -211,11 +215,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
                             <div>
                                 <strong>${escapeHtml(firstName)}</strong>
-                                <div>
-                                    🌍 ${escapeHtml(
-                                        location || "Localisation inconnue"
-                                    )}
-                                </div>
+                                ${
+                                    isAnonymized
+                                        ? ""
+                                        : `
+                                            <div>
+                                                🌍 ${escapeHtml(
+                                                    location || "Localisation inconnue"
+                                                )}
+                                            </div>
+                                        `
+                                }
                             </div>
                         </div>
 
@@ -393,8 +403,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!testimonial) return;
 
         try {
-            const admin = await getCurrentAdmin();
-
             const { error } = await supabase
                 .from("testimonials")
                 .update({
@@ -408,17 +416,25 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw error;
             }
 
-            await createNotification(
-                testimonial.user_id,
-                admin.id,
-                "testimonial_approved",
-                "✅ Votre témoignage a été approuvé et publié sur Alliance Chrétienne.",
-                testimonial.id
-            );
+            if (testimonial.user_id) {
+                const admin = await getCurrentAdmin();
 
-            showAlert(
-                "✅ Le témoignage a été publié et le membre a reçu une notification."
-            );
+                await createNotification(
+                    testimonial.user_id,
+                    admin.id,
+                    "testimonial_approved",
+                    "✅ Votre témoignage a été approuvé et publié sur Alliance Chrétienne.",
+                    testimonial.id
+                );
+
+                showAlert(
+                    "✅ Le témoignage a été publié et le membre a reçu une notification."
+                );
+            } else {
+                showAlert(
+                    "✅ Le témoignage a été publié. L'auteur est anonymisé : aucune notification envoyée."
+                );
+            }
 
             await loadTestimonials();
 
@@ -442,8 +458,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!testimonial) return;
 
         try {
-            const admin = await getCurrentAdmin();
-
             const reason = rejectionReason
                 ? rejectionReason.value.trim()
                 : "";
@@ -467,19 +481,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 notificationContent += ` Motif : ${reason}`;
             }
 
-            await createNotification(
-                testimonial.user_id,
-                admin.id,
-                "testimonial_rejected",
-                notificationContent,
-                testimonial.id
-            );
+            if (testimonial.user_id) {
+                const admin = await getCurrentAdmin();
+
+                await createNotification(
+                    testimonial.user_id,
+                    admin.id,
+                    "testimonial_rejected",
+                    notificationContent,
+                    testimonial.id
+                );
+
+                showAlert(
+                    "🔴 Le témoignage a été refusé et le membre a reçu une notification."
+                );
+            } else {
+                showAlert(
+                    "🔴 Le témoignage a été refusé. L'auteur est anonymisé : aucune notification envoyée."
+                );
+            }
 
             closeRejectModal();
-
-            showAlert(
-                "🔴 Le témoignage a été refusé et le membre a reçu une notification."
-            );
 
             await loadTestimonials();
 

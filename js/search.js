@@ -1,6 +1,245 @@
-
 let allProfiles = [];
 let currentUser = null;
+let isProfileAdvancing = false;
+
+const allianceProfileStackStyle = document.createElement('style');
+allianceProfileStackStyle.textContent = `
+/* ALLIANCE CHRETIENNE - DESIGN PREMIUM ROUGE */
+
+.profile-grid.profile-stack {
+    position: relative;
+    display: block;
+    width: min(100%, 430px);
+    height: 565px;
+    margin: 20px auto 55px;
+    perspective: 1200px;
+    isolation: isolate;
+}
+
+.profile-stack .profile-card {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 30px;
+    box-shadow: 0 20px 55px rgba(190, 25, 75, .12),
+                0 5px 18px rgba(35, 20, 35, .055);
+    animation: none;
+    transform-origin: 50% 90%;
+    transition:
+        transform 420ms cubic-bezier(.2,.75,.25,1),
+        opacity 350ms ease,
+        box-shadow 350ms ease;
+    will-change: transform, opacity;
+}
+
+.profile-stack .profile-card-image {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    background: #fce7ef;
+}
+
+.profile-stack .profile-card-image img {
+    display: block;
+    width: 100%;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: center 35%;
+    transition: transform 700ms ease;
+}
+
+.profile-stack .profile-card-photo-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(22, 8, 22, .76) 0%,
+        rgba(22, 8, 22, .25) 25%,
+        transparent 58%
+    );
+    pointer-events: none;
+}
+
+.profile-stack .profile-card-identity {
+    position: absolute;
+    left: 25px;
+    right: 20px;
+    bottom: 24px;
+    z-index: 2;
+    color: #fff;
+}
+
+.profile-stack .profile-card-name-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.profile-stack .profile-card-title {
+    color: #fff;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.5px;
+    text-shadow: 0 2px 12px rgba(0,0,0,.2);
+}
+
+.profile-stack .profile-card-identity .online-status-dot {
+    flex: 0 0 auto;
+}
+
+.profile-stack .profile-card-identity .facebook-verified-badge {
+    width: 20px;
+    height: 20px;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,.2));
+}
+
+.profile-stack .profile-card-country {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 9px;
+    color: rgba(255,255,255,.94);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-stack .profile-card-actions {
+    flex: 0 0 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 10px 16px;
+    background: #fff;
+}
+
+.profile-stack .profile-card-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    border: 1px solid #f2e8ed;
+    border-radius: 50%;
+    background: #fff;
+    color: #c2185b;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 7px 20px rgba(45, 20, 35, .075);
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.profile-stack .profile-card-actions button:hover {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 11px 25px rgba(190, 25, 75, .14);
+}
+
+.profile-stack .profile-card-actions .btn-like {
+    width: 72px;
+    height: 72px;
+    border: none;
+    background: linear-gradient(135deg, #ff4778, #e60063);
+    color: #fff;
+    font-size: 29px;
+    box-shadow: 0 10px 26px rgba(230, 0, 99, .28);
+}
+
+.profile-stack .profile-card-actions .btn-like:hover {
+    box-shadow: 0 14px 32px rgba(230, 0, 99, .36);
+}
+
+.profile-stack .profile-card-actions button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.profile-stack .profile-card.is-stack-top {
+    z-index: 3;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.profile-stack .profile-card.is-stack-next {
+    z-index: 2;
+    opacity: .82;
+    transform: translateY(13px) scale(.955);
+    pointer-events: none;
+}
+
+.profile-stack .profile-card.is-stack-third {
+    z-index: 1;
+    opacity: .48;
+    transform: translateY(25px) scale(.91);
+    pointer-events: none;
+}
+
+.profile-stack .profile-card.is-stack-hidden {
+    opacity: 0;
+    transform: translateY(35px) scale(.88);
+    pointer-events: none;
+}
+
+.profile-stack .profile-card.is-stack-top:hover {
+    transform: translateY(-3px) scale(1);
+}
+
+.profile-stack .profile-card.is-swiping-left {
+    opacity: 0;
+    transform: translate(-125%, 25px) rotate(-16deg) !important;
+    pointer-events: none;
+}
+
+.profile-stack .profile-card.is-swiping-right {
+    opacity: 0;
+    transform: translate(125%, 25px) rotate(16deg) !important;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .profile-grid.profile-stack {
+        width: calc(100% - 16px);
+        max-width: 390px;
+        height: 535px;
+        margin: 14px auto 45px;
+    }
+
+    .profile-stack .profile-card {
+        border-radius: 26px;
+    }
+
+    .profile-stack .profile-card-actions {
+        flex-basis: 105px;
+        gap: 19px;
+    }
+
+    .profile-stack .profile-card-title {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-stack .profile-card {
+        transition: opacity 180ms ease;
+    }
+}
+`;
+document.head.appendChild(allianceProfileStackStyle);
+
+
 
 async function updateMyLastSeen() {
 
@@ -96,7 +335,6 @@ async function loadFloatingProfile() {
             photos.find(photo => photo.is_primary) ||
             photos[0];
 
-
         if (primaryPhoto && primaryPhoto.photo_url) {
 
             console.log(
@@ -131,7 +369,6 @@ async function loadFloatingProfile() {
 
         nameElement.textContent = 'Mon profil';
 
-
         console.log('✅ Profil flottant chargé');
 
     } catch (error) {
@@ -148,12 +385,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (!currentUser) return;
 
-    // 👤 Charger ma photo et mon nom dans la capsule
     await loadFloatingProfile();
 
-    // ⬇️ Ici continue le reste de ton code existant
-
-// 🟢 Démarrer le système de présence
 startPresence();
 
 await loadProfiles();
@@ -166,8 +399,6 @@ await loadProfiles();
         logout();
     });
 });
-
-// ===== 🔄 ACTUALISER LES STATUTS DES PROFILS =====
 
 async function refreshProfileStatuses() {
 
@@ -239,7 +470,6 @@ async function refreshProfileStatuses() {
     }
 }
 
-// ===== CHARGER TOUS LES PROFILS =====
 async function loadProfiles() {
     const loadingContainer = document.getElementById('loadingContainer');
     const profilesContainer = document.getElementById('profilesContainer');
@@ -248,7 +478,7 @@ async function loadProfiles() {
     profilesContainer.innerHTML = '';
 
     try {
-        // Récupérer tous les profils sauf celui de l'utilisateur connecté
+
        const { data, error } = await window.supabaseClient
     .from('profiles')
             .select('*')
@@ -300,15 +530,16 @@ loadingContainer.style.display = 'none';
     }
 }
 
-// ===== AFFICHER LES PROFILS =====
 function displayProfiles(profiles) {
     const profilesContainer = document.getElementById('profilesContainer');
     const noResultsContainer = document.getElementById('noResultsContainer');
 
     profilesContainer.innerHTML = '';
+    profilesContainer.classList.add('profile-stack');
     noResultsContainer.style.display = 'none';
+    isProfileAdvancing = false;
 
-    if (profiles.length === 0) {
+    if (!profiles || profiles.length === 0) {
         showNoResults();
         return;
     }
@@ -318,6 +549,70 @@ function displayProfiles(profiles) {
         const profileCard = createProfileCard(profile, age);
         profilesContainer.appendChild(profileCard);
     });
+
+    updateProfileStack();
+}
+
+function updateProfileStack() {
+    const container = document.getElementById('profilesContainer');
+    if (!container) return;
+
+    const cards = [...container.querySelectorAll('.profile-card')];
+
+    cards.forEach((card, index) => {
+        card.classList.remove(
+            'is-stack-top',
+            'is-stack-next',
+            'is-stack-third',
+            'is-stack-hidden'
+        );
+
+        card.style.zIndex = String(cards.length - index);
+
+        if (index === 0) {
+            card.classList.add('is-stack-top');
+        } else if (index === 1) {
+            card.classList.add('is-stack-next');
+        } else if (index === 2) {
+            card.classList.add('is-stack-third');
+        } else {
+            card.classList.add('is-stack-hidden');
+        }
+    });
+}
+
+function advanceProfileCard(profileId, direction) {
+    if (isProfileAdvancing) return;
+
+    const container = document.getElementById('profilesContainer');
+    if (!container) return;
+
+    const currentCard = container.querySelector('.profile-card.is-stack-top');
+
+    if (!currentCard || currentCard.dataset.profileId !== String(profileId)) {
+        return;
+    }
+
+    isProfileAdvancing = true;
+
+    currentCard.classList.add(
+        direction === 'right' ? 'is-swiping-right' : 'is-swiping-left'
+    );
+
+    currentCard.querySelectorAll('button').forEach(button => {
+        button.disabled = true;
+    });
+
+    window.setTimeout(() => {
+        currentCard.remove();
+        updateProfileStack();
+
+        if (!container.querySelector('.profile-card')) {
+            showNoResults();
+        }
+
+        isProfileAdvancing = false;
+    }, 380);
 }
 
 function getCountryFlag(country) {
@@ -347,170 +642,88 @@ function getCountryFlag(country) {
         "Royaume-Uni": "🇬🇧"
     };
 
-    return countries[country] || "🌍";
+    return countries[country] || "";
 }
 
-function createProfileCard(profile, age) {
 
+function createProfileCard(profile, age) {
     const card = document.createElement('div');
     card.className = 'profile-card';
+    card.dataset.profileId = String(profile.id);
 
- const photoUrl =
-    profile.photo_url ||
-    'images/profil-default.jpeg';
+    const verifiedBadge = profile.is_verified === true
+        ? `<svg class="facebook-verified-badge" viewBox="0 0 24 24" aria-label="Compte certifié">
+               <path fill="#E91E63" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"/>
+               <path fill="#fff" d="M10.5 15.5l-3.5-3.5 1.414-1.414L10.5 12.672l6.086-6.086L18 8z"/>
+           </svg>`
+        : '';
+
     card.innerHTML = `
-
         <div class="profile-card-image">
-
             <img
-                src="${photoUrl}"
-                alt="${profile.first_name || 'Profil'}"
-                style="
-                    width: 100%;
-                    height: 280px;
-                    object-fit: cover;
-                    object-position: center;
-                    display: block;
-                "
-                onerror="
-                   this.src='images/profil-default.jpeg'
-                "
+                class="profile-card-photo"
+                alt="Photo de profil"
+                loading="lazy"
             >
+            <div class="profile-card-photo-shade"></div>
 
-            <div class="profile-card-actions-overlay">
+            <div class="profile-card-identity">
+                <div class="profile-card-name-line">
+                    <span class="online-status-dot ${isProfileOnline(profile) ? 'online' : 'offline'}"></span>
+                    <span class="profile-card-title"></span>
+                    ${verifiedBadge}
+                </div>
 
-                <!-- 👋 PASSER -->
-
-                <button
-                    type="button"
-                    class="btn-pass"
-                    onclick="passProfile('${profile.id}')"
-                    title="Passer"
-                >
-                    👋
-                </button>
-
-
-                <!-- ❤️ LIKER -->
-
-                <button
-                    type="button"
-                    class="btn-like"
-                    onclick="likeProfile(
-                        '${profile.id}',
-                        '${(profile.first_name || 'Utilisateur')
-                            .replace(/'/g, "\\'")}'
-                    )"
-                    title="Liker"
-                >
-                    ❤️
-                </button>
-
-
-                <!-- 👁️ VOIR LE PROFIL -->
-
-                <button
-                    type="button"
-                    class="btn-message"
-                    onclick="viewProfile('${profile.id}')"
-                    title="Voir le profil"
-                >
-                    👁️
-                </button>
-
+                <div class="profile-card-country">
+                    <span class="profile-card-flag"></span>
+                    <span class="profile-card-country-name"></span>
+                </div>
             </div>
-
         </div>
 
-        <div class="profile-card-content">
+        <div class="profile-card-actions">
+            <button type="button" class="btn-pass" aria-label="Passer ce profil" title="Passer">✕</button>
+            <button type="button" class="btn-like" aria-label="Aimer ce profil" title="J'aime">♥</button>
+            <button type="button" class="btn-message" aria-label="Voir le profil" title="Voir le profil">◉</button>
+        </div>
+    `;
 
-          <div
-    class="profile-card-name"
-    style="
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-    "
->
+    const photo = card.querySelector('.profile-card-photo');
+    photo.src = profile.photo_url || 'images/profil-default.jpeg';
+    photo.alt = `Photo de ${profile.first_name || 'ce membre'}`;
+    photo.onerror = () => {
+        photo.onerror = null;
+        photo.src = 'images/profil-default.jpeg';
+    };
 
-    <div
-        style="
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.4rem;
-            flex-wrap: wrap;
-        "
-    >
+    card.querySelector('.profile-card-title').textContent =
+        `${profile.first_name || 'Utilisateur'}, ${age} ans`;
 
-     <span class="profile-name-with-status">
-
-    <span
-        class="online-status-dot ${isProfileOnline(profile) ? 'online' : 'offline'}"
-        data-profile-status-id="${profile.id}"
-        title="${isProfileOnline(profile) ? 'En ligne' : 'Hors ligne'}">
-    </span>
-
-    <span>
-        ${profile.first_name || 'Utilisateur'}, ${age} ans
-    </span>
-
-</span>
-
-        ${
-            profile.is_verified === true
-            ? `
-                <svg
-                    class="facebook-verified-badge"
-                    viewBox="0 0 24 24"
-                    width="18"
-                    height="18"
-                    title="Compte certifié"
-                >
-                    <path
-                        fill="#1877F2"
-                        d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"
-                    />
-                    <path
-                        fill="#FFFFFF"
-                        d="M10.5 15.5l-3.5-3.5 1.414-1.414L10.5 12.672l6.086-6.086L18 8z"
-                    />
-                </svg>
-            `
-            : ''
-        }
-
-    </div>
-
-    ${
-        profile.country
-        ? `
-            <div
-                style="
-                    font-size: 13px;
-                    color: #64748b;
-                    display: flex;
-                    align-items: center;
-                    gap: 5px;
-                "
-            >
-                <span>${getCountryFlag(profile.country)}</span>
-                <span>${profile.country}</span>
-            </div>
-        `
-        : ''
+    const country = card.querySelector('.profile-card-country');
+    if (profile.country) {
+        card.querySelector('.profile-card-flag').textContent =
+            getCountryFlag(profile.country);
+        card.querySelector('.profile-card-country-name').textContent =
+            profile.country;
+    } else {
+        country.style.display = 'none';
     }
 
-</div>
+    card.querySelector('.btn-pass').addEventListener('click', () => {
+        passProfile(profile.id);
+    });
 
-        </div>
+    card.querySelector('.btn-like').addEventListener('click', () => {
+        likeProfile(profile.id, profile.first_name || 'Utilisateur');
+    });
 
-    `;
+    card.querySelector('.btn-message').addEventListener('click', () => {
+        viewProfile(profile.id);
+    });
 
     return card;
 }
+
 
 async function likeProfile(likedUserId, firstName) {
 
@@ -552,7 +765,7 @@ async function likeProfile(likedUserId, firstName) {
             return;
         }
 
-     
+
         if (existingLike) {
 
             console.log('⚠️ Ce profil est déjà liké');
@@ -592,6 +805,7 @@ async function likeProfile(likedUserId, firstName) {
         }
 
         console.log('✅ Like enregistré dans la base');
+        advanceProfileCard(likedUserId, 'right');
 
         console.log('🔔 ÉTAPE 3 : création notification');
         console.log('📩 recipient_id :', likedUserId);
@@ -719,7 +933,6 @@ async function checkForMatch(likedUserId) {
 
             return;
         }
-
         console.log('💕 MATCH DÉTECTÉ !');
 
         const {
@@ -769,13 +982,9 @@ async function checkForMatch(likedUserId) {
         );
 
         const notificationOtherData = {
-
             recipient_id: likedUserId,
-
             sender_id: currentUser.id,
-
             type: 'match',
-
             content:
                 `C'est un match avec ${myName} ! 💕`,
 
@@ -817,11 +1026,8 @@ async function checkForMatch(likedUserId) {
         );
 
         const notificationMeData = {
-
             recipient_id: currentUser.id,
-
             sender_id: likedUserId,
-
             type: 'match',
 
             content:
@@ -873,17 +1079,9 @@ async function checkForMatch(likedUserId) {
         );
     }
 }
-// ===== PASSER UN PROFIL =====
+
 function passProfile(profileId) {
-    // Simplement supprimer la carte du DOM
-    const profileCards = document.querySelectorAll('.profile-card');
-    profileCards.forEach(card => {
-        const likeBtn = card.querySelector('.btn-like');
-        if (likeBtn && likeBtn.onclick.toString().includes(profileId)) {
-            card.style.animation = 'slideOut 0.3s ease forwards';
-            setTimeout(() => card.remove(), 300);
-        }
-    });
+    advanceProfileCard(profileId, 'left');
 }
 
 async function recordProfileView(profileId) {
@@ -933,9 +1131,7 @@ async function recordProfileView(profileId) {
     }
 }
 async function viewProfile(userId) {
-
 try {
-
 await recordProfileView(userId);
 
     const { data: profile, error: profileError } =
@@ -1039,7 +1235,6 @@ await recordProfileView(userId);
                     : ''
                 }
 
-
                 <div
                     id="photoCounterModal"
                     class="profile-photo-counter"
@@ -1117,10 +1312,6 @@ await recordProfileView(userId);
             </div>
 
             <section class="profile-info-box spiritual-box">
-
-                <h3>
-                    🙏 Informations spirituelles
-                </h3>
 
                 <div class="profile-info-list">
 

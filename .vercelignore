@@ -1,0 +1,17 @@
+.git/
+.vercel/
+node_modules/
+.venv/
+android/
+www/
+.env
+.env.*
+*.backup*
+*.avant-*
+*.avant_*
+*.log
+.DS_Store
+supabase/
+capacitor.config.json
+package.json
+package-lock.json

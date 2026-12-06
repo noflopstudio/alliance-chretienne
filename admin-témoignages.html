@@ -2135,6 +2135,9 @@
             testimonial.member =
                 null;
 
+            if (!testimonial.user_id) {
+                continue;
+            }
 
             try {
 
@@ -2322,10 +2325,13 @@
         const member =
             testimonial.member;
 
+        const isAnonymized =
+            !testimonial.user_id;
 
         const name =
-            member?.first_name ||
-            'Membre';
+            isAnonymized
+                ? 'Ancien membre'
+                : member?.first_name || 'Membre';
 
 
         const city =
@@ -2406,12 +2412,16 @@
                         </div>
 
 
-                        <div
-                            class="member-location"
-                        >
-                            🌍
-                            ${escapeHtml(location)}
-                        </div>
+                        ${
+                            isAnonymized
+                                ? ''
+                                : `
+                                    <div class="member-location">
+                                        🌍
+                                        ${escapeHtml(location)}
+                                    </div>
+                                `
+                        }
 
 
                         <span
@@ -2638,10 +2648,13 @@
         const member =
             testimonial.member;
 
+        const isAnonymized =
+            !testimonial.user_id;
 
         const name =
-            member?.first_name ||
-            'Membre';
+            isAnonymized
+                ? 'Ancien membre'
+                : member?.first_name || 'Membre';
 
 
         const city =
@@ -2680,14 +2693,20 @@
             </div>
 
 
-            <div
-                style="
-                    color:#64748b;
-                    margin-bottom:1rem;
-                "
-            >
-                🌍 ${escapeHtml(location)}
-            </div>
+            ${
+                isAnonymized
+                    ? ''
+                    : `
+                        <div
+                            style="
+                                color:#64748b;
+                                margin-bottom:1rem;
+                            "
+                        >
+                            🌍 ${escapeHtml(location)}
+                        </div>
+                    `
+            }
 
 
             <div
@@ -2829,36 +2848,49 @@
             throw updateError;
         }
 
-        const {
-            error: notificationError
-        } =
-            await window.supabaseClient
-                .from('notifications')
-                .insert({
+        let notificationError = null;
 
-                    recipient_id:
-                        testimonial.user_id,
+        if (testimonial.user_id) {
+            const {
+                error
+            } =
+                await window.supabaseClient
+                    .from('notifications')
+                    .insert({
 
-                    sender_id:
-                        user.id,
+                        recipient_id:
+                            testimonial.user_id,
 
-                    type:
-                        'testimonial_approved',
+                        sender_id:
+                            user.id,
 
-                    content:
-                        '✅ Votre témoignage a été approuvé et publié sur Alliance Chrétienne.',
+                        type:
+                            'testimonial_approved',
 
-                    data: {
-                        testimonial_id:
-                            testimonial.id
-                    },
+                        content:
+                            '✅ Votre témoignage a été approuvé et publié sur Alliance Chrétienne.',
 
-                    is_read:
-                        false
+                        data: {
+                            testimonial_id:
+                                testimonial.id
+                        },
 
-                });
+                        is_read:
+                            false
 
-        if (notificationError) {
+                    });
+
+            notificationError = error;
+        }
+
+        if (!testimonial.user_id) {
+
+            showAlert(
+                '✅ Témoignage publié. Auteur anonymisé : aucune notification envoyée.',
+                'success'
+            );
+
+        } else if (notificationError) {
             console.error(
                 'Erreur notification :',
                 notificationError
@@ -3021,34 +3053,40 @@
                 ` Motif : ${reason}`;
         }
 
-        const {
-            error: notificationError
-        } =
-            await window.supabaseClient
-                .from('notifications')
-                .insert({
+        let notificationError = null;
 
-                    recipient_id:
-                        testimonial.user_id,
+        if (testimonial.user_id) {
+            const {
+                error
+            } =
+                await window.supabaseClient
+                    .from('notifications')
+                    .insert({
 
-                    sender_id:
-                        user.id,
+                        recipient_id:
+                            testimonial.user_id,
 
-                    type:
-                        'testimonial_rejected',
+                        sender_id:
+                            user.id,
 
-                    content:
-                        notificationContent,
+                        type:
+                            'testimonial_rejected',
 
-                    data: {
-                        testimonial_id:
-                            testimonial.id
-                    },
+                        content:
+                            notificationContent,
 
-                    is_read:
-                        false
+                        data: {
+                            testimonial_id:
+                                testimonial.id
+                        },
 
-                });
+                        is_read:
+                            false
+
+                    });
+
+            notificationError = error;
+        }
 
         closeModal(
             'rejectModal'
@@ -3057,7 +3095,14 @@
         selectedTestimonialId =
             null;
 
-        if (notificationError) {
+        if (!testimonial.user_id) {
+
+            showAlert(
+                '🔴 Témoignage refusé. Auteur anonymisé : aucune notification envoyée.',
+                'warning'
+            );
+
+        } else if (notificationError) {
 
             console.error(
                 'Erreur notification :',

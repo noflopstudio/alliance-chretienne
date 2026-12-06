@@ -464,6 +464,45 @@ body.dark-mode .dark-mode-toggle {
     animation: slideDown 0.6s ease-out;
 }
 
+.messages-title {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.messages-title-icon {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    color: var(--accent-pink);
+}
+
+.conversations-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.conversations-heading svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    color: var(--accent-pink);
+}
+
+.footer-love {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.footer-love svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--accent-pink);
+}
+
 body.dark-mode .messages-title {
     color: var(--white);
 }
@@ -723,15 +762,18 @@ body.dark-mode .chat-area {
 .empty-state-icon {
     width: 90px;
     height: 90px;
-    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--accent-pink-light), var(--primary-light));
-    font-size: 2.7rem;
+    background: transparent;
+    color: var(--accent-pink);
     margin-bottom: 1.2rem;
-    box-shadow: 0 15px 30px rgba(244,63,94,0.12);
     animation: floatingIcon 3s ease-in-out infinite;
+}
+
+.empty-state-icon svg {
+    width: 54px;
+    height: 54px;
 }
 
 @keyframes floatingIcon {
@@ -1313,15 +1355,22 @@ body.dark-mode .site-footer {
     <section class="messages-page">
         <div class="container">
            <h2 class="messages-title">
-    💬 <span data-i18n="messages.title">Vos messages</span>
+    <svg class="messages-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/>
+        <path d="M8 12h8M8 9h5"/>
+    </svg>
+    <span data-i18n="messages.title">Vos messages</span>
 </h2>
             <div id="alertContainer"></div>
             <div class="messages-layout">
                 <div class="conversations-list">
                     <div class="conversations-header">
                         <div class="conversations-header-top">
-                           <h3 data-i18n="messages.conversations">
-    💕 Conversations
+                           <h3 class="conversations-heading">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+    </svg>
+    <span data-i18n="messages.conversations">Conversations</span>
 </h3>
                             <span
                                 class="conversation-count"
@@ -1351,8 +1400,11 @@ body.dark-mode .site-footer {
                         id="chatContainer"
                         class="empty-state"
                     >
-                        <div class="empty-state-icon">
-                            💌
+                        <div class="empty-state-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                                <path d="m3 7 9 6 9-6"/>
+                            </svg>
                         </div>
                         <h3 data-i18n="messages.empty_title">
     Votre espace de discussion
@@ -1447,8 +1499,11 @@ body.dark-mode .site-footer {
     <span data-i18n="messages.all_rights_reserved">
         Tous droits réservés.
     </span>
-    <span data-i18n="messages.footer_made_with_love">
-        Fait avec ❤️ pour une communauté fondée sur la foi.
+    <span class="footer-love">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+        </svg>
+        <span data-i18n="messages.footer_made_with_love">Fait avec amour pour une communauté fondée sur la foi.</span>
     </span>
 </p>
         </div>

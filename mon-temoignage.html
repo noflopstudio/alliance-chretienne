@@ -141,16 +141,9 @@
         justify-content: center;
 
         border-radius: 22px;
-        font-size: 2rem;
-
-        background: linear-gradient(
-            135deg,
-            var(--pink),
-            #7c3aed
-        );
-
-        box-shadow:
-            0 12px 30px rgba(244, 63, 94, 0.25);
+        background: transparent;
+        color: var(--pink);
+        box-shadow: none;
     }
 
     .hero h2 {
@@ -195,6 +188,87 @@
         color: var(--dark);
         font-size: 1.5rem;
         margin-bottom: 0.4rem;
+    }
+
+    .hero-icon svg {
+        width: 34px;
+        height: 34px;
+    }
+
+    .section-title-heading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+    }
+
+    .section-title-heading svg {
+        width: 23px;
+        height: 23px;
+        color: var(--pink);
+    }
+
+    .form-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .testimonial-submit-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+    }
+
+    .testimonial-submit-btn svg {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+    }
+
+    .testimonial-info {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+    }
+
+    .testimonial-info svg {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+        color: var(--pink);
+    }
+
+    .back-link,
+    .profile-back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+
+    .back-link svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .profile-back-button svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .footer-love {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+    }
+
+    .footer-love svg {
+        width: 16px;
+        height: 16px;
+        color: #fb7185;
+        flex-shrink: 0;
     }
 
     .section-title p {
@@ -244,14 +318,8 @@
         justify-content: center;
 
         border-radius: 18px;
-
-        font-size: 1.8rem;
-
-        background: linear-gradient(
-            135deg,
-            var(--pink-light),
-            var(--primary-light)
-        );
+        background: transparent;
+        color: var(--primary);
     }
 
     .form-header {
@@ -717,14 +785,18 @@
 
 <header class="simple-header">
     <a href="javascript:history.back()" class="profile-back-button" aria-label="Retour">
-        ‹
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
     </a>
 </header>
 
 <section class="hero">
 
-    <div class="hero-icon">
-        💕
+    <div class="hero-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+        </svg>
     </div>
 
     <h2>
@@ -750,8 +822,12 @@
 
     <div class="section-title">
 
-        <h3>
-            💬 Votre témoignage
+        <h3 class="section-title-heading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/>
+                <path d="M8 12h8M8 9h5"/>
+            </svg>
+            Votre témoignage
         </h3>
 
         <p>
@@ -764,8 +840,11 @@
 
     <section class="testimonial-form-card">
 
-        <div class="form-icon">
-            📝
+        <div class="form-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                <path d="M14 2v6h6M8 13h8M8 17h8"/>
+            </svg>
         </div>
 
         <div class="form-header">
@@ -825,7 +904,10 @@
                 id="testimonialSubmitBtn"
                 class="testimonial-submit-btn">
 
-                ❤️ Envoyer mon témoignage
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+                </svg>
+                <span>Envoyer mon témoignage</span>
 
             </button>
 
@@ -834,9 +916,13 @@
 
         <div class="testimonial-info">
 
-            🔒 Votre témoignage restera en attente
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="11" rx="2"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            </svg>
+            <span>Votre témoignage restera en attente
             jusqu'à sa vérification par l'équipe
-            d'Alliance Chrétienne.
+            d'Alliance Chrétienne.</span>
 
         </div>
 
@@ -849,7 +935,10 @@
             href="temoignages.html"
             class="back-link">
 
-            ← Découvrir les témoignages
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"/>
+            </svg>
+            Découvrir les témoignages
 
         </a>
 
@@ -925,8 +1014,12 @@
         © 2026 Alliance Chrétienne. Tous droits réservés.
     </p>
 
-    <p>
-        Fait avec ❤️ pour la communauté chrétienne
+    <p class="footer-love">
+        Fait avec
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+        </svg>
+        pour la communauté chrétienne
     </p>
 
 </footer>
@@ -1016,8 +1109,8 @@
 
                 submitBtn.disabled = true;
 
-                submitBtn.textContent =
-                    "⏳ Envoi en cours...";
+                submitBtn.querySelector("span").textContent =
+                    "Envoi en cours...";
 
                const {
     data: { user },
@@ -1104,8 +1197,8 @@
 
                 submitBtn.disabled = false;
 
-                submitBtn.textContent =
-                    "❤️ Envoyer mon témoignage";
+                submitBtn.querySelector("span").textContent =
+                    "Envoyer mon témoignage";
 
             }
 

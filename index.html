@@ -304,29 +304,18 @@
         ========================================================= */
 
         .welcome-card {
-
             position: relative;
-
             width: 100%;
-
-            padding: 45px 50px;
-
+            padding: 42px 46px;
             text-align: center;
-
-            border-radius: 32px;
-
-            background:
-                rgba(255, 255, 255, 0.93);
-
-            border:
-                1px solid rgba(255, 255, 255, 0.7);
-
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.85);
             box-shadow:
-                0 30px 80px rgba(0, 0, 0, 0.28);
-
+                0 24px 65px rgba(15, 23, 42, 0.16),
+                0 4px 14px rgba(15, 23, 42, 0.05);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-
             overflow: hidden;
         }
 
@@ -664,54 +653,78 @@
 
 
         .btn-discover {
-
             position: relative;
-
             display: flex;
-
             align-items: center;
-
             justify-content: center;
-
-            gap: 10px;
-
+            gap: 14px;
             width: 100%;
-
-            min-height: 58px;
-
-            padding: 1rem 1.5rem;
-
-            border-radius: 17px;
-
+            min-height: 62px;
+            padding: 0.9rem 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 18px;
             text-decoration: none;
-
             color: #ffffff;
-
             font-size: 1rem;
-
-            font-weight: 750;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #2563eb,
-                    #7c3aed,
-                    #db2777
-                );
-
-            background-size: 200% 200%;
-
-            box-shadow:
-                0 12px 30px rgba(99, 102, 241, 0.3);
-
+            font-weight: 700;
+            letter-spacing: 0.1px;
+            background: linear-gradient(115deg, #1d4ed8 0%, #5b35c9 55%, #7c3aed 100%);
+            box-shadow: 0 12px 28px rgba(79, 70, 229, 0.25);
             overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
 
-            transition:
-                transform 0.25s ease,
-                box-shadow 0.25s ease;
+        .discover-button-label {
+            position: relative;
+            z-index: 1;
+        }
 
-            animation:
-                buttonGradient 5s ease infinite;
+        .discover-button-arrow {
+            position: relative;
+            z-index: 1;
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 34px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .discover-button-arrow svg {
+            width: 17px;
+            height: 17px;
+            display: block;
+        }
+
+        .btn-discover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 17px 34px rgba(79, 70, 229, 0.32);
+            filter: saturate(1.08);
+        }
+
+        .btn-discover:hover .discover-button-arrow {
+            transform: translateX(3px);
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .btn-discover:active {
+            transform: translateY(0) scale(0.985);
+        }
+
+        .btn-discover:focus-visible {
+            outline: 3px solid rgba(99, 102, 241, 0.35);
+            outline-offset: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .btn-discover,
+            .discover-button-arrow {
+                transition: none;
+            }
         }
 
 
@@ -985,7 +998,7 @@
 
                 <!-- Marque -->
                 <div class="welcome-brand">
-                    ✦ Alliance Chrétienne
+                    Alliance Chrétienne
                 </div>
 
 
@@ -1034,13 +1047,19 @@
                         href="search.html"
                         class="btn-discover"
                     >
-                        <span>🔍</span>
-
-                        <span>
+                        <span class="discover-button-label">
                             Découvrir les membres
                         </span>
 
-                        <span>→</span>
+                        <span class="discover-button-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12h14M13 6l6 6-6 6"
+                                      stroke="currentColor"
+                                      stroke-width="1.8"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"/>
+                            </svg>
+                        </span>
                     </a>
 
                 </div>

@@ -199,62 +199,47 @@ function validateRegisterForm(data) {
         return false;
     }
 
-    // Mot de passe
-    if (data.password.length < 8) {
+    // Mot de passe : obligatoire uniquement pour une inscription classique
+    if (!data.isGoogleCompletion) {
 
-        showAlert(
-            'Le mot de passe doit contenir au moins 8 caractères.',
-            'error'
-        );
+        if (!data.password || data.password.length < 8) {
+            showAlert(
+                'Le mot de passe doit contenir au moins 8 caractères.',
+                'error'
+            );
+            return false;
+        }
 
-        return false;
+        if (data.password !== data.confirmPassword) {
+            showAlert(
+                'Les mots de passe ne correspondent pas.',
+                'error'
+            );
+            return false;
+        }
     }
 
 
-    // Confirmation
-    if (
-        data.password !==
-        data.confirmPassword
-    ) {
+    // Date de naissance et âge
+    const birthDate = new Date(data.birthDate);
+    const today = new Date();
 
-        showAlert(
-            'Les mots de passe ne correspondent pas.',
-            'error'
-        );
-
+    if (!data.birthDate || Number.isNaN(birthDate.getTime())) {
+        showAlert('Veuillez saisir une date de naissance valide.', 'error');
         return false;
     }
 
-
-    // Date de naissance
-    const birthDate =
-        new Date(data.birthDate);
-
-    const today =
-        new Date();
-
-    let age =
-        today.getFullYear() -
-        birthDate.getFullYear();
-
-    const monthDiff =
-        today.getMonth() -
-        birthDate.getMonth();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
 
     if (
         monthDiff < 0 ||
-        (
-            monthDiff === 0 &&
-            today.getDate() <
-            birthDate.getDate()
-        )
+        (monthDiff === 0 && today.getDate() < birthDate.getDate())
     ) {
         age--;
     }
 
-
-    // Minimum 18 ans
-    if (age < 18) {
+    if (birthDate > today || age < 18) {
 
         showAlert(
             'Vous devez avoir au moins 18 ans.',
@@ -265,17 +250,34 @@ function validateRegisterForm(data) {
     }
 
 
-    // Age recherche
-    if (
-        data.searchMinAge >=
-        data.searchMaxAge
-    ) {
+    // Préférences de recherche
+    const minAge = Number(data.searchMinAge);
+    const maxAge = Number(data.searchMaxAge);
+    const distance = Number(data.searchDistance);
 
+    if (
+        !Number.isInteger(minAge) ||
+        !Number.isInteger(maxAge) ||
+        minAge < 18 ||
+        maxAge > 100 ||
+        minAge >= maxAge
+    ) {
         showAlert(
-            "L'âge minimum doit être inférieur à l'âge maximum.",
+            "Vérifiez les âges : minimum 18 ans, maximum 100 ans, et l'âge minimum doit rester inférieur à l'âge maximum.",
             'error'
         );
+        return false;
+    }
 
+    if (
+        !Number.isInteger(distance) ||
+        distance < 1 ||
+        distance > 1000
+    ) {
+        showAlert(
+            'La distance doit être comprise entre 1 et 1000 km.',
+            'error'
+        );
         return false;
     }
 
@@ -370,16 +372,131 @@ document.addEventListener(
             );
 
 
-            // Si déjà connecté
-            const currentUser =
-                await getCurrentUser();
+            const isGoogleCompletion =
+                new URLSearchParams(window.location.search)
+                    .get('complete') === 'google';
 
-            if (currentUser) {
+            const currentUser = await getCurrentUser();
 
-                window.location.href =
-                    'search.html';
-
+            if (currentUser && !isGoogleCompletion) {
+                window.location.href = 'search.html';
                 return;
+            }
+
+            if (isGoogleCompletion && !currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (isGoogleCompletion) {
+                const isGoogleUser =
+                    currentUser.app_metadata?.provider === 'google' ||
+                    currentUser.identities?.some(
+                        identity => identity.provider === 'google'
+                    );
+
+                if (!isGoogleUser) {
+                    showAlert(
+                        'Cette étape est réservée aux comptes connectés avec Google.',
+                        'error'
+                    );
+                    window.location.href = 'search.html';
+                    return;
+                }
+            }
+
+            if (isGoogleCompletion) {
+                console.log('Google : préparation du profil existant');
+
+                const { data: profile, error } =
+                    await window.supabaseClient
+                        .from('profiles')
+                        .select('*')
+                        .eq('id', currentUser.id)
+                        .maybeSingle();
+
+                if (error || !profile) {
+                    console.error('Impossible de charger le profil :', error);
+                    showAlert(
+                        'Impossible de récupérer votre profil. Veuillez réessayer.',
+                        'error'
+                    );
+                    return;
+                }
+
+                const profileFields = {
+                    firstName: 'first_name',
+                    birthDate: 'birth_date',
+                    gender: 'gender',
+                    city: 'city',
+                    country: 'country',
+                    denomination: 'denomination',
+                    churchFrequency: 'church_frequency',
+                    faithEngagement: 'faith_engagement',
+                    bio: 'bio',
+                    lookingFor: 'looking_for',
+                    favoriteVerse: 'favorite_verse',
+                    searchGender: 'search_gender',
+                    searchMinAge: 'search_min_age',
+                    searchMaxAge: 'search_max_age',
+                    searchDistance: 'search_distance'
+                };
+
+                Object.entries(profileFields).forEach(([inputId, field]) => {
+                    const input = document.getElementById(inputId);
+                    const value = profile[field];
+
+                    if (
+                        input &&
+                        value !== null &&
+                        value !== undefined &&
+                        String(value).trim() !== ''
+                    ) {
+                        input.value = String(value).slice(0, 10);
+                    }
+                });
+
+                const firstNameInput = document.getElementById('firstName');
+
+                if (!profile.first_name && firstNameInput) {
+                    const metadata = currentUser.user_metadata || {};
+                    firstNameInput.value =
+                        metadata.given_name ||
+                        metadata.full_name?.split(' ')[0] ||
+                        metadata.name?.split(' ')[0] ||
+                        '';
+                }
+
+                const emailInput = document.getElementById('email');
+
+                if (emailInput) {
+                    emailInput.value = currentUser.email || '';
+                    emailInput.readOnly = true;
+                }
+
+                ['password', 'confirmPassword'].forEach(id => {
+                    const input = document.getElementById(id);
+
+                    if (input) {
+                        input.required = false;
+                        input.removeAttribute('minlength');
+
+                        const group = input.closest('.form-group');
+                        if (group) group.style.display = 'none';
+                    }
+                });
+
+                const button = registerForm.querySelector('button[type="submit"]');
+
+                if (button) {
+                    button.textContent = 'Enregistrer mon profil';
+                }
+
+                const heading = registerForm.querySelector('h1, h2');
+
+                if (heading) {
+                    heading.textContent = 'Finaliser mon profil';
+                }
             }
 
 
@@ -395,6 +512,8 @@ document.addEventListener(
                     // -----------------------------------------
 
                     const data = {
+
+                        isGoogleCompletion: isGoogleCompletion,
 
                         firstName:
                             document
@@ -565,8 +684,66 @@ document.addEventListener(
 
                     try {
 
+                        if (isGoogleCompletion) {
+                            console.log('🔄 Mise à jour du profil Google...');
+
+                            const { data: authResult, error: userError } =
+                                await window.supabaseClient.auth.getUser();
+
+                            if (userError || !authResult.user) {
+                                throw new Error(
+                                    'Votre session Google a expiré. Reconnectez-vous.'
+                                );
+                            }
+
+                            const profilePayload = {
+                                first_name: data.firstName,
+                                birth_date: data.birthDate,
+                                gender: data.gender,
+                                city: data.city,
+                                country: data.country,
+                                denomination: data.denomination,
+                                church_frequency: data.churchFrequency,
+                                faith_engagement: data.faithEngagement,
+                                bio: data.bio,
+                                looking_for: data.lookingFor,
+                                favorite_verse: data.favoriteVerse || null,
+                                search_gender: data.searchGender,
+                                search_min_age: data.searchMinAge,
+                                search_max_age: data.searchMaxAge,
+                                search_distance: data.searchDistance,
+                                updated_at: new Date().toISOString()
+                            };
+
+                            const { data: updatedProfile, error: updateError } =
+                                await window.supabaseClient
+                                    .from('profiles')
+                                    .update(profilePayload)
+                                    .eq('id', authResult.user.id)
+                                    .select('id')
+                                    .maybeSingle();
+
+                            if (updateError) {
+                                throw updateError;
+                            }
+
+                            if (!updatedProfile) {
+                                throw new Error(
+                                    'Aucun profil existant n’a été mis à jour.'
+                                );
+                            }
+
+                            showAlert(
+                                'Votre profil a été complété avec succès !',
+                                'success'
+                            );
+
+                            window.location.href = 'search.html';
+                            return;
+                        }
+
                         console.log(
-                            '🔐 Création du compte...'
+                            '🔐 Création du compte classique...'
                         );
 
 
@@ -855,7 +1032,7 @@ document.addEventListener(
                             );
 
                             showAlert(
-                                'Email ou mot de passe incorrect.',
+                                'Identifiants incorrects. Pas de compte ? Inscrivez-vous !',
                                 'error'
                             );
 
@@ -946,104 +1123,6 @@ setTimeout(() => {
                 }
             );
         }
-
-        const googleLoginBtn =
-            document.getElementById(
-                'googleLoginBtn'
-            );
-
-        if (googleLoginBtn) {
-
-            console.log(
-                '🔵 Bouton Google détecté'
-            );
-
-
-            googleLoginBtn.addEventListener(
-                'click',
-                async () => {
-
-                    try {
-
-                        googleLoginBtn.disabled =
-                            true;
-
-                        googleLoginBtn.textContent =
-                            'Connexion avec Google...';
-
-
-                        const {
-                            data,
-                            error
-                        } =
-                            await window
-                                .supabaseClient
-                                .auth
-                                .signInWithOAuth({
-
-                                    provider:
-                                        'google',
-
-                                    options: {
-
-                                      redirectTo:
-    window.location.origin +
-    '/auth-callback.html'
-                                    }
-                                });
-
-
-                        if (error) {
-
-                            console.error(
-                                '❌ Erreur Google:',
-                                error
-                            );
-
-                            showAlert(
-                                'Erreur Google : ' +
-                                error.message,
-                                'error'
-                            );
-
-                            googleLoginBtn.disabled =
-                                false;
-
-                            googleLoginBtn.textContent =
-                                '🔵 Continuer avec Google';
-
-                            return;
-                        }
-
-
-                        console.log(
-                            '✅ Redirection Google...',
-                            data
-                        );
-
-                    } catch (error) {
-
-                        console.error(
-                            '❌ Erreur Google:',
-                            error
-                        );
-
-                        showAlert(
-                            'Erreur : ' +
-                            error.message,
-                            'error'
-                        );
-
-                        googleLoginBtn.disabled =
-                            false;
-
-                        googleLoginBtn.textContent =
-                            '🔵 Continuer avec Google';
-                    }
-                }
-            );
-        }
-
 
         // =================================================
         // MENU UTILISATEUR
