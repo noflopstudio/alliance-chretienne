@@ -7,18 +7,19 @@
 
 <title>Certification - Alliance Chrétienne</title>
 
+<link rel="stylesheet" href="css/alliance-theme.css">
 <style>
     :root {
-        --pink: #f43f5e;
-        --pink-dark: #e11d48;
-        --blue: #2563eb;
-        --blue-light: #eff6ff;
-        --pink-light: #fff1f2;
-        --dark: #172033;
-        --text: #475569;
-        --muted: #94a3b8;
+        --pink: #E9146C;
+        --pink-dark: #C20F5A;
+        --blue: #001E5B;
+        --blue-light: #EEF3FF;
+        --pink-light: #FFF0F6;
+        --dark: #00123D;
+        --text: #334155;
+        --muted: #64748B;
         --white: #ffffff;
-        --border: #e2e8f0;
+        --border: #DCE5F2;
         --green: #059669;
         --green-light: #ecfdf5;
         --orange: #ea580c;
@@ -41,15 +42,15 @@
         background:
             radial-gradient(
                 circle at 10% 10%,
-                rgba(244,63,94,.07),
+                rgba(213, 173, 88,.07),
                 transparent 30%
             ),
             radial-gradient(
                 circle at 90% 20%,
-                rgba(37,99,235,.07),
+                rgba(50, 20, 95,.07),
                 transparent 30%
             ),
-            #fff8f8;
+            #fbf9ff;
     }
 
     /* =========================
@@ -121,7 +122,7 @@
             );
 
         box-shadow:
-            0 5px 15px rgba(244,63,94,.2);
+            0 5px 15px rgba(213, 173, 88,.2);
     }
 
     /* =========================
@@ -161,11 +162,11 @@
             linear-gradient(
                 135deg,
                 var(--pink),
-                #7c3aed
+                #123B83
             );
 
         box-shadow:
-            0 12px 30px rgba(244,63,94,.22);
+            0 12px 30px rgba(213, 173, 88,.22);
     }
 
     .hero h1 {
@@ -200,7 +201,7 @@
         padding: 2rem;
 
         box-shadow:
-            0 15px 40px rgba(15,23,42,.08);
+            0 15px 40px rgba(21, 10, 46,.08);
 
         margin-bottom: 1.5rem;
     }
@@ -214,7 +215,7 @@
 
         padding-bottom: 1.5rem;
 
-        border-bottom: 1px solid #eef2f7;
+        border-bottom: 1px solid #FFF0F6;
     }
 
     .certification-title {
@@ -298,10 +299,10 @@
             linear-gradient(
                 135deg,
                 #fff,
-                #f8fafc
+                #fbf9ff
             );
 
-        border: 1px solid #eef2f7;
+        border: 1px solid #FFF0F6;
     }
 
     .feature-icon {
@@ -427,7 +428,7 @@
         padding: 1.7rem;
 
         box-shadow:
-            0 10px 30px rgba(15,23,42,.06);
+            0 10px 30px rgba(21, 10, 46,.06);
 
         margin-bottom: 1.5rem;
     }
@@ -511,8 +512,8 @@
         background:
             linear-gradient(
                 135deg,
-                #172033,
-                #0f172a
+                #00123D,
+                #00123D
             );
 
         color: white;
@@ -525,7 +526,7 @@
     }
 
     .cta p {
-        color: #cbd5e1;
+        color: #DCE7FF;
 
         max-width: 650px;
 
@@ -557,7 +558,7 @@
             );
 
         box-shadow:
-            0 8px 20px rgba(244,63,94,.3);
+            0 8px 20px rgba(213, 173, 88,.3);
 
         transition: .25s ease;
     }
@@ -566,7 +567,7 @@
         transform: translateY(-2px);
 
         box-shadow:
-            0 12px 28px rgba(244,63,94,.4);
+            0 12px 28px rgba(213, 173, 88,.4);
     }
 
     /* =========================
@@ -574,9 +575,9 @@
     ========================= */
 
     footer {
-        background: #172033;
+        background: #00123D;
 
-        color: #cbd5e1;
+        color: #DCE7FF;
 
         text-align: center;
 
@@ -595,7 +596,7 @@
     }
 
     .footer-links a {
-        color: #cbd5e1;
+        color: #DCE7FF;
 
         text-decoration: none;
 
@@ -668,6 +669,50 @@
     display: block;
 }
 
+
+
+/* ===== AC HERO UPGRADE (redesign pass) ===== */
+.hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.6rem;
+    padding: 3rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary, #001E5B) 0%, var(--dark, #00123D) 60%, #00123D 100%);
+    box-shadow: 0 25px 55px rgba(50, 20, 95, .28);
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(213, 173, 88, .22), transparent 42%),
+        radial-gradient(circle at 85% 90%, rgba(213, 173, 88, .14), transparent 40%);
+    pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-icon {
+    background: linear-gradient(135deg, var(--pink, #E9146C), var(--primary, #001E5B)) !important;
+    box-shadow: 0 12px 30px rgba(213,173,88,.25) !important;
+    color: #fff !important;
+    animation: acHeroIconFloat 3.2s ease-in-out infinite;
+}
+@keyframes acHeroIconFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(-3deg); }
+}
+.hero h1 { color: #fff !important; }
+.hero h1 span {
+    background: none !important;
+    -webkit-text-fill-color: unset !important;
+    color: var(--pink, #E9146C) !important;
+}
+.hero p { color: rgba(255,255,255,0.75) !important; }
+body.dark-mode .hero {
+    background: linear-gradient(135deg, var(--primary, #001E5B) 0%, var(--dark, #00123D) 60%, #00123D 100%) !important;
+}
+body.dark-mode .hero h1 { color: #fff !important; }
+body.dark-mode .hero p { color: rgba(255,255,255,0.72) !important; }
+
 </style>
 
 
@@ -700,10 +745,13 @@
 
 <!-- HERO -->
 
-<section class="hero">
+<section class="hero" data-ac-animate>
 
     <div class="hero-icon">
-        ✓
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.5 19 5v6c0 5-3.5 8.5-7 10.5C8.5 19.5 5 16 5 11V5l7-2.5z"/>
+            <path d="m8.5 11.5 2.3 2.3 4.7-4.8"/>
+        </svg>
     </div>
 
     <h1>Certification Alliance Chrétienne</h1>
@@ -719,14 +767,14 @@
 
 <!-- CERTIFICATION -->
 
-<section class="certification-card">
+<section class="certification-card" data-ac-animate>
 
     <div class="certification-top">
 
         <div class="certification-title">
 
             <div class="certification-title-icon">
-                🛡️
+                <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
 
             <div>
@@ -758,7 +806,7 @@
         <div class="feature">
 
             <div class="feature-icon">
-                🔎
+                <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
             </div>
 
             <div>
@@ -778,7 +826,7 @@
         <div class="feature">
 
             <div class="feature-icon">
-                🛡️
+                <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
 
             <div>
@@ -798,7 +846,10 @@
         <div class="feature">
 
             <div class="feature-icon">
-                ✓
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="m8 12 2.5 2.5L16 9"/>
+                </svg>
             </div>
 
             <div>
@@ -818,7 +869,10 @@
         <div class="feature">
 
             <div class="feature-icon">
-                ⏱️
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="13" r="8"/>
+                    <path d="M12 9v4l3 2M9 2h6"/>
+                </svg>
             </div>
 
             <div>
@@ -842,7 +896,7 @@
     <div class="important-box">
 
         <div class="important-title">
-            ⚠️ Important : le paiement ne garantit pas la certification
+            <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Important : le paiement ne garantit pas la certification
         </div>
 
         <p>
@@ -866,7 +920,11 @@
     <div class="refund-box">
 
         <div class="refund-title">
-            💰 En cas de refus : remboursement
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.2em;margin-right:6px;">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <path d="M2 10h20M12 14h.01"/>
+                <path d="m8 15-2 2 2 2"/>
+            </svg>En cas de refus : remboursement
         </div>
 
         <p>
@@ -950,7 +1008,7 @@
 
 <section class="cta">
 
-    <h2>Vous souhaitez faire certifier votre profil ? 🛡️</h2>
+    <h2>Vous souhaitez faire certifier votre profil ? <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></h2>
 
     <p>
         Assurez-vous que les informations de votre profil sont complètes,
@@ -987,7 +1045,7 @@
 </div>
 
 <p>
-    ✝️ Alliance Chrétienne — Une communauté fondée sur la foi,
+    <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;"><path d="M12 3v18"/><path d="M6 9h12"/></svg> Alliance Chrétienne — Une communauté fondée sur la foi,
     le respect et l'amour.
 </p>
 
@@ -998,5 +1056,6 @@
 
 </footer>
 
+<script src="js/ac-animations.js"></script>
 </body>
 </html>

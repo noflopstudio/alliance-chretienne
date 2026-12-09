@@ -20,3 +20,4 @@ supabase/.env.*
 !supabase/.env.example
 .vercel
 .env*
+.capgo

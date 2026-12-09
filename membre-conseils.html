@@ -9,6 +9,7 @@
 </title>
 
     <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/alliance-theme.css">
 
     <!-- Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -22,19 +23,19 @@
    ========================================================= */
 
 :root {
-    --primary-color: #2563eb;
-    --primary-dark: #1d4ed8;
-    --accent-pink: #f43f5e;
-    --accent-pink-dark: #e11d48;
+    --primary-color: #001E5B;
+    --primary-dark: #00123D;
+    --accent-pink: #E9146C;
+    --accent-pink-dark: #C20F5A;
 
-    --bg-light: #f8fafc;
+    --bg-light: #FFFFFF;
     --card-light: rgba(255, 255, 255, 0.94);
-    --text-dark: #0f172a;
-    --text-muted: #64748b;
+    --text-dark: #00123D;
+    --text-muted: #46516B;
 
-    --border-light: rgba(148, 163, 184, 0.20);
+    --border-light: rgba(0, 30, 91, 0.20);
 
-    --shadow: 0 25px 60px rgba(15, 23, 42, 0.12);
+    --shadow: 0 25px 60px rgba(0, 30, 91, 0.12);
     --radius: 28px;
 }
 
@@ -65,9 +66,9 @@ body {
     background:
         linear-gradient(
             135deg,
-            #eff6ff 0%,
-            #f8fafc 45%,
-            #fff1f2 100%
+            #FCE7F0 0%,
+            #FFFFFF 45%,
+            #FFF1F6 100%
         );
     color: var(--text-dark);
 }
@@ -95,7 +96,7 @@ body {
 .shape-1 {
     width: 320px;
     height: 320px;
-    background: #bfdbfe;
+    background: #F8C9DC;
     top: -100px;
     left: -90px;
 }
@@ -103,7 +104,7 @@ body {
 .shape-2 {
     width: 260px;
     height: 260px;
-    background: #fecdd3;
+    background: #FCE7F0;
     right: -80px;
     top: 18%;
     animation-delay: -4s;
@@ -112,7 +113,7 @@ body {
 .shape-3 {
     width: 220px;
     height: 220px;
-    background: #ddd6fe;
+    background: #FCE7F0;
     bottom: -70px;
     left: 20%;
     animation-delay: -7s;
@@ -121,7 +122,7 @@ body {
 .shape-4 {
     width: 180px;
     height: 180px;
-    background: #bae6fd;
+    background: #DCE8FA;
     bottom: 15%;
     right: 10%;
     animation-delay: -2s;
@@ -145,7 +146,7 @@ body {
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 
-    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    border-bottom: 1px solid rgba(0, 30, 91, 0.15);
 }
 
 .header-left {
@@ -176,7 +177,7 @@ body {
     color: white;
     font-size: 21px;
 
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
+    box-shadow: 0 8px 20px rgba(0, 30, 91, 0.22);
 }
 
 .header-actions {
@@ -186,9 +187,9 @@ body {
 }
 
 .header-btn {
-    border: 1px solid rgba(148, 163, 184, 0.20);
+    border: 1px solid rgba(0, 30, 91, 0.20);
     background: rgba(255, 255, 255, 0.75);
-    color: #475569;
+    color: #46516B;
 
     padding: 10px 15px;
     border-radius: 13px;
@@ -208,7 +209,7 @@ body {
 .header-btn:hover {
     transform: translateY(-2px);
     background: white;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 20px rgba(0, 30, 91, 0.08);
 }
 
 .dark-toggle {
@@ -239,7 +240,7 @@ body {
 }
 
 .profile-back-button:hover {
-    background: #f1f5f9;
+    background: #FCE7F0;
     transform: translateX(-2px);
 }
 
@@ -264,6 +265,40 @@ body {
     margin: 0 auto;
 }
 
+.settings-quicknav {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.settings-quicknav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color, #E8C7D5);
+    background: rgba(255,255,255,0.9);
+    color: var(--muted-color, #64708A);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all .22s ease;
+}
+
+.settings-quicknav a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    color: var(--dark-color, #001E5B);
+    border-color: rgba(213,173,88,0.3);
+}
+
+body.dark-mode .settings-quicknav a {
+    background: rgba(48,38,65,0.8);
+    border-color: rgba(0,30,91,0.2);
+    color: #d9cbe8;
+}
+
 /* =========================================================
    🛡️ HERO
    ========================================================= */
@@ -280,14 +315,14 @@ body {
 
     background: linear-gradient(
         135deg,
-        #2563eb 0%,
-        #4f46e5 45%,
-        #f43f5e 100%
+        #001E5B 0%,
+        #C20F5A 45%,
+        #E9146C 100%
     );
 
     color: white;
 
-    box-shadow: 0 30px 70px rgba(37, 99, 235, 0.22);
+    box-shadow: 0 30px 70px rgba(0, 30, 91, 0.22);
 
     animation: slideInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -350,7 +385,7 @@ body {
 }
 
 .security-hero h1 span {
-    color: #ffd400;
+    color: #FFFFFF;
 }
 
 .security-hero p {
@@ -410,7 +445,7 @@ body {
     background: var(--card-light);
     border: 1px solid var(--border-light);
     backdrop-filter: blur(14px);
-    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 18px 45px rgba(0, 30, 91, 0.08);
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     animation: slideInUp 0.7s ease-out both;
 }
@@ -421,7 +456,7 @@ body {
     width: 110px;
     height: 110px;
     border-radius: 50%;
-    background: rgba(37, 99, 235, 0.05);
+    background: rgba(0, 30, 91, 0.05);
     top: -55px;
     right: -55px;
     transition: transform 0.4s ease;
@@ -429,8 +464,8 @@ body {
 
 .security-card:hover {
     transform: translateY(-7px);
-    box-shadow: 0 28px 55px rgba(15, 23, 42, 0.13);
-    border-color: rgba(37, 99, 235, 0.30);
+    box-shadow: 0 28px 55px rgba(0, 30, 91, 0.13);
+    border-color: rgba(0, 30, 91, 0.30);
 }
 
 .security-card:hover::before {
@@ -473,9 +508,9 @@ body {
     justify-content: center;
     margin-bottom: 18px;
     border-radius: 18px;
-    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    background: linear-gradient(135deg, #FCE7F0, #ede3f7);
     font-size: 28px;
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.10);
+    box-shadow: 0 8px 20px rgba(0, 30, 91, 0.10);
     transition: transform 0.3s ease;
 }
 
@@ -528,7 +563,7 @@ body {
 .security-list li {
     position: relative;
     padding-left: 28px;
-    color: #475569;
+    color: #46516B;
     font-size: 14px;
     line-height: 1.55;
 }
@@ -561,9 +596,9 @@ body {
     padding: 34px 28px;
     border-radius: 24px;
     text-align: center;
-    background: linear-gradient(135deg, #1e3a8a, #2563eb, #be123c);
+    background: linear-gradient(135deg, #001E5B 0%, #E9146C 100%);
     color: white;
-    box-shadow: 0 25px 55px rgba(37, 99, 235, 0.18);
+    box-shadow: 0 25px 55px rgba(0, 30, 91, 0.18);
     animation: slideInUp 0.8s ease-out 1s both;
 }
 
@@ -612,7 +647,7 @@ body {
 .security-footer {
     text-align: center;
     margin-top: 28px;
-    color: #94a3b8;
+    color: #64708A;
     font-size: 13px;
 }
 
@@ -722,34 +757,34 @@ body {
 
 body.dark-mode,
 body.dark {
-    background: linear-gradient(135deg, #020617, #0f172a, #111827);
-    color: #f8fafc;
+    background: linear-gradient(135deg, #00123D, #00123D, #001E5B);
+    color: #FFFFFF;
 }
 
 body.dark-mode .security-header,
 body.dark .security-header {
-    background: rgba(15, 23, 42, 0.82);
-    border-color: rgba(148, 163, 184, 0.12);
+    background: rgba(0, 30, 91, 0.82);
+    border-color: rgba(0, 30, 91, 0.12);
 }
 
 body.dark-mode .brand,
 body.dark .brand {
-    color: #f8fafc;
+    color: #FFFFFF;
 }
 
 body.dark-mode .header-btn,
 body.dark .header-btn {
-    background: rgba(30, 41, 59, 0.85);
-    color: #cbd5e1;
-    border-color: #334155;
+    background: rgba(48, 38, 65, 0.85);
+    color: #d9cbe8;
+    border-color: #3d3350;
 }
 
 body.dark-mode .security-intro,
 body.dark-mode .security-card,
 body.dark .security-intro,
 body.dark .security-card {
-    background: rgba(30, 41, 59, 0.88);
-    border-color: #334155;
+    background: rgba(48, 38, 65, 0.88);
+    border-color: #3d3350;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.20);
 }
 
@@ -757,24 +792,24 @@ body.dark-mode .security-intro h2,
 body.dark-mode .security-card h3,
 body.dark .security-intro h2,
 body.dark .security-card h3 {
-    color: #f8fafc;
+    color: #FFFFFF;
 }
 
 body.dark-mode .security-intro p,
 body.dark-mode .security-card p,
 body.dark .security-intro p,
 body.dark .security-card p {
-    color: #94a3b8;
+    color: #64708A;
 }
 
 body.dark-mode .security-list li,
 body.dark .security-list li {
-    color: #cbd5e1;
+    color: #d9cbe8;
 }
 
 body.dark-mode .security-card-icon,
 body.dark .security-card-icon {
-    background: linear-gradient(135deg, #172554, #1e3a8a);
+    background: linear-gradient(135deg, #00123D, #00123D);
 }
 
 body.dark-mode .security-warning,
@@ -795,7 +830,7 @@ body.dark .security-warning h3 {
 
 body.dark-mode .security-footer,
 body.dark .security-footer {
-    color: #64748b;
+    color: #46516B;
 }
 
 /* =========================================================
@@ -1067,6 +1102,66 @@ body.dark .security-footer {
 }
 
 </style>
+
+<!-- BOUTON RETOUR UNIFORME — MODÈLE CERTIFICATION -->
+<style id="uniform-profile-back-button">
+.profile-back-button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    margin-right: 8px !important;
+    border: none !important;
+    border-radius: 50% !important;
+    color: var(--dark-color, #001E5B) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    font-size: 2rem !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    transform: none !important;
+    transition: background .2s ease, transform .2s ease !important;
+}
+
+.profile-back-button:hover {
+    background: #f5f0fa !important;
+    transform: translateX(-2px) !important;
+}
+
+.profile-back-button:active {
+    transform: scale(.92) !important;
+}
+
+body.dark-mode .profile-back-button {
+    color: var(--white, #ffffff) !important;
+}
+
+body.dark-mode .profile-back-button:hover {
+    background: rgba(255, 255, 255, .08) !important;
+}
+
+@media (max-width: 480px) {
+    .profile-back-button {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        font-size: 24px !important;
+        transform: none !important;
+    }
+
+    .profile-back-button:hover {
+        transform: translateX(-2px) !important;
+    }
+
+    .profile-back-button:active {
+        transform: scale(.92) !important;
+    }
+}
+</style>
+
 </head>
 
 <body>
@@ -1082,9 +1177,7 @@ body.dark .security-footer {
 </div>
 
 <header class="simple-header">
-    <a href="javascript:history.back()" class="profile-back-button" aria-label="Retour">
-        ‹
-    </a>
+    <a href="javascript:history.back()" class="profile-back-button" aria-label="Retour">‹</a>
 </header>
     <main class="security-page">
 
@@ -1125,7 +1218,7 @@ body.dark .security-footer {
     <svg class="inline-security-icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>
     </svg>
-    <span>Prenez soin de vous</span>
+    <span data-i18n-text>Prenez soin de vous</span>
 </h2>
 
 <p data-i18n="security.intro.description">
@@ -1143,12 +1236,51 @@ body.dark .security-footer {
                  📋 CONSEILS
                  ====================================================== -->
 
-            <section class="security-grid">
+            <nav class="settings-quicknav" data-ac-animate style="margin-bottom:1.5rem;">
+                <a href="#sec-argent"><span class="ac-nav-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="5" width="20" height="14" rx="2"/>
+        <path d="M2 10h20M6 15h4"/>
+    </svg>
+</span><span>Argent</span></a>
+                <a href="#sec-demandes"><span class="ac-nav-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 2.8 19a1.5 1.5 0 0 0 1.3 2.2h15.8a1.5 1.5 0 0 0 1.3-2.2L12 3z"/>
+        <path d="M12 9v5m0 3h.01"/>
+    </svg>
+</span><span>Demandes</span></a>
+                <a href="#sec-infos"><span class="ac-nav-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
+</span><span>Infos perso</span></a>
+                <a href="#sec-temps"><span class="ac-nav-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5l3 2"/>
+    </svg>
+</span><span>Prendre son temps</span></a>
+                <a href="#sec-suspect"><span class="ac-nav-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+        <circle cx="12" cy="12" r="3"/>
+    </svg>
+</span><span>Comportements suspects</span></a>
+                <a href="#sec-rencontre"><span class="ac-nav-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/>
+        <circle cx="12" cy="10" r="2.5"/>
+    </svg>
+</span><span>Rencontre</span></a>
+            </nav>
+
+            <section class="security-grid" data-ac-stagger>
 
 
                 <!-- 💳 ARGENT -->
 
-                <article class="security-card security-warning">
+                <article class="security-card security-warning" id="sec-argent">
 
                     <div class="security-card-icon">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1187,7 +1319,7 @@ body.dark .security-footer {
 
                 <!-- 🚨 DEMANDES D'ARGENT -->
 
-                <article class="security-card">
+                <article class="security-card" id="sec-demandes">
 
                     <div class="security-card-icon">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1218,7 +1350,7 @@ body.dark .security-footer {
 
                 <!-- 🔒 INFORMATIONS -->
 
-                <article class="security-card">
+                <article class="security-card" id="sec-infos">
 
                     <div class="security-card-icon">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1251,7 +1383,7 @@ body.dark .security-footer {
 
                 <!-- 📱 COMMUNICATION -->
 
-                <article class="security-card">
+                <article class="security-card" id="sec-temps">
 
                     <div class="security-card-icon">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1289,7 +1421,7 @@ body.dark .security-footer {
 
                 <!-- 👀 COMPORTEMENT -->
 
-                <article class="security-card">
+                <article class="security-card" id="sec-suspect">
 
                     <div class="security-card-icon">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1330,7 +1462,7 @@ body.dark .security-footer {
 
                 <!-- ❤️ RENCONTRE -->
 
-                <article class="security-card">
+                <article class="security-card" id="sec-rencontre">
 
                     <div class="security-card-icon">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1404,7 +1536,7 @@ body.dark .security-footer {
             <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
             <path d="m9 12 2 2 4-4"/>
         </svg>
-        <span>Votre sécurité compte pour Alliance Chrétienne</span>
+        <span data-i18n-text>Votre sécurité compte pour Alliance Chrétienne</span>
     </span>
 
 </div>
@@ -1512,5 +1644,6 @@ body.dark .security-footer {
 
     </script>
 
+<script src="js/ac-animations.js"></script>
 </body>
 </html>

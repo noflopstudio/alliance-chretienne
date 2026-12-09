@@ -9,6 +9,7 @@
 </title>
 
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/alliance-theme.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/i18n.js"></script>
@@ -16,27 +17,27 @@
 <style>
 
 :root {
-    --primary-color: #2563eb;
-    --primary-light: #eff6ff;
+    --primary-color: #32145f;
+    --primary-light: #f3eefa;
 
-    --accent-pink: #f43f5e;
-    --accent-pink-light: #fff1f2;
+    --accent-pink: #d5ad58;
+    --accent-pink-light: #fdf6e8;
 
-    --dark-color: #1e293b;
-    --text-color: #475569;
-    --muted-color: #94a3b8;
+    --dark-color: #302641;
+    --text-color: #5c5270;
+    --muted-color: #82788f;
 
     --white: #ffffff;
-    --border-color: #e2e8f0;
+    --border-color: #e3d9ef;
 
     --success-color: #10b981;
     --danger-color: #ef4444;
 
-    --light-color: #f8fafc;
+    --light-color: #fbf9ff;
 
-    --shadow: 0 20px 40px rgba(244, 63, 94, 0.08);
+    --shadow: 0 20px 40px rgba(213, 173, 88, 0.08);
     --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
-    --shadow-hover: 0 20px 45px rgba(244, 63, 94, 0.14);
+    --shadow-hover: 0 20px 45px rgba(213, 173, 88, 0.16);
 }
 
 * {
@@ -59,9 +60,9 @@ body {
     overflow-x: hidden;
 
     background:
-        radial-gradient(circle at 10% 10%, rgba(244, 63, 94, 0.05), transparent 30%),
-        radial-gradient(circle at 90% 20%, rgba(37, 99, 235, 0.05), transparent 30%),
-        #fff8f8;
+        radial-gradient(circle at 8% 0%, rgba(213, 173, 88, 0.08), transparent 32%),
+        radial-gradient(circle at 92% 18%, rgba(50, 20, 95, 0.07), transparent 34%),
+        #fbf9ff;
 
     color: var(--text-color);
 
@@ -83,127 +84,306 @@ body {
     padding: 0 16px;
 }
 
+/* ===== FOND DECORATIF ===== */
+
+.animated-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.floating-shape {
+    position: absolute;
+    bottom: -160px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(213, 173, 88, 0.10), rgba(50, 20, 95, 0.08));
+    backdrop-filter: blur(5px);
+    animation: favFloatUp 18s infinite linear;
+}
+
+.floating-shape:nth-child(1) { width: 70px; height: 70px; left: 6%; animation-duration: 14s; }
+.floating-shape:nth-child(2) { width: 120px; height: 120px; left: 24%; animation-duration: 20s; animation-delay: 2s; }
+.floating-shape:nth-child(3) { width: 48px; height: 48px; left: 48%; animation-duration: 12s; animation-delay: 4s; }
+.floating-shape:nth-child(4) { width: 95px; height: 95px; left: 70%; animation-duration: 22s; animation-delay: 1s; }
+.floating-shape:nth-child(5) { width: 55px; height: 55px; left: 88%; animation-duration: 16s; animation-delay: 3s; }
+
+@keyframes favFloatUp {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-115vh) rotate(260deg); opacity: 0; }
+}
+
+/* ===== HEADER ===== */
+
 header {
     position: sticky;
     top: 0;
     z-index: 100;
 }
 
-.navbar {
-    min-height: 72px;
-    background: rgba(255, 255, 255, 0.96);
-    border-bottom: 1px solid var(--border-color);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-    backdrop-filter: blur(12px);
+.simple-header {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
 }
 
-.navbar .container {
-    min-height: 72px;
+.simple-header .container {
     display: flex;
     align-items: center;
-}
-
-.logo a {
-    text-decoration: none;
-}
-
-.logo h1 {
-    margin: 0;
-    color: var(--dark-color);
-    font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: -0.4px;
-}
-
-.register-logo img {
-    width: 50px;
-    height: auto;
-    display: block;
+    gap: 0.75rem;
+    min-height: 72px;
 }
 
 .profile-back-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
-    margin-right: 8px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     color: var(--dark-color);
-    background: transparent;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
     text-decoration: none;
-    font-size: 2rem;
-    font-weight: 400;
-    line-height: 1;
-    transition: background .2s ease, transform .2s ease;
+    transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
+    transform: translateY(20px);
 }
 
 .profile-back-button:hover {
-    background: #f1f5f9;
-    transform: translateX(-2px);
+    background: #ffffff;
+    transform: translateY(20px) translateX(-3px);
+    box-shadow: var(--shadow-hover);
 }
 
 .profile-back-button:active {
-    transform: scale(.92);
+    transform: translateY(20px) scale(.92);
+}
+
+.header-crumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem 0.45rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    color: var(--dark-color);
+    font-weight: 700;
+    font-size: 0.85rem;
+    transform: translateY(20px);
+    opacity: 0;
+    animation: favFadeIn .7s ease-out .15s forwards;
+}
+
+.header-crumb .ac-icon-badge {
+    width: 26px;
+    height: 26px;
+    font-size: 0.85rem;
+}
+
+@keyframes favFadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 main {
     min-height: calc(100vh - 145px);
 }
 
+/* ===== HERO ===== */
+
 .favorites-section {
-    padding: 2.5rem 0;
+    padding: 1rem 0 3rem;
+}
+
+.favorites-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0.5rem 0 2rem;
+    padding: 1.9rem 2rem;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--primary-color) 0%, #1d0b3d 60%, #150a2e 100%);
+    box-shadow: 0 25px 50px rgba(50, 20, 95, 0.28);
+}
+
+.favorites-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(213, 173, 88, 0.22), transparent 42%),
+        radial-gradient(circle at 90% 85%, rgba(213, 173, 88, 0.14), transparent 40%);
+    pointer-events: none;
+}
+
+.hero-heart-ring {
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--accent-pink), #f1d99a, var(--accent-pink));
+    animation: heroRingSpin 9s linear infinite;
+}
+
+.hero-heart-ring::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1d0b3d, var(--primary-color));
+}
+
+.hero-heart-ring svg {
+    position: relative;
+    z-index: 1;
+    width: 34px;
+    height: 34px;
+    stroke: var(--accent-pink);
+    fill: rgba(213, 173, 88, 0.22);
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,.35));
+    animation: heroHeartBeat 2.4s ease-in-out infinite;
+}
+
+@keyframes heroRingSpin { to { transform: rotate(360deg); } }
+
+@keyframes heroHeartBeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.14); }
+    30% { transform: scale(0.98); }
+    45% { transform: scale(1.08); }
+}
+
+.hero-text {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .page-title {
-    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.9rem;
     font-weight: 800;
-    letter-spacing: -0.7px;
-    margin: 0 0 0.5rem;
-    background: linear-gradient(135deg, var(--dark-color), var(--accent-pink));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    letter-spacing: -0.6px;
+    margin: 0 0 0.35rem;
+    color: var(--white);
     animation: favoriteTitle 0.7s ease-out;
 }
 
+.page-title .favorite-inline-icon { display: none; }
+
 .page-description {
-    margin: 0 0 1.7rem;
-    color: var(--muted-color);
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    max-width: 480px;
+    color: rgba(255,255,255,0.72);
     font-size: 0.95rem;
     line-height: 1.6;
     animation: favoriteTitle 0.7s ease-out;
 }
 
 @keyframes favoriteTitle {
-    from {
-        opacity: 0;
-        transform: translateY(-15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(-15px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
+.hero-stat {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    min-width: 92px;
+    padding: 0.9rem 1rem;
+    border-radius: 1.1rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    backdrop-filter: blur(6px);
+}
+
+.hero-stat strong {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent-pink);
+    line-height: 1;
+}
+
+.hero-stat span {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.65);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+}
+
+/* ===== TOOLBAR / FILTRES ===== */
+
+.favorites-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.4rem;
+}
+
+.fav-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: rgba(255,255,255,0.9);
+    color: var(--muted-color);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .22s ease;
+}
+
+.fav-filter:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    color: var(--dark-color);
+}
+
+.fav-filter.active {
+    background: linear-gradient(135deg, var(--primary-color), #1d0b3d);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(50,20,95,0.25);
+}
+
+/* ===== GRILLE / CARTES ===== */
+
 .favorites-container {
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(244, 63, 94, 0.10);
-    border-radius: 1.35rem;
-    box-shadow: var(--shadow);
-    overflow: hidden;
     animation: favoritesContainerIn 0.7s ease-out;
 }
 
 @keyframes favoritesContainerIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 .favorites-header {
@@ -211,40 +391,41 @@ main {
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    padding: 1.35rem 1.5rem;
-    background: linear-gradient(135deg, #ffffff, #fff7f8);
-    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1.1rem;
 }
 
 .favorites-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     margin: 0;
     color: var(--dark-color);
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 800;
 }
+
+.favorites-header h2 .favorite-inline-icon { display: none; }
 
 /* COMPTEUR */
 .favorite-count {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 28px;
-    height: 28px;
+    min-width: 26px;
+    height: 26px;
     padding: 0 8px;
-    margin-left: 0.5rem;
     border-radius: 999px;
-    background: linear-gradient(135deg, var(--accent-pink), #e11d48);
+    background: linear-gradient(135deg, var(--accent-pink), #a47a2d);
     color: white;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 800;
-    box-shadow: 0 4px 10px rgba(244,63,94,0.25);
+    box-shadow: 0 4px 10px rgba(213, 173, 88,0.25);
 }
 
 .favorites-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-    padding: 1.5rem;
+    gap: 1.4rem;
 }
 
 .favorite-card {
@@ -252,47 +433,61 @@ main {
     overflow: hidden;
     background: var(--white);
     border: 1px solid var(--border-color);
-    border-radius: 1.25rem;
+    border-radius: 1.4rem;
     box-shadow: var(--shadow-sm);
-    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-    animation: favoriteCardIn 0.5s ease-out both;
+    transition: transform 0.32s cubic-bezier(.22,1,.36,1), box-shadow 0.32s ease, border-color 0.32s ease;
+    animation: favoriteCardIn 0.55s cubic-bezier(.22,1,.36,1) both;
 }
 
+.favorite-card.fav-hidden { display: none; }
+
 .favorite-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-8px);
     box-shadow: var(--shadow-hover);
-    border-color: rgba(244, 63, 94, 0.20);
+    border-color: rgba(213, 173, 88, 0.25);
 }
 
 @keyframes favoriteCardIn {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(22px) scale(.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* PHOTO */
+/* PHOTO + SCRIM */
 
 .favorite-photo-wrapper {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #f8fafc, #eef2ff);
+    aspect-ratio: 4 / 5;
+    background: linear-gradient(135deg, #fbf9ff, #eef2ff);
 }
 
 .favorite-photo {
     display: block;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    height: 100%;
     object-fit: cover;
-    transition: transform 0.4s ease;
+    transition: transform 0.5s cubic-bezier(.22,1,.36,1);
 }
 
 .favorite-card:hover .favorite-photo {
-    transform: scale(1.045);
+    transform: scale(1.07);
+}
+
+.favorite-scrim {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 62%;
+    background: linear-gradient(0deg, rgba(21,10,46,0.92) 0%, rgba(21,10,46,0.55) 45%, transparent 100%);
+    pointer-events: none;
+}
+
+.favorite-onphoto {
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0.9rem;
+    z-index: 1;
+    color: #fff;
 }
 
 /* COEUR SUR PHOTO */
@@ -301,39 +496,48 @@ main {
     position: absolute;
     top: 12px;
     right: 12px;
+    z-index: 2;
     width: 38px;
     height: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: rgba(255,255,255,0.94);
-    color: var(--accent-pink);
-    font-size: 1.05rem;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+    background: rgba(21,10,46,0.35);
     backdrop-filter: blur(8px);
+    transition: transform .22s ease, background .22s ease;
 }
 
-/* CONTENU TEXTE */
-
-.favorite-content {
-    padding: 1.1rem;
+.favorite-heart:hover {
+    transform: scale(1.1);
+    background: rgba(21,10,46,0.55);
 }
+
+.favorite-heart .favorite-inline-icon {
+    width: 21px;
+    height: 21px;
+    stroke: #fff;
+    fill: rgba(213, 173, 88, 0.45);
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,.5));
+}
+
+/* CONTENU TEXTE SUR PHOTO */
 
 .favorite-name {
     display: flex;
     align-items: center;
-    color: var(--dark-color);
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     font-weight: 800;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.25rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,.35);
 }
 
 .favorite-info {
-    color: var(--muted-color);
-    font-size: 0.85rem;
-    line-height: 1.55;
-    min-height: 22px;
+    color: rgba(255,255,255,0.82);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    min-height: 20px;
+    text-shadow: 0 1px 6px rgba(0,0,0,.3);
 }
 
 /* BADGE CERTIFIÉ */
@@ -346,20 +550,23 @@ main {
     height: 19px;
     margin-left: 6px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary-color), #1d4ed8);
-    color: white;
+    background: linear-gradient(135deg, var(--accent-pink), #a47a2d);
+    color: #1d0b3d;
     font-size: 11px;
-    font-weight: 800;
-    box-shadow: 0 3px 8px rgba(37,99,235,0.22);
+    font-weight: 900;
+    box-shadow: 0 3px 8px rgba(213,173,88,0.35);
 }
 
-/* ACTIONS */
+/* ACTIONS (sous la photo) */
+
+.favorite-content {
+    padding: 0.85rem;
+}
 
 .favorite-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.55rem;
-    margin-top: 1rem;
+    gap: 0.5rem;
 }
 
 .favorite-actions a,
@@ -367,28 +574,46 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 0.35rem;
     min-height: 40px;
-    padding: 0.6rem 0.55rem;
+    padding: 0.6rem 0.5rem;
     border: none;
-    border-radius: 0.7rem;
+    border-radius: 0.8rem;
     text-decoration: none;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 750;
     cursor: pointer;
     transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.favorite-actions a::after,
+.remove-favorite::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.35) 50%, transparent 80%);
+    transform: translateX(-120%);
+    transition: transform .6s ease;
+}
+
+.favorite-actions a:hover::after,
+.remove-favorite:hover::after {
+    transform: translateX(120%);
 }
 
 /* Bouton profil */
 
 .profile-btn {
-    background: linear-gradient(135deg, var(--accent-pink), #e11d48);
+    background: linear-gradient(135deg, var(--accent-pink), #a47a2d);
     color: white;
-    box-shadow: 0 5px 14px rgba(244,63,94,0.18);
+    box-shadow: 0 5px 14px rgba(213, 173, 88,0.22);
 }
 
 .profile-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(244,63,94,0.28);
+    box-shadow: 0 8px 20px rgba(213, 173, 88,0.32);
 }
 
 /* Bouton message */
@@ -396,13 +621,13 @@ main {
 .message-btn {
     background: var(--primary-light);
     color: var(--primary-color);
-    border: 1px solid rgba(37,99,235,0.10);
+    border: 1px solid rgba(50, 20, 95,0.10);
 }
 
 .message-btn:hover {
     transform: translateY(-2px);
-    background: #dbeafe;
-    border-color: rgba(37,99,235,0.20);
+    background: #ede3f7;
+    border-color: rgba(50, 20, 95,0.20);
 }
 
 /* Supprimer */
@@ -421,16 +646,19 @@ main {
 }
 
 .loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    padding: 4rem 2rem;
+    padding: 4.5rem 2rem;
     color: var(--muted-color);
     font-size: 0.9rem;
 }
 
 .error-state {
-    margin: 1.5rem;
-    padding: 1rem;
-    border-radius: 0.85rem;
+    margin: 0;
+    padding: 1.1rem 1.3rem;
+    border-radius: 1rem;
     background: #fee2e2;
     color: #991b1b;
     border: 1px solid rgba(239,68,68,0.15);
@@ -441,41 +669,68 @@ main {
     text-align: center;
     padding: 4.5rem 2rem;
     color: var(--muted-color);
-    background: radial-gradient(circle at center, #fff7f8, #ffffff 65%);
+    background: rgba(255,255,255,0.7);
+    border: 1px dashed var(--border-color);
+    border-radius: 1.6rem;
 }
 
 .empty-icon {
-    width: 76px;
-    height: 76px;
+    position: relative;
+    width: 84px;
+    height: 84px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 1rem;
+    margin: 0 auto 1.1rem;
     border-radius: 50%;
     background: var(--accent-pink-light);
-    font-size: 2rem;
-    box-shadow: 0 10px 25px rgba(244,63,94,0.10);
+    box-shadow: 0 12px 28px rgba(213, 173, 88,0.14);
+    animation: emptyIconFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes emptyIconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
 }
 
 .empty-state strong {
     display: block;
     color: var(--dark-color);
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     font-weight: 800;
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.5rem;
 }
 
 .empty-state p {
-    max-width: 450px;
-    margin: 0 auto;
+    max-width: 440px;
+    margin: 0 auto 1.3rem;
     line-height: 1.6;
     font-size: 0.9rem;
 }
 
+.empty-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--primary-color), #1d0b3d);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 750;
+    font-size: 0.88rem;
+    box-shadow: 0 12px 26px rgba(50,20,95,0.25);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.empty-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px rgba(50,20,95,0.32);
+}
+
 footer {
     padding: 1.5rem 0;
-    background: rgba(255,255,255,0.90);
-    border-top: 1px solid var(--border-color);
+    background: transparent;
     text-align: center;
 }
 
@@ -488,6 +743,18 @@ footer p {
 @media (max-width: 900px) {
     .favorites-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .favorites-hero {
+        flex-wrap: wrap;
+    }
+
+    .hero-stat {
+        order: 3;
+        width: 100%;
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.5rem;
     }
 }
 
@@ -504,36 +771,40 @@ footer p {
         margin: 0;
     }
 
-    .navbar,
-    .navbar .container {
+    .simple-header .container {
         min-height: 64px;
     }
 
-    .logo h1 {
-        font-size: 1rem;
+    .favorites-section {
+        padding: 0.5rem 0 1.4rem;
     }
 
-    .favorites-section {
-        padding: 1.4rem 0;
+    .favorites-hero {
+        padding: 1.4rem 1.3rem;
+        gap: 1rem;
+        border-radius: 1.3rem;
+    }
+
+    .hero-heart-ring {
+        width: 62px;
+        height: 62px;
+    }
+
+    .hero-heart-ring svg {
+        width: 26px;
+        height: 26px;
     }
 
     .page-title {
-        font-size: 1.5rem;
+        font-size: 1.35rem;
     }
 
     .page-description {
-        font-size: 0.88rem;
-    }
-
-    .favorites-header {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 1.1rem;
+        font-size: 0.85rem;
     }
 
     .favorites-grid {
         grid-template-columns: 1fr;
-        padding: 1rem;
         gap: 1rem;
     }
 
@@ -543,151 +814,68 @@ footer p {
 }
 
 @media (max-width: 480px) {
-    .favorites-container {
-        border-radius: 0;
-    }
-
     .favorite-card {
-        border-radius: 1rem;
-    }
-
-    .favorites-grid {
-        padding: 0.75rem;
+        border-radius: 1.1rem;
     }
 }
 
 body.dark-mode {
     background:
-        radial-gradient(circle at 10% 10%, rgba(244,63,94,0.10), transparent 30%),
-        radial-gradient(circle at 90% 20%, rgba(37,99,235,0.08), transparent 30%),
-        #0f172a;
-    color: #e2e8f0;
+        radial-gradient(circle at 10% 10%, rgba(213, 173, 88,0.12), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(50, 20, 95,0.10), transparent 30%),
+        #150a2e;
+    color: #e3d9ef;
 }
 
-body.dark-mode .navbar {
-    background: rgba(15,23,42,0.96);
-    border-color: rgba(148,163,184,0.15);
-}
-
-body.dark-mode .logo h1 {
-    color: #f8fafc;
-}
-
-body.dark-mode .favorites-container {
-    background: #1e293b;
-    border-color: rgba(148,163,184,0.15);
-}
-
-body.dark-mode .favorites-header {
-    background: linear-gradient(135deg, #1e293b, #172033);
-    border-color: rgba(148,163,184,0.15);
+body.dark-mode .profile-back-button,
+body.dark-mode .header-crumb,
+body.dark-mode .fav-filter {
+    background: rgba(48, 38, 65, 0.85);
+    border-color: rgba(130, 120, 143,0.2);
+    color: #e3d9ef;
 }
 
 body.dark-mode .favorites-header h2 {
-    color: #f8fafc;
+    color: #fbf9ff;
 }
 
 body.dark-mode .favorite-card {
-    background: #1e293b;
-    border-color: rgba(148,163,184,0.15);
+    background: #302641;
+    border-color: rgba(130, 120, 143,0.15);
 }
 
 body.dark-mode .favorite-card:hover {
-    border-color: rgba(244,63,94,0.30);
-}
-
-body.dark-mode .favorite-name {
-    color: #f8fafc;
-}
-
-body.dark-mode .favorite-info {
-    color: #94a3b8;
+    border-color: rgba(213, 173, 88,0.30);
 }
 
 body.dark-mode .message-btn {
-    background: rgba(37,99,235,0.12);
-    color: #60a5fa;
-    border-color: rgba(37,99,235,0.20);
+    background: rgba(50, 20, 95,0.22);
+    color: #9b6fc2;
+    border-color: rgba(50, 20, 95,0.30);
 }
 
 body.dark-mode .message-btn:hover {
-    background: rgba(37,99,235,0.20);
+    background: rgba(50, 20, 95,0.32);
 }
 
 body.dark-mode .remove-favorite {
-    background: rgba(244,63,94,0.10);
-    color: #fb7185;
-    border-color: rgba(244,63,94,0.15);
+    background: rgba(213, 173, 88,0.12);
+    color: #debd75;
+    border-color: rgba(213, 173, 88,0.18);
 }
 
 body.dark-mode .empty-state {
-    background: radial-gradient(circle at center, rgba(244,63,94,0.08), #1e293b 70%);
+    background: rgba(48,38,65,0.6);
+    border-color: rgba(130,120,143,0.2);
 }
 
 body.dark-mode .empty-state strong {
-    color: #f8fafc;
-}
-
-body.dark-mode footer {
-    background: #1e293b;
-    border-color: rgba(148,163,184,0.15);
+    color: #fbf9ff;
 }
 
 @media (max-width: 480px) {
-
-    header {
-        height: 52px !important;
-        min-height: 52px !important;
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    .navbar {
-        height: 52px !important;
-        min-height: 52px !important;
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    .navbar .container {
-        height: 52px !important;
-        min-height: 52px !important;
-        padding: 0 0.75rem !important;
-        border: none !important;
-    }
-
-    .register-logo img {
-        width: 38px !important;
-    }
-
-    .profile-back-button {
-        width: 32px !important;
-        height: 32px !important;
-        font-size: 24px !important;
-    }
+    header { height: auto !important; min-height: 0 !important; border: none !important; box-shadow: none !important; }
 }
-
-
-@media (max-width: 480px) {
-    .profile-back-button,
-    .logo {
-        transform: translateY(-16px);
-    }
-}
-
-/* Bouton retour — descendre légèrement */
-.profile-back-button {
-    transform: translateY(20px) !important;
-}
-
-.simple-header {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-}
-
-
 
 .favorite-inline-icon {
     width: 19px;
@@ -701,48 +889,13 @@ body.dark-mode footer {
     vertical-align: middle;
 }
 
-.page-title,
-.favorites-header h2,
-.favorite-actions a,
-.favorite-actions button {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.favorite-heart {
-    background: transparent;
-    box-shadow: none;
-    backdrop-filter: none;
-    color: #fff;
-}
-
-.favorite-heart .favorite-inline-icon {
-    width: 25px;
-    height: 25px;
-    stroke: #fff;
-    fill: rgba(244, 63, 94, 0.28);
-    filter: drop-shadow(0 1px 3px rgba(0,0,0,.65));
-}
-
-.empty-icon {
-    background: transparent;
-    box-shadow: none;
-}
-
-.empty-icon .favorite-inline-icon {
-    width: 42px;
-    height: 42px;
-    color: var(--accent-pink);
-}
-
 .favorite-loading-icon {
-    width: 22px;
-    height: 22px;
-    margin: 0 auto 0.6rem;
+    width: 24px;
+    height: 24px;
+    margin: 0 auto 0.75rem;
     display: block;
     fill: none;
-    stroke: currentColor;
+    stroke: var(--accent-pink);
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -754,8 +907,14 @@ body.dark-mode footer {
 }
 
 .favorite-actions .favorite-inline-icon {
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
+}
+
+.empty-icon .favorite-inline-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--accent-pink);
 }
 
 </style>
@@ -775,9 +934,15 @@ body.dark-mode footer {
 </div>
 
 <header class="simple-header">
-    <a href="javascript:history.back()" class="profile-back-button" aria-label="Retour">
-        <svg class="favorite-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-    </a>
+    <div class="container">
+        <a href="javascript:history.back()" class="profile-back-button" aria-label="Retour">
+            <svg class="favorite-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </a>
+        <span class="header-crumb">
+            <span class="ac-icon-badge round">💛</span>
+            <span data-i18n="favorites.title">Mes favoris</span>
+        </span>
+    </div>
 </header>
 
 <main>
@@ -786,39 +951,46 @@ body.dark-mode footer {
 
 <div class="container">
 
-<h2 class="page-title">
-    <svg class="favorite-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
-    <span data-i18n="favorites.title">Mes favoris</span>
-</h2>
+<div class="favorites-hero" data-ac-animate="scale">
 
-<p class="page-description" data-i18n="favorites.description">
-    Retrouvez les membres que vous avez ajoutés à vos favoris.
-</p>
+    <div class="hero-heart-ring">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+    </div>
+
+    <div class="hero-text">
+        <h2 class="page-title">
+            <span data-i18n="favorites.title">Mes favoris</span>
+        </h2>
+
+        <p class="page-description" data-i18n="favorites.description">
+            Retrouvez les membres que vous avez ajoutés à vos favoris.
+        </p>
+    </div>
+
+    <div class="hero-stat">
+        <strong id="favoriteHeroCount">0</strong>
+        <span data-i18n="favorites.counter_label">Favoris</span>
+    </div>
+
+</div>
+
+<div class="favorites-toolbar" id="favoritesToolbar" data-ac-animate>
+    <button type="button" class="fav-filter active" data-filter="all">
+        <span data-i18n="favorites.filter_all">Tous</span>
+    </button>
+    <button type="button" class="fav-filter" data-filter="verified">
+        ✓ <span data-i18n="favorites.filter_verified">Certifiés</span>
+    </button>
+    <button type="button" class="fav-filter" data-filter="recent">
+        <span data-i18n="favorites.filter_recent">Récemment ajoutés</span>
+    </button>
+</div>
 
 <div id="favoritesContainer">
 
     <div class="favorites-container">
 
-        <div class="favorites-header">
-
-            <h2>
-    <svg class="favorite-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
-    <span data-i18n="favorites.your_favorites">Vos favoris</span>
-
-    <span
-        class="favorite-count"
-        id="favoriteCount"
-    >
-        0
-    </span>
-</h2>
-
-        </div>
-
-        <div
-            class="favorites-grid"
-            id="favoritesGrid"
-        >
+        <div class="favorites-grid" id="favoritesGrid" data-ac-stagger>
 
            <div class="loading" style="grid-column:1/-1;">
     <svg class="favorite-loading-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" /><path d="M12 3v5m0-5 4 2"/></svg>
@@ -869,11 +1041,11 @@ const defaultAvatar =
                 cx="50"
                 cy="50"
                 r="50"
-                fill="#e2e8f0"
+                fill="#e3d9ef"
             />
 
-            <circle cx="50" cy="37" r="15" fill="none" stroke="#94a3b8" stroke-width="5"/>
-            <path d="M20 88c2-18 14-27 30-27s28 9 30 27" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="50" cy="37" r="15" fill="none" stroke="#82788f" stroke-width="5"/>
+            <path d="M20 88c2-18 14-27 30-27s28 9 30 27" fill="none" stroke="#82788f" stroke-width="5" stroke-linecap="round"/>
         </svg>
     `);
 
@@ -917,6 +1089,46 @@ function calculateAge(birthDate) {
     }
 
     return age;
+}
+
+function updateHeroCount(n) {
+    const hero = document.getElementById('favoriteHeroCount');
+    if (hero) hero.textContent = n;
+}
+
+function setupFavoriteFilters() {
+
+    const toolbar = document.getElementById('favoritesToolbar');
+    if (!toolbar || toolbar.dataset.wired) return;
+    toolbar.dataset.wired = '1';
+
+    toolbar.addEventListener('click', (event) => {
+
+        const btn = event.target.closest('.fav-filter');
+        if (!btn) return;
+
+        toolbar.querySelectorAll('.fav-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const mode = btn.dataset.filter;
+        const cards = document.querySelectorAll('.favorite-card');
+
+        cards.forEach((card, index) => {
+
+            let show = true;
+
+            if (mode === 'verified') {
+                show = !!card.querySelector('.verified-badge');
+            } else if (mode === 'recent') {
+                show = index < 6;
+            }
+
+            card.classList.toggle('fav-hidden', !show);
+
+        });
+
+    });
+
 }
 
 
@@ -992,28 +1204,13 @@ async function chargerFavoris() {
             !favoris.length
         ) {
 
+            updateHeroCount(0);
+
             container.innerHTML = `
 
                 <div class="favorites-container">
 
-                    <div class="favorites-header">
-
-  <h2>
-    <span>
-        ${t(
-            'favorites.your_favorites',
-            'Vos favoris'
-        )}
-    </span>
-
-    <span class="favorite-count">
-        0
-    </span>
-</h2>
-
-                    </div>
-
-                    <div class="empty-state">
+                    <div class="empty-state" data-ac-animate="scale">
 
                         <div class="empty-icon"><svg class="favorite-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></div>
 
@@ -1024,9 +1221,13 @@ async function chargerFavoris() {
                       <p>
     ${t(
         'favorites.empty_description',
-        'Vous n\'avez pas encore ajouté de membre à vos favoris.'
+        'Vous n\\'avez pas encore ajouté de membre à vos favoris.'
     )}
 </p>
+
+                        <a class="empty-cta" href="search.html">
+                            <span>${t('favorites.empty_cta', 'Découvrir des membres')}</span>
+                        </a>
 
                     </div>
 
@@ -1123,11 +1324,13 @@ async function chargerFavoris() {
             !favorisComplets.length
         ) {
 
+            updateHeroCount(0);
+
             container.innerHTML = `
 
                 <div class="favorites-container">
 
-                    <div class="empty-state">
+                    <div class="empty-state" data-ac-animate="scale">
 
                         <div class="empty-icon"><svg class="favorite-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></div>
 
@@ -1144,6 +1347,10 @@ async function chargerFavoris() {
     )}
 </p>
 
+                        <a class="empty-cta" href="search.html">
+                            <span>${t('favorites.empty_cta', 'Découvrir des membres')}</span>
+                        </a>
+
                     </div>
 
                 </div>
@@ -1153,6 +1360,8 @@ async function chargerFavoris() {
             return;
         }
 
+
+        updateHeroCount(favorisComplets.length);
 
         container.innerHTML = `
 
@@ -1180,10 +1389,8 @@ async function chargerFavoris() {
 
 </div>
 
-                </div>
 
-
-                <div class="favorites-grid">
+                <div class="favorites-grid" id="favoritesGrid" data-ac-stagger>
 
                     ${favorisComplets
                         .map(
@@ -1200,7 +1407,7 @@ async function chargerFavoris() {
                                     <article
                                         class="favorite-card"
                                         id="fav-${escapeHtml(profile.id)}"
-                                        style="animation-delay:${index * 0.05}s"
+                                        style="animation-delay:${index * 0.06}s"
                                     >
 
                                         <div class="favorite-photo-wrapper">
@@ -1212,24 +1419,23 @@ async function chargerFavoris() {
                                                 loading="lazy"
                                             >
 
+                                            <div class="favorite-scrim"></div>
+
                                             <div class="favorite-heart"><svg class="favorite-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></div>
 
-                                        </div>
+                                            <div class="favorite-onphoto">
 
+                                                <div class="favorite-name">
 
-                                        <div class="favorite-content">
-
-                                            <div class="favorite-name">
-
-                                              ${escapeHtml(
+                                                  ${escapeHtml(
     profile.first_name ||
     t('favorites.member', 'Membre')
 )}
 
-                                                ${
-                                                    profile.is_verified
-                                                        ? `
-                                                            <span
+                                                    ${
+                                                        profile.is_verified
+                                                            ? `
+                                                                <span
     class="verified-badge"
     title="${escapeHtml(
         t('favorites.verified_member', 'Membre certifié')
@@ -1237,45 +1443,51 @@ async function chargerFavoris() {
 >
     ✓
 </span>
-                                                        `
-                                                        : ''
-                                                }
+                                                            `
+                                                            : ''
+                                                    }
 
-                                            </div>
+                                                </div>
 
 
-                                            <div class="favorite-info">
+                                                <div class="favorite-info">
 
-                                                ${
-                                                  age
+                                                    ${
+                                                      age
     ? escapeHtml(age) +
       ' ' +
       t('favorites.years_old', 'ans')
     : ''
-                                                }
+                                                    }
 
-                                                ${
-                                                    age &&
-                                                    profile.city
-                                                        ? ' · '
-                                                        : ''
-                                                }
+                                                    ${
+                                                        age &&
+                                                        profile.city
+                                                            ? ' · '
+                                                            : ''
+                                                    }
 
-                                                ${escapeHtml(
-                                                    profile.city || ''
-                                                )}
+                                                    ${escapeHtml(
+                                                        profile.city || ''
+                                                    )}
 
-                                                ${
-                                                    profile.country
-                                                        ? ' · ' +
-                                                          escapeHtml(
-                                                              profile.country
-                                                          )
-                                                        : ''
-                                                }
+                                                    ${
+                                                        profile.country
+                                                            ? ' · ' +
+                                                              escapeHtml(
+                                                                  profile.country
+                                                              )
+                                                            : ''
+                                                    }
+
+                                                </div>
 
                                             </div>
 
+                                        </div>
+
+
+                                        <div class="favorite-content">
 
                                             <div class="favorite-actions">
 
@@ -1323,6 +1535,8 @@ async function chargerFavoris() {
             </div>
 
         `;
+
+        setupFavoriteFilters();
 
     }
 
@@ -1478,6 +1692,10 @@ async function supprimerFavori(profileId) {
                                 current - 1
                             );
 
+                        updateHeroCount(
+                            Math.max(0, current - 1)
+                        );
+
                     }
 
                 }
@@ -1525,5 +1743,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 </script>
 
+<script src="js/ac-animations.js"></script>
 </body>
 </html>

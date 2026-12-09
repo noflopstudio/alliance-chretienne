@@ -4,7 +4,7 @@ let isProfileAdvancing = false;
 
 const allianceProfileStackStyle = document.createElement('style');
 allianceProfileStackStyle.textContent = `
-/* ALLIANCE CHRETIENNE - DESIGN PREMIUM ROUGE */
+/* ALLIANCE CHRETIENNE - ROSE ET BLEU MARINE */
 
 .profile-grid.profile-stack {
     position: relative;
@@ -120,8 +120,8 @@ allianceProfileStackStyle.textContent = `
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 22px;
-    padding: 10px 16px;
+    gap: 12px;
+    padding: 10px 12px;
     background: #fff;
 }
 
@@ -135,7 +135,7 @@ allianceProfileStackStyle.textContent = `
     border: 1px solid #f2e8ed;
     border-radius: 50%;
     background: #fff;
-    color: #c2185b;
+    color: #001E5B;
     font-size: 24px;
     cursor: pointer;
     box-shadow: 0 7px 20px rgba(45, 20, 35, .075);
@@ -151,14 +151,20 @@ allianceProfileStackStyle.textContent = `
     width: 72px;
     height: 72px;
     border: none;
-    background: linear-gradient(135deg, #ff4778, #e60063);
+    background: #E9146C;
     color: #fff;
     font-size: 29px;
-    box-shadow: 0 10px 26px rgba(230, 0, 99, .28);
+    box-shadow: 0 10px 26px rgba(233, 20, 108, .25);
 }
 
 .profile-stack .profile-card-actions .btn-like:hover {
-    box-shadow: 0 14px 32px rgba(230, 0, 99, .36);
+    box-shadow: 0 14px 32px rgba(233, 20, 108, .32);
+}
+
+.profile-stack .profile-card-actions .btn-view {
+    background: #F2F5FC;
+    color: #001E5B;
+    border: 1px solid #DCE5F5;
 }
 
 .profile-stack .profile-card-actions button:disabled {
@@ -191,6 +197,49 @@ allianceProfileStackStyle.textContent = `
     opacity: 0;
     transform: translateY(35px) scale(.88);
     pointer-events: none;
+}
+
+
+/* Une seule carte visible : aucun bord des profils suivants */
+.profile-stack .profile-card:not(.is-stack-top):not(.is-swiping-left):not(.is-swiping-right) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(0) scale(.94) !important;
+    pointer-events: none !important;
+}
+
+/* Transition fluide de la carte suivante */
+.profile-stack .profile-card.is-stack-top {
+    visibility: visible !important;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Glissement façon Tinder */
+.profile-stack .profile-card.is-swiping-left {
+    opacity: 0 !important;
+    visibility: visible !important;
+    transform: translate3d(-140%, 35px, 0) rotate(-20deg) !important;
+    pointer-events: none !important;
+    transition:
+        transform 380ms cubic-bezier(.32,.02,.68,.35),
+        opacity 300ms ease !important;
+}
+
+.profile-stack .profile-card.is-swiping-right {
+    opacity: 0 !important;
+    visibility: visible !important;
+    transform: translate3d(140%, 35px, 0) rotate(20deg) !important;
+    pointer-events: none !important;
+    transition:
+        transform 380ms cubic-bezier(.32,.02,.68,.35),
+        opacity 300ms ease !important;
+}
+
+.profile-stack .profile-card.is-stack-top {
+    opacity: 1;
+    visibility: visible !important;
+    transform: translateY(0) scale(1);
 }
 
 .profile-stack .profile-card.is-stack-top:hover {
@@ -391,9 +440,9 @@ startPresence();
 
 await loadProfiles();
 
-    document.getElementById('searchBtn').addEventListener('click', filterProfiles);
-    document.getElementById('resetBtn').addEventListener('click', resetFilters);
-    document.getElementById('resetBtnAlt').addEventListener('click', resetFilters);
+    document.getElementById('searchBtn')?.addEventListener('click', filterProfiles);
+    document.getElementById('resetBtn')?.addEventListener('click', resetFilters);
+    document.getElementById('resetBtnAlt')?.addEventListener('click', resetFilters);
     document.getElementById('logoutButton').addEventListener('click', (e) => {
         e.preventDefault();
         logout();
@@ -682,9 +731,29 @@ function createProfileCard(profile, age) {
         </div>
 
         <div class="profile-card-actions">
-            <button type="button" class="btn-pass" aria-label="Passer ce profil" title="Passer">✕</button>
-            <button type="button" class="btn-like" aria-label="Aimer ce profil" title="J'aime">♥</button>
-            <button type="button" class="btn-message" aria-label="Voir le profil" title="Voir le profil">◉</button>
+            <button type="button" class="btn-pass" aria-label="Passer ce profil" title="Passer">
+                <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" focusable="false">
+                    <path d="M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5"
+                          fill="none" stroke="currentColor" stroke-width="2.2"
+                          stroke-linecap="round"/>
+                </svg>
+            </button>
+            <button type="button" class="btn-like" aria-label="Aimer ce profil" title="J'aime">
+                <svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true" focusable="false">
+                    <path d="M20.8 8.7c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"
+                          fill="currentColor" stroke="currentColor"
+                          stroke-width="1.2" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button type="button" class="btn-view" aria-label="Voir directement le profil" title="Voir le profil">
+                <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" focusable="false">
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"
+                          fill="none" stroke="currentColor" stroke-width="1.9"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="3"
+                            fill="none" stroke="currentColor" stroke-width="1.9"/>
+                </svg>
+            </button>
         </div>
     `;
 
@@ -717,8 +786,9 @@ function createProfileCard(profile, age) {
         likeProfile(profile.id, profile.first_name || 'Utilisateur');
     });
 
-    card.querySelector('.btn-message').addEventListener('click', () => {
-        viewProfile(profile.id);
+    card.querySelector('.btn-view').addEventListener('click', () => {
+        window.location.href =
+            `membre-profil.html?id=${encodeURIComponent(profile.id)}`;
     });
 
     return card;
@@ -1653,25 +1723,14 @@ function startChat(userId, userName) {
 
 function filterProfiles() {
     const gender = document.getElementById('filterGender').value;
-    const minAge = parseInt(document.getElementById('filterMinAge').value) || 0;
-   const maxAgeElement = document.getElementById('filterMaxAge');
-
-const maxAge = maxAgeElement
-    ? parseInt(maxAgeElement.value) || 150
-    : 150;
     const denomination = document.getElementById('filterDenomination').value;
     const city = document.getElementById('filterCity').value.toLowerCase();
-    const faithEngagement = document.getElementById('filterFaithEngagement').value;
 
     let filtered = allProfiles.filter(profile => {
-        const age = calculateAge(profile.birth_date);
-
         // Appliquer les filtres
         if (gender && profile.gender !== gender) return false;
-        if (age < minAge || age > maxAge) return false;
         if (denomination && profile.denomination !== denomination) return false;
         if (city && !profile.city.toLowerCase().includes(city)) return false;
-        if (faithEngagement && profile.faith_engagement !== faithEngagement) return false;
 
         return true;
     });
@@ -1685,16 +1744,10 @@ const maxAge = maxAgeElement
 }
 
 function resetFilters() {
-    document.getElementById('filterGender').value = '';
-    document.getElementById('filterMinAge').value = '';
-  const maxAgeElement = document.getElementById('filterMaxAge');
-
-if (maxAgeElement) {
-    maxAgeElement.value = '';
-}
-    document.getElementById('filterDenomination').value = '';
-    document.getElementById('filterCity').value = '';
-    document.getElementById('filterFaithEngagement').value = '';
+    ['filterGender', 'filterDenomination', 'filterCity'].forEach(id => {
+        const field = document.getElementById(id);
+        if (field) field.value = '';
+    });
 
     displayProfiles(allProfiles);
     showAlert('✅ Filtres réinitialisés', 'success');

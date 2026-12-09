@@ -1,3 +1,17 @@
+/* Icônes SVG de la modération des photos */
+const ADMIN_PHOTO_ICONS = {
+    camera: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="15" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="m8 6 1.5-2h5L16 6"/></svg>',
+    clock: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    check: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>',
+    x: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>',
+    user: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>',
+    calendar: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+    star: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+    eye: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+    help: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.4 1.9c-1.2 1-1.9 1.4-1.9 3.1M12 17.5v.1"/></svg>',
+    error: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>',
+};
+
 /* ==========================================================
    ADMIN PHOTOS - ALLIANCE CHRÉTIENNE
    Modération des photos des membres
@@ -131,7 +145,7 @@ async function loadAdminPhotos() {
 
     grid.innerHTML = `
         <div class="photos-empty">
-            ⏳ Chargement des photos...
+            ${ADMIN_PHOTO_ICONS.clock} Chargement des photos...
         </div>
     `;
 
@@ -185,7 +199,7 @@ async function loadAdminPhotos() {
         grid.innerHTML = `
             <div class="photos-empty">
 
-                ❌ Impossible de charger les photos.
+                ${ADMIN_PHOTO_ICONS.error} Impossible de charger les photos.
 
                 <br><br>
 
@@ -275,7 +289,7 @@ function renderAdminPhotos(photos) {
         grid.innerHTML = `
             <div class="photos-empty">
 
-                📷 Aucune photo trouvée.
+                ${ADMIN_PHOTO_ICONS.camera} Aucune photo trouvée.
 
             </div>
         `;
@@ -344,12 +358,12 @@ function renderAdminPhotos(photos) {
             <div class="photo-card-content">
 
                 <div class="photo-member-name">
-                    👤 ${escapeHtml(memberName)}
+                    ${ADMIN_PHOTO_ICONS.user} ${escapeHtml(memberName)}
                 </div>
 
 
                 <div class="photo-date">
-                    📅 ${date}
+                    ${ADMIN_PHOTO_ICONS.calendar} ${date}
                 </div>
 
 
@@ -363,7 +377,7 @@ function renderAdminPhotos(photos) {
                                     opacity: 0.8;
                                 "
                             >
-                                ⭐ Photo principale
+                                ${ADMIN_PHOTO_ICONS.star} Photo principale
                             </div>
                         `
                         : ''
@@ -377,7 +391,7 @@ function renderAdminPhotos(photos) {
                         class="photo-action-btn photo-view-btn"
                         onclick="openPhotoModal('${escapeAttribute(photo.photo_url)}')"
                     >
-                        👁️ Voir
+                        ${ADMIN_PHOTO_ICONS.eye} Voir
                     </button>
 
 
@@ -389,7 +403,7 @@ function renderAdminPhotos(photos) {
                                     class="photo-action-btn photo-approve-btn"
                                     onclick="approvePhoto('${photo.id}')"
                                 >
-                                    ✅ Approuver
+                                    ${ADMIN_PHOTO_ICONS.check} Approuver
                                 </button>
 
                                 <button
@@ -397,7 +411,7 @@ function renderAdminPhotos(photos) {
                                     class="photo-action-btn photo-reject-btn"
                                     onclick="rejectPhoto('${photo.id}')"
                                 >
-                                    ❌ Rejeter
+                                    ${ADMIN_PHOTO_ICONS.x} Rejeter
                                 </button>
                             `
                             : ''
@@ -426,16 +440,16 @@ function getStatusLabel(status) {
     switch (status) {
 
         case 'pending':
-            return '⏳ En attente';
+            return `${ADMIN_PHOTO_ICONS.clock} En attente`;
 
         case 'approved':
-            return '✅ Approuvée';
+            return `${ADMIN_PHOTO_ICONS.check} Approuvée`;
 
         case 'rejected':
-            return '❌ Rejetée';
+            return `${ADMIN_PHOTO_ICONS.x} Rejetée`;
 
         default:
-            return '❓ Inconnu';
+            return `${ADMIN_PHOTO_ICONS.help} Inconnu`;
     }
 
 }
@@ -506,7 +520,7 @@ const { error: notificationError } = await client
         recipient_id: photo.profile_id,
         sender_id: (await client.auth.getUser()).data.user.id,
         type: 'photo_approved',
-        content: '📷 Votre photo a été approuvée et est maintenant visible sur votre profil.',
+        content: 'Votre photo a été approuvée et est maintenant visible sur votre profil.',
         data: {
             photo_id: photoId,
             photo_url: photo.photo_url,
@@ -647,7 +661,7 @@ if (notificationError) {
         // ==================================================
 
         showAdminPhotoMessage(
-            '✅ Photo approuvée avec succès.',
+            'Photo approuvée avec succès.',
             'success'
         );
 
@@ -661,7 +675,7 @@ if (notificationError) {
         );
 
         showAdminPhotoMessage(
-            '❌ Erreur lors de l’approbation : ' +
+            'Erreur lors de l’approbation : ' +
             (error.message || 'Erreur inconnue'),
             'error'
         );
@@ -741,7 +755,7 @@ const { error: notificationError } =
             recipient_id: photo.profile_id,
            sender_id: (await window.supabaseClient.auth.getUser()).data.user.id,
             type: 'photo_rejected',
-            content: '📷 Votre photo a été rejetée par l’administration. Veuillez envoyer une nouvelle photo conforme aux règles de la communauté.',
+            content: 'Votre photo a été rejetée par l’administration. Veuillez envoyer une nouvelle photo conforme aux règles de la communauté.',
             data: {
                 photo_id: photoId,
                 photo_url: photo.photo_url,
@@ -770,7 +784,7 @@ if (notificationError) {
 
 
         showAdminPhotoMessage(
-            '❌ Photo rejetée.',
+            'Photo rejetée.',
             'success'
         );
 

@@ -11,6 +11,7 @@
 </title>
 
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/alliance-theme.css">
 
 <!-- Supabase chargé UNE seule fois -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -18,22 +19,22 @@
 <style>
 
 :root {
-    --primary-color: #2563eb;
-    --primary-light: #eff6ff;
-    --accent-pink: #f43f5e;
-    --accent-pink-light: #fff1f2;
-    --dark-color: #1e293b;
+    --primary-color: #001E5B;
+    --primary-light: #EEF3FF;
+    --accent-pink: #E9146C;
+    --accent-pink-light: #FCEAF2;
+    --dark-color: #102D5C;
     --text-color: #475569;
-    --muted-color: #94a3b8;
+    --muted-color: #64748B;
     --white: #ffffff;
-    --border-color: #e2e8f0;
+    --border-color: #DCE5F5;
     --success-color: #10b981;
     --danger-color: #ef4444;
-    --light-color: #f8fafc;
+    --light-color: #F7F9FF;
 
-    --shadow: 0 20px 40px rgba(244, 63, 94, 0.08);
+    --shadow: 0 20px 40px rgba(233, 20, 108, 0.08);
     --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
-    --shadow-hover: 0 20px 45px rgba(244, 63, 94, 0.14);
+    --shadow-hover: 0 20px 45px rgba(233, 20, 108, 0.16);
 }
 
 * {
@@ -56,50 +57,108 @@ body {
     overflow-x: hidden;
 
     background:
-        radial-gradient(circle at 10% 10%, rgba(244, 63, 94, 0.05), transparent 30%),
-        radial-gradient(circle at 90% 20%, rgba(37, 99, 235, 0.05), transparent 30%),
-        #fff8f8;
+        radial-gradient(circle at 8% 0%, rgba(233, 20, 108, 0.08), transparent 32%),
+        radial-gradient(circle at 92% 18%, rgba(0, 30, 91, 0.07), transparent 34%),
+        #F7F9FF;
 
     color: var(--text-color);
 
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
     transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
 }
 
 body.dark-mode {
     background:
-        radial-gradient(circle at 10% 10%, rgba(244,63,94,0.10), transparent 30%),
-        #0f172a;
-    color: #e2e8f0;
+        radial-gradient(circle at 10% 10%, rgba(233, 20, 108,0.12), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(0, 30, 91,0.10), transparent 30%),
+        #00123D;
+    color: #DCE5F5;
 }
 
-.register-logo img {
-    width: 50px;
-    height: auto;
-    display: block;
+.container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* ===== FOND DECORATIF ===== */
+
+.animated-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.floating-shape {
+    position: absolute;
+    bottom: -160px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(233, 20, 108, 0.10), rgba(0, 30, 91, 0.08));
+    backdrop-filter: blur(5px);
+    animation: notifFloatUp 18s infinite linear;
+}
+
+.floating-shape:nth-child(1) { width: 70px; height: 70px; left: 6%; animation-duration: 14s; }
+.floating-shape:nth-child(2) { width: 120px; height: 120px; left: 24%; animation-duration: 20s; animation-delay: 2s; }
+.floating-shape:nth-child(3) { width: 48px; height: 48px; left: 48%; animation-duration: 12s; animation-delay: 4s; }
+.floating-shape:nth-child(4) { width: 95px; height: 95px; left: 70%; animation-duration: 22s; animation-delay: 1s; }
+.floating-shape:nth-child(5) { width: 55px; height: 55px; left: 88%; animation-duration: 16s; animation-delay: 3s; }
+
+@keyframes notifFloatUp {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-115vh) rotate(260deg); opacity: 0; }
+}
+
+/* ===== HEADER ===== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.simple-header {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+.simple-header .container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 72px;
 }
 
 .profile-back-button {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
-    margin-right: 8px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     color: var(--dark-color);
-    background: transparent;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
     text-decoration: none;
-    font-size: 2rem;
-    font-weight: 400;
-    line-height: 1;
-    transition: background .2s ease, transform .2s ease;
+    transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
 }
 
 .profile-back-button:hover {
-    background: #f1f5f9;
-    transform: translateX(-2px);
+    background: #ffffff;
+    transform: translateX(-3px);
+    box-shadow: var(--shadow-hover);
 }
 
 .profile-back-button:active {
@@ -107,36 +166,106 @@ body.dark-mode {
 }
 
 body.dark-mode .profile-back-button {
-    color: #f8fafc;
+    background: rgba(0, 30, 91, 0.85);
+    border-color: rgba(71, 85, 105,0.2);
+    color: #DCE5F5;
 }
 
-body.dark-mode .profile-back-button:hover {
-    background: rgba(255,255,255,0.08);
+.profile-back-button .notification-inline-icon {
+    width: 21px;
+    height: 21px;
 }
 
-section > .container > h2 {
-    font-size: 2rem;
-    font-weight: 800;
-    letter-spacing: -0.7px;
-    margin-bottom: 1.5rem;
+.header-crumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem 0.45rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    color: var(--dark-color);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
 
-    background: linear-gradient(135deg, var(--dark-color), var(--accent-pink));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+body.dark-mode .header-crumb {
+    background: rgba(0, 30, 91, 0.85);
+    border-color: rgba(71, 85, 105,0.2);
+    color: #DCE5F5;
+}
 
+/* ===== HERO ===== */
+
+.notifications-page-title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0.5rem 0 1.7rem;
+    padding: 1.9rem 2rem;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    background: linear-gradient(120deg, #001E5B 0%, #123B83 48%, #E9146C 100%);
+    box-shadow: 0 25px 50px rgba(0, 30, 91, 0.28);
+    color: var(--white);
     animation: notificationTitle 0.7s ease-out;
 }
 
+.notifications-page-title::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(233, 20, 108, 0.22), transparent 42%),
+        radial-gradient(circle at 90% 85%, rgba(233, 20, 108, 0.14), transparent 40%);
+    pointer-events: none;
+}
+
+.notif-bell-ring {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #E9146C;
+    animation: notifRingSpin 9s linear infinite;
+}
+
+.notif-bell-ring::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #E9146C, #C20F5A);
+}
+
+.notif-bell-ring svg {
+    position: relative;
+    z-index: 1;
+    width: 32px;
+    height: 32px;
+    stroke: #FFFFFF;
+}
+
+@keyframes notifRingSpin { to { transform: rotate(360deg); } }
+
 @keyframes notificationTitle {
-    from {
-        opacity: 0;
-        transform: translateY(-15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(-15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.notifications-page-title > span[data-i18n="notifications.title"] {
+    position: relative;
+    z-index: 1;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.6px;
 }
 
 #alertContainer {
@@ -148,18 +277,19 @@ section > .container > h2 {
     grid-template-columns: 270px 1fr;
     gap: 1.5rem;
     margin-bottom: 2rem;
+    align-items: start;
 }
 
 .notifications-filters {
-    background: linear-gradient(145deg, rgba(255,255,255,0.98), rgba(255,241,242,0.85));
-    border: 1px solid rgba(244, 63, 94, 0.12);
-    border-radius: 1.35rem;
+    position: sticky;
+    top: 92px;
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(233, 20, 108, 0.14);
+    border-radius: 1.4rem;
     box-shadow: var(--shadow);
-    padding: 1.5rem;
-    height: fit-content;
-    position: relative;
+    padding: 1.4rem;
     overflow: hidden;
-    animation: slideLeft 0.7s ease-out;
+    backdrop-filter: blur(10px);
 }
 
 .notifications-filters::before {
@@ -169,92 +299,100 @@ section > .container > h2 {
     height: 130px;
     top: -70px;
     right: -60px;
-    background: linear-gradient(135deg, rgba(244,63,94,0.10), rgba(37,99,235,0.08));
+    background: linear-gradient(135deg, rgba(233, 20, 108,0.12), rgba(0, 30, 91,0.10));
     border-radius: 50%;
 }
 
 .notifications-filters h3 {
     position: relative;
     color: var(--dark-color);
-    font-size: 1.05rem;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     font-weight: 800;
     margin-bottom: 1rem;
 }
 
 body.dark-mode .notifications-filters {
-    background: linear-gradient(145deg, rgba(30,41,59,0.95), rgba(15,23,42,0.95));
-    border-color: rgba(244,63,94,0.20);
+    background: rgba(0, 30, 91,0.9);
+    border-color: rgba(233, 20, 108,0.20);
 }
 
 body.dark-mode .notifications-filters h3 {
-    color: #f8fafc;
+    color: #F7F9FF;
 }
 
 .filter-btn {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.65rem;
     width: 100%;
-    padding: 0.8rem 1rem;
-    margin-bottom: 0.6rem;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 0.5rem;
     border: 1.5px solid var(--border-color);
     background: rgba(255,255,255,0.8);
-    border-radius: 0.85rem;
+    border-radius: 0.9rem;
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 650;
+    font-size: 0.86rem;
     color: var(--text-color);
     transition: all 0.25s ease;
 }
 
 .filter-btn:hover {
-    transform: translateX(5px);
-    border-color: rgba(244,63,94,0.35);
+    transform: translateX(4px);
+    border-color: rgba(233, 20, 108,0.4);
     background: var(--accent-pink-light);
-    color: var(--accent-pink);
-    box-shadow: 0 5px 15px rgba(244,63,94,0.08);
+    color: #E9146C;
+    box-shadow: 0 5px 15px rgba(233, 20, 108,0.10);
 }
 
 .filter-btn.active {
-    background: linear-gradient(135deg, var(--accent-pink), #e11d48);
+    background: linear-gradient(135deg, var(--accent-pink), #E9146C);
     color: var(--white);
     border-color: transparent;
-    box-shadow: 0 8px 20px rgba(244,63,94,0.28);
+    box-shadow: 0 8px 20px rgba(233, 20, 108,0.28);
 }
 
 .filter-btn.active:hover {
-    transform: translateX(4px) translateY(-1px);
-    box-shadow: 0 10px 25px rgba(244,63,94,0.35);
+    transform: translateX(3px) translateY(-1px);
+    box-shadow: 0 10px 25px rgba(233, 20, 108,0.35);
 }
 
 body.dark-mode .filter-btn {
-    background: rgba(30,41,59,0.70);
-    border-color: rgba(148,163,184,0.20);
-    color: #cbd5e1;
+    background: rgba(21, 10, 46,0.5);
+    border-color: rgba(71, 85, 105,0.20);
+    color: #DCE5F5;
 }
 
 body.dark-mode .filter-btn:hover {
-    background: rgba(244,63,94,0.12);
-    color: #fb7185;
+    background: rgba(233, 20, 108,0.14);
+    color: #FF8AB8;
 }
 
 .notifications-list {
-    background-color: var(--white);
-    border-radius: 1.35rem;
+    background: var(--white);
+    border-radius: 1.4rem;
     box-shadow: var(--shadow);
     overflow: hidden;
-    border: 1px solid rgba(244,63,94,0.10);
-    animation: slideRight 0.7s ease-out;
+    border: 1px solid rgba(233, 20, 108,0.12);
+    animation: notifSlideIn 0.6s ease-out;
+}
+
+@keyframes notifSlideIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 body.dark-mode .notifications-list {
-    background: #1e293b;
-    border-color: rgba(148,163,184,0.15);
+    background: #FFFFFF;
+    border-color: rgba(0, 30, 91, 0.12);
 }
 
 .notifications-header {
-    padding: 1.35rem 1.5rem;
-    background: linear-gradient(135deg, #ffffff, #fff7f8);
+    padding: 1.3rem 1.5rem;
+    background: linear-gradient(135deg, #ffffff, #F7F9FF);
     border-bottom: 1px solid var(--border-color);
     display: flex;
     justify-content: space-between;
@@ -263,53 +401,70 @@ body.dark-mode .notifications-list {
 }
 
 .notifications-header h2 {
+    display: flex;
+    align-items: center;
     margin: 0;
     color: var(--dark-color);
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 800;
 }
 
 body.dark-mode .notifications-header {
-    background: linear-gradient(135deg, #1e293b, #172033);
-    border-color: rgba(148,163,184,0.15);
+    background: linear-gradient(135deg, #F7F9FF, #EEF3FF);
+    border-color: rgba(71, 85, 105,0.15);
 }
 
 body.dark-mode .notifications-header h2 {
-    color: #f8fafc;
+    color: #F7F9FF;
 }
 
 .notification-count {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 28px;
-    height: 28px;
+    min-width: 26px;
+    height: 26px;
     padding: 0 8px;
-    margin-left: 0.5rem;
+    margin-left: 0.55rem;
     border-radius: 999px;
-    background: linear-gradient(135deg, var(--accent-pink), #e11d48);
+    background: linear-gradient(135deg, var(--accent-pink), #E9146C);
     color: white;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 800;
-    box-shadow: 0 4px 10px rgba(244,63,94,0.25);
+    box-shadow: 0 4px 10px rgba(233, 20, 108,0.25);
 }
 
 .mark-all-btn {
-    background: linear-gradient(135deg, var(--primary-color), #1d4ed8);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #001E5B 0%, #E9146C 100%);
     color: var(--white);
     border: none;
-    padding: 0.65rem 1rem;
-    border-radius: 0.75rem;
+    padding: 0.65rem 1.05rem;
+    border-radius: 0.85rem;
     cursor: pointer;
     font-weight: 700;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     transition: all 0.25s ease;
-    box-shadow: 0 5px 15px rgba(37,99,235,0.22);
+    box-shadow: 0 5px 15px rgba(0, 30, 91,0.25);
+}
+
+.mark-all-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.3) 50%, transparent 80%);
+    transform: translateX(-120%);
+    transition: transform .6s ease;
 }
 
 .mark-all-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(37,99,235,0.30);
+    box-shadow: 0 10px 22px rgba(0, 30, 91,0.34);
+}
+
+.mark-all-btn:hover::after {
+    transform: translateX(120%);
 }
 
 #notificationsList {
@@ -317,7 +472,7 @@ body.dark-mode .notifications-header h2 {
 }
 
 .notification-item {
-    padding: 1.35rem 1.5rem;
+    padding: 1.2rem 1.5rem;
     border-bottom: 1px solid var(--border-color);
     display: flex;
     gap: 1rem;
@@ -332,65 +487,59 @@ body.dark-mode .notifications-header h2 {
 }
 
 .notification-item:hover {
-    background: linear-gradient(90deg, #fff7f8, #ffffff);
-    transform: translateX(3px);
+    background: linear-gradient(90deg, #F7F9FF, #ffffff);
+    transform: translateX(4px);
 }
 
 body.dark-mode .notification-item {
-    background: #1e293b;
-    border-color: rgba(148,163,184,0.12);
+    background: #102D5C;
+    border-color: rgba(71, 85, 105,0.12);
 }
 
 body.dark-mode .notification-item:hover {
-    background: #253247;
+    background: #102D5C;
 }
 
 .notification-item.unread {
-    background: linear-gradient(90deg, rgba(244,63,94,0.065), rgba(255,255,255,0.95));
+    background: linear-gradient(90deg, rgba(233, 20, 108,0.08), rgba(255,255,255,0.95));
     border-left: 4px solid var(--accent-pink);
 }
 
 .notification-item.unread::after {
     content: "";
     position: absolute;
-    top: 18px;
-    right: 18px;
+    top: 20px;
+    right: 20px;
     width: 8px;
     height: 8px;
     background: var(--accent-pink);
     border-radius: 50%;
-    box-shadow: 0 0 0 5px rgba(244,63,94,0.10);
+    box-shadow: 0 0 0 5px rgba(233, 20, 108,0.12);
     animation: notificationPulse 2s infinite;
 }
 
 @keyframes notificationPulse {
-    0%, 100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-    50% {
-        transform: scale(1.25);
-        opacity: 0.7;
-    }
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.25); opacity: 0.7; }
 }
 
 body.dark-mode .notification-item.unread {
-    background: linear-gradient(90deg, rgba(244,63,94,0.12), #1e293b);
+    background: linear-gradient(90deg, rgba(233, 20, 108,0.14), #102D5C);
 }
 
 .notification-avatar {
-    width: 52px;
-    height: 52px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
     object-fit: cover;
     flex-shrink: 0;
     border: 3px solid white;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
     transition: transform 0.25s ease;
 }
 
 .notification-item:hover .notification-avatar {
-    transform: scale(1.06);
+    transform: scale(1.07) rotate(-2deg);
 }
 
 .notification-content {
@@ -407,7 +556,7 @@ body.dark-mode .notification-item.unread {
 }
 
 body.dark-mode .notification-title {
-    color: #f8fafc;
+    color: #F7F9FF;
 }
 
 .notification-message {
@@ -419,18 +568,18 @@ body.dark-mode .notification-title {
 }
 
 body.dark-mode .notification-message {
-    color: #cbd5e1;
+    color: #DCE5F5;
 }
 
 .notification-time {
     font-size: 0.78rem;
     color: var(--muted-color);
-    opacity: 1;
 }
 
 .notification-badge {
     display: inline-flex;
     align-items: center;
+    gap: 0.4rem;
     padding: 0.3rem 0.7rem;
     border-radius: 999px;
     font-size: 0.72rem;
@@ -439,16 +588,21 @@ body.dark-mode .notification-message {
     border: 1px solid transparent;
 }
 
+.notification-badge .notification-inline-icon {
+    width: 14px;
+    height: 14px;
+}
+
 .badge-like {
-    background: rgba(244,63,94,0.10);
-    color: var(--accent-pink);
-    border-color: rgba(244,63,94,0.15);
+    background: rgba(233, 20, 108,0.12);
+    color: #E9146C;
+    border-color: rgba(233, 20, 108,0.18);
 }
 
 .badge-message {
-    background: rgba(37,99,235,0.10);
+    background: rgba(0, 30, 91,0.10);
     color: var(--primary-color);
-    border-color: rgba(37,99,235,0.15);
+    border-color: rgba(0, 30, 91,0.15);
 }
 
 .badge-match {
@@ -465,9 +619,13 @@ body.dark-mode .notification-message {
 }
 
 .notification-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
     padding: 0.55rem 0.9rem;
     border: none;
-    border-radius: 0.7rem;
+    border-radius: 0.75rem;
     cursor: pointer;
     font-weight: 700;
     font-size: 0.78rem;
@@ -475,18 +633,18 @@ body.dark-mode .notification-message {
 }
 
 .btn-action-primary {
-    background: linear-gradient(135deg, var(--accent-pink), #e11d48);
+    background: linear-gradient(135deg, var(--accent-pink), #E9146C);
     color: white;
-    box-shadow: 0 4px 12px rgba(244,63,94,0.20);
+    box-shadow: 0 4px 12px rgba(233, 20, 108,0.22);
 }
 
 .btn-action-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 7px 18px rgba(244,63,94,0.28);
+    box-shadow: 0 7px 18px rgba(233, 20, 108,0.3);
 }
 
 .btn-action-secondary {
-    background: #f8fafc;
+    background: #F7F9FF;
     color: var(--text-color);
     border: 1px solid var(--border-color);
 }
@@ -494,20 +652,46 @@ body.dark-mode .notification-message {
 .btn-action-secondary:hover {
     background: var(--primary-light);
     color: var(--primary-color);
-    border-color: rgba(37,99,235,0.20);
+    border-color: rgba(0, 30, 91,0.20);
 }
 
 body.dark-mode .btn-action-secondary {
-    background: rgba(148,163,184,0.10);
-    color: #cbd5e1;
-    border-color: rgba(148,163,184,0.20);
+    background: rgba(71, 85, 105,0.10);
+    color: #DCE5F5;
+    border-color: rgba(71, 85, 105,0.20);
 }
 
 .empty-notifications {
     text-align: center;
-    padding: 4rem 2rem;
+    padding: 4.5rem 2rem;
     color: var(--muted-color);
-    background: radial-gradient(circle at center, #fff7f8, #ffffff 65%);
+    background: rgba(255,255,255,0.6);
+}
+
+.notifications-empty-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.1rem;
+}
+
+.notifications-empty-icon svg {
+    width: 56px;
+    height: 56px;
+    padding: 14px;
+    border-radius: 50%;
+    background: var(--accent-pink-light);
+    box-shadow: 0 12px 28px rgba(233, 20, 108,0.14);
+    fill: none;
+    stroke: var(--accent-pink);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: emptyBellFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes emptyBellFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
 }
 
 .empty-notifications h3 {
@@ -525,33 +709,23 @@ body.dark-mode .btn-action-secondary {
 }
 
 body.dark-mode .empty-notifications {
-    background: radial-gradient(circle at center, rgba(244,63,94,0.08), #1e293b 70%);
+    background: rgba(0,30,91,0.6);
 }
 
 body.dark-mode .empty-notifications h3 {
-    color: #f8fafc;
+    color: #F7F9FF;
 }
 
-@keyframes slideLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+footer {
+    padding: 1.5rem 0;
+    background: transparent;
+    text-align: center;
 }
 
-@keyframes slideRight {
-    from {
-        opacity: 0;
-        transform: translateX(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+footer p {
+    margin: 0;
+    color: var(--muted-color);
+    font-size: 0.82rem;
 }
 
 @media (max-width: 900px) {
@@ -560,11 +734,12 @@ body.dark-mode .empty-notifications h3 {
     }
 
     .notifications-filters {
+        position: static;
         display: flex;
         gap: 0.5rem;
         overflow-x: auto;
         padding: 1rem;
-        border-radius: 1rem;
+        border-radius: 1.1rem;
     }
 
     .notifications-filters h3 {
@@ -580,14 +755,36 @@ body.dark-mode .empty-notifications h3 {
 }
 
 @media (max-width: 600px) {
-    /* Pleine largeur sur mobile */
     html, body {
         width: 100%;
         overflow-x: hidden;
     }
 
-    section > .container > h2 {
-        font-size: 1.5rem;
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 10px;
+        margin: 0;
+    }
+
+    .notifications-page-title {
+        padding: 1.4rem 1.3rem;
+        gap: 1rem;
+        border-radius: 1.3rem;
+    }
+
+    .notif-bell-ring {
+        width: 58px;
+        height: 58px;
+    }
+
+    .notif-bell-ring svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .notifications-page-title > span[data-i18n="notifications.title"] {
+        font-size: 1.35rem;
     }
 
     .notifications-header {
@@ -600,7 +797,6 @@ body.dark-mode .empty-notifications h3 {
         width: 100%;
     }
 
-    /* Organisation en colonne pour chaque notification */
     .notification-item {
         flex-direction: column;
         align-items: flex-start;
@@ -628,16 +824,7 @@ body.dark-mode .empty-notifications h3 {
         margin-bottom: 0.4rem;
     }
 
-    .notification-badge {
-        display: inline-block;
-        margin-top: 0.3rem;
-        font-size: 0.7rem;
-    }
-
     .notification-actions {
-        display: flex;
-        flex-direction: row;
-        gap: 0.5rem;
         width: 100%;
         margin-top: 0.5rem;
     }
@@ -646,7 +833,6 @@ body.dark-mode .empty-notifications h3 {
         flex: 1;
         padding: 0.5rem;
         font-size: 0.75rem;
-        width: auto;
     }
 
     .notifications-container {
@@ -674,7 +860,7 @@ body.dark-mode .empty-notifications h3 {
     }
 
     .notifications-list {
-        border-radius: 1rem;
+        border-radius: 1.1rem;
     }
 
     .notification-item {
@@ -688,11 +874,13 @@ body.dark-mode .empty-notifications h3 {
     .notification-actions button {
         width: 100%;
     }
+
+    header { min-height: 0 !important; border: none !important; box-shadow: none !important; }
 }
 
 @media (max-width: 360px) {
-    section > .container > h2 {
-        font-size: 1.3rem;
+    .notifications-page-title > span[data-i18n="notifications.title"] {
+        font-size: 1.2rem;
     }
 
     .notification-item {
@@ -708,61 +896,6 @@ body.dark-mode .empty-notifications h3 {
     }
 }
 
-@media (max-width: 480px) {
-
-    header {
-        height: 52px !important;
-        min-height: 52px !important;
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    .navbar {
-        height: 52px !important;
-        min-height: 52px !important;
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    .navbar .container {
-        height: 52px !important;
-        min-height: 52px !important;
-        padding: 0 0.75rem !important;
-        border: none !important;
-    }
-
-    .register-logo img {
-        width: 38px !important;
-    }
-
-    .profile-back-button {
-        width: 32px !important;
-        height: 32px !important;
-        font-size: 24px !important;
-    }
-}
-
-@media (max-width: 480px) {
-    .profile-back-button,
-    .logo {
-        transform: translateY(-16px);
-    }
-}
-
-/* Bouton retour — descendre légèrement */
-.profile-back-button {
-    transform: translateY(20px) !important;
-}
-
-.simple-header {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-}
-
-
-
 /* Icônes SVG des notifications */
 .notification-inline-icon {
     width: 19px;
@@ -775,65 +908,74 @@ body.dark-mode .empty-notifications h3 {
     stroke-linejoin: round;
 }
 
-.notifications-page-title {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-}
-
-.filter-btn {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-}
-
-.notification-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-}
-
-.notification-badge .notification-inline-icon {
-    width: 15px;
-    height: 15px;
-}
-
-.notification-actions button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-}
-
-.notifications-empty-icon {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 1rem;
-}
-
-.notifications-empty-icon svg {
-    width: 48px;
-    height: 48px;
-    fill: none;
-    stroke: var(--accent-pink);
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.profile-back-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.profile-back-button .notification-inline-icon {
-    width: 23px;
-    height: 23px;
-}
-
 </style>
 
+
+
+<style id="uniform-profile-back-button">
+.profile-back-button,
+.matches-back {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    margin-right: 8px !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    color: var(--dark-color, #001E5B) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    font-size: 2rem !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    transform: none !important;
+    transition: background .2s ease, transform .2s ease !important;
+}
+
+.profile-back-button:hover,
+.matches-back:hover {
+    background: #f5f0fa !important;
+    transform: translateX(-2px) !important;
+}
+
+.profile-back-button:active,
+.matches-back:active {
+    transform: scale(.92) !important;
+}
+
+body.dark-mode .profile-back-button {
+    color: var(--white, #fff) !important;
+}
+
+body.dark-mode .profile-back-button:hover {
+    background: rgba(255,255,255,.08) !important;
+}
+
+@media (max-width: 480px) {
+    .profile-back-button,
+    .matches-back {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        font-size: 24px !important;
+        transform: none !important;
+    }
+
+    .profile-back-button:hover,
+    .matches-back:hover {
+        transform: translateX(-2px) !important;
+    }
+
+    .profile-back-button:active,
+    .matches-back:active {
+        transform: scale(.92) !important;
+    }
+}
+</style>
 
 </head>
 
@@ -849,29 +991,31 @@ body.dark-mode .empty-notifications h3 {
 </div>
 
 <header class="simple-header">
-    <a href="javascript:history.back()" class="profile-back-button" aria-label="Retour">
-        <svg class="notification-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-    </a>
+    <div class="container">
+        <a href="javascript:history.back()" class="profile-back-button" aria-label="Retour">‹</a>
+
+    </div>
 </header>
 
-<section style="padding: 2rem 0;">
+<section style="padding: 1rem 0 2.5rem;">
 
     <div class="container">
 
-        <h2 class="notifications-page-title" style="color: var(--dark-color); margin-bottom: 1.5rem;">
-            <svg class="notification-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        <div class="notifications-page-title" data-ac-animate="scale">
+            <div class="notif-bell-ring">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+            </div>
             <span data-i18n="notifications.title">Notifications</span>
-        </h2>
+        </div>
 
         <div id="alertContainer"></div>
 
         <div class="notifications-container">
 
-            <div class="notifications-filters">
+            <div class="notifications-filters" data-ac-animate="left">
 
                 <h3
                     data-i18n="notifications.filter"
-                    style="color: var(--dark-color); margin-bottom: 1rem; font-size: 1.1rem;"
                 >
                     Filtrer
                 </h3>
@@ -959,7 +1103,7 @@ body.dark-mode .empty-notifications h3 {
 
             </div>
 
-            <div class="notifications-list">
+            <div class="notifications-list" data-ac-animate="right">
 
 
                 <!-- HEADER -->
@@ -993,7 +1137,7 @@ body.dark-mode .empty-notifications h3 {
                 </div>
 
 
-                <div id="notificationsList">
+                <div id="notificationsList" data-ac-stagger>
 
                     <!-- État vide par défaut -->
 
@@ -1045,6 +1189,7 @@ body.dark-mode .empty-notifications h3 {
 <script src="js/i18n.js"></script>
 <script src="js/notifications.js"></script>
 
+<script src="js/ac-animations.js"></script>
 </body>
 
 </html>

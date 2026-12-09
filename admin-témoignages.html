@@ -8,30 +8,31 @@
 
 <title>Témoignages - Administration - Alliance Chrétienne</title>
 
+<link rel="stylesheet" href="css/alliance-theme.css">
 <style>
     :root {
-        --primary-color: #2563eb;
-        --primary-light: #eff6ff;
+        --primary-color: #001E5B;
+        --primary-light: #EEF3FF;
 
-        --accent-pink: #f43f5e;
-        --accent-pink-light: #fff1f2;
+        --accent-pink: #E9146C;
+        --accent-pink-light: #FFF0F6;
 
-        --dark-color: #1e293b;
-        --text-color: #475569;
+        --dark-color: #001E5B;
+        --text-color: #52688F;
 
         --white: #ffffff;
-        --border-color: #e2e8f0;
+        --border-color: #DCE6F7;
 
         --success-color: #10b981;
         --warning-color: #f59e0b;
         --danger-color: #ef4444;
 
-        --shadow: 0 20px 40px rgba(244, 63, 94, 0.08);
+        --shadow: 0 20px 40px rgba(233, 20, 108, 0.08);
         --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
 
-        --dark-bg: #0f172a;
-        --dark-card: #1e293b;
-        --dark-text: #e2e8f0;
+        --dark-bg: #00123D;
+        --dark-card: #001E5B;
+        --dark-text: #DCE6F7;
     }
 
     * {
@@ -55,7 +56,7 @@
             Roboto,
             sans-serif;
 
-        background: #fff8f8;
+        background: #F8FAFF;
         color: var(--text-color);
 
         position: relative;
@@ -90,8 +91,8 @@
         background:
             linear-gradient(
                 135deg,
-                rgba(244, 63, 94, 0.08),
-                rgba(37, 99, 235, 0.06)
+                rgba(233, 20, 108, 0.08),
+                rgba(0, 30, 91, 0.06)
             );
 
         backdrop-filter: blur(5px);
@@ -158,8 +159,8 @@
         background:
             linear-gradient(
                 135deg,
-                rgba(244, 63, 94, 0.12),
-                rgba(37, 99, 235, 0.10)
+                rgba(233, 20, 108, 0.12),
+                rgba(0, 30, 91, 0.10)
             );
     }
 
@@ -209,10 +210,10 @@
 
     body.dark-mode header {
         background:
-            rgba(30, 41, 59, 0.95);
+            rgba(0, 18, 61, 0.95);
 
         border-bottom-color:
-            rgba(148, 163, 184, 0.2);
+            rgba(113, 131, 165, 0.2);
     }
 
     .navbar {
@@ -277,7 +278,7 @@
             linear-gradient(
                 135deg,
                 var(--accent-pink),
-                #ec4899
+                #E9146C
             );
 
         color: white;
@@ -294,7 +295,7 @@
 
         box-shadow:
             0 4px 15px
-            rgba(244, 63, 94, 0.25);
+            rgba(233, 20, 108, 0.25);
     }
 
     .dark-mode-toggle {
@@ -305,7 +306,7 @@
 
         border-radius: 50%;
 
-        background: #f1f5f9;
+        background: #EEF3FF;
 
         cursor: pointer;
 
@@ -322,7 +323,7 @@
 
     body.dark-mode .dark-mode-toggle {
         background:
-            rgba(148, 163, 184, 0.18);
+            rgba(113, 131, 165, 0.18);
     }
 
     .dark-mode-toggle:hover {
@@ -345,9 +346,15 @@
     }
 
     .page-intro {
+        position: relative;
+        overflow: hidden;
         text-align: center;
 
         margin-bottom: 2rem;
+        padding: 2.3rem 2rem;
+        border-radius: 1.6rem;
+        background: linear-gradient(135deg, var(--primary-color, #001E5B) 0%, #00123D 60%, #00123D 100%);
+        box-shadow: 0 25px 55px rgba(0, 30, 91, .28);
 
         animation:
             slideInUp
@@ -355,12 +362,25 @@
             ease-out;
     }
 
+    .page-intro::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 12% 15%, rgba(233, 20, 108, .22), transparent 42%),
+            radial-gradient(circle at 92% 90%, rgba(233, 20, 108, .14), transparent 40%);
+        pointer-events: none;
+    }
+
+    .page-intro h2,
+    .page-intro p { position: relative; z-index: 1; }
+
     .page-intro h2 {
-        font-size: 2.35rem;
+        font-size: 2.1rem;
 
         font-weight: 800;
 
-        color: var(--dark-color);
+        color: #fff;
 
         margin-bottom: 0.65rem;
     }
@@ -370,17 +390,7 @@
     }
 
     .page-intro h2 span {
-        background:
-            linear-gradient(
-                135deg,
-                var(--accent-pink),
-                #ec4899
-            );
-
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-
-        background-clip: text;
+        color: var(--accent-pink, #E9146C);
     }
 
     .page-intro p {
@@ -388,7 +398,7 @@
 
         margin: auto;
 
-        color: var(--text-color);
+        color: rgba(255,255,255,0.75);
 
         line-height: 1.6;
 
@@ -396,7 +406,7 @@
     }
 
     body.dark-mode .page-intro p {
-        color: #cbd5e1;
+        color: rgba(255,255,255,0.72);
     }
 
     .stats {
@@ -420,7 +430,7 @@
 
         border:
             1px solid
-            rgba(244, 63, 94, 0.12);
+            rgba(233, 20, 108, 0.12);
 
         border-radius: 1.25rem;
 
@@ -443,10 +453,10 @@
 
     body.dark-mode .stat {
         background:
-            rgba(30, 41, 59, 0.82);
+            rgba(0, 18, 61, 0.82);
 
         border-color:
-            rgba(148, 163, 184, 0.15);
+            rgba(113, 131, 165, 0.15);
     }
 
     .stat:nth-child(1) {
@@ -467,7 +477,7 @@
 
         box-shadow:
             0 15px 35px
-            rgba(244, 63, 94, 0.12);
+            rgba(233, 20, 108, 0.12);
     }
 
     .stat-number {
@@ -491,7 +501,7 @@
     .stat-label {
         margin-top: 0.3rem;
 
-        color: #64748b;
+        color: #52688F;
 
         font-size: 0.9rem;
 
@@ -499,7 +509,7 @@
     }
 
     body.dark-mode .stat-label {
-        color: #94a3b8;
+        color: #7183A5;
     }
 
     .filters {
@@ -517,7 +527,7 @@
 
         background: white;
 
-        color: #475569;
+        color: #52688F;
 
         border-radius: 999px;
 
@@ -556,22 +566,22 @@
             linear-gradient(
                 135deg,
                 var(--accent-pink),
-                #ec4899
+                #E9146C
             );
 
         box-shadow:
             0 6px 16px
-            rgba(244, 63, 94, 0.2);
+            rgba(233, 20, 108, 0.2);
     }
 
     body.dark-mode .filter-btn {
         background:
-            rgba(30, 41, 59, 0.85);
+            rgba(0, 18, 61, 0.85);
 
-        color: #cbd5e1;
+        color: #DCE6F7;
 
         border-color:
-            rgba(148, 163, 184, 0.15);
+            rgba(113, 131, 165, 0.15);
     }
 
     body.dark-mode .filter-btn.active {
@@ -638,10 +648,10 @@
 
     body.dark-mode .testimonial-card {
         background:
-            rgba(30, 41, 59, 0.88);
+            rgba(0, 18, 61, 0.88);
 
         border-color:
-            rgba(148, 163, 184, 0.16);
+            rgba(113, 131, 165, 0.16);
     }
 
     .testimonial-card:hover {
@@ -650,7 +660,7 @@
 
         box-shadow:
             0 18px 40px
-            rgba(37, 99, 235, 0.10);
+            rgba(0, 30, 91, 0.10);
     }
 
     .testimonial-card.pending {
@@ -714,7 +724,7 @@
     }
 
     body.dark-mode .avatar {
-        border-color: #334155;
+        border-color: #001E5B;
     }
 
     .member-info {
@@ -738,7 +748,7 @@
     }
 
     .member-location {
-        color: #64748b;
+        color: #52688F;
 
         margin-top: 0.25rem;
 
@@ -746,7 +756,7 @@
     }
 
     body.dark-mode .member-location {
-        color: #94a3b8;
+        color: #7183A5;
     }
 
     .status-badge {
@@ -794,11 +804,11 @@
     }
 
     .testimonial-content {
-        background: #f8fafc;
+        background: #F8FAFF;
 
         border:
             1px solid
-            #edf0f4;
+            #EEF3FF;
 
         border-radius: 1rem;
 
@@ -817,12 +827,12 @@
 
     body.dark-mode .testimonial-content {
         background:
-            rgba(15, 23, 42, 0.45);
+            rgba(0, 18, 61, 0.45);
 
         border-color:
-            rgba(148, 163, 184, 0.12);
+            rgba(113, 131, 165, 0.12);
 
-        color: #cbd5e1;
+        color: #DCE6F7;
     }
 
     .testimonial-meta {
@@ -838,18 +848,18 @@
 
         border-top:
             1px solid
-            #eef2f7;
+            #EEF3FF;
 
-        color: #64748b;
+        color: #52688F;
 
         font-size: 0.8rem;
     }
 
     body.dark-mode .testimonial-meta {
         border-color:
-            rgba(148, 163, 184, 0.12);
+            rgba(113, 131, 165, 0.12);
 
-        color: #94a3b8;
+        color: #7183A5;
     }
 
     .admin-note {
@@ -935,8 +945,8 @@
         background:
             linear-gradient(
                 135deg,
-                #64748b,
-                #475569
+                #52688F,
+                #52688F
             );
     }
 
@@ -972,7 +982,7 @@
 
         text-align: center;
 
-        color: #64748b;
+        color: #52688F;
 
         box-shadow:
             var(--shadow-sm);
@@ -985,12 +995,12 @@
     body.dark-mode .loading,
     body.dark-mode .empty {
         background:
-            rgba(30, 41, 59, 0.85);
+            rgba(0, 18, 61, 0.85);
 
         border-color:
-            rgba(148, 163, 184, 0.15);
+            rgba(113, 131, 165, 0.15);
 
-        color: #94a3b8;
+        color: #7183A5;
     }
 
     #alertContainer {
@@ -1034,7 +1044,7 @@
     }
 
     body.dark-mode .alert {
-        background: #1e293b;
+        background: #001E5B;
     }
 
     .alert-success {
@@ -1058,7 +1068,7 @@
 
         border-left:
             5px solid
-            #2563eb;
+            #001E5B;
     }
 
     .alert-warning {
@@ -1075,7 +1085,7 @@
         inset: 0;
 
         background:
-            rgba(15, 23, 42, 0.72);
+            rgba(0, 18, 61, 0.72);
 
         backdrop-filter: blur(7px);
 
@@ -1121,7 +1131,7 @@
 
         border:
             1px solid
-            rgba(244, 63, 94, 0.12);
+            rgba(233, 20, 108, 0.12);
 
         animation:
             modalIn
@@ -1131,10 +1141,10 @@
 
     body.dark-mode .modal-content {
         background:
-            #1e293b;
+            #001E5B;
 
         border-color:
-            rgba(148, 163, 184, 0.15);
+            rgba(113, 131, 165, 0.15);
 
         color:
             var(--dark-text);
@@ -1156,10 +1166,10 @@
         border: none;
 
         background:
-            #f1f5f9;
+            #EEF3FF;
 
         color:
-            #334155;
+            #001E5B;
 
         border-radius:
             50%;
@@ -1178,7 +1188,7 @@
 
     body.dark-mode .modal-close {
         background:
-            rgba(148, 163, 184, 0.15);
+            rgba(113, 131, 165, 0.15);
 
         color: white;
     }
@@ -1223,10 +1233,10 @@
             0.7rem;
 
         background:
-            #fafbfc;
+            #F8FAFF;
 
         color:
-            #111827;
+            #00123D;
 
         outline: none;
 
@@ -1236,12 +1246,12 @@
 
     body.dark-mode .reject-form textarea {
         background:
-            rgba(148, 163, 184, 0.08);
+            rgba(113, 131, 165, 0.08);
 
         color: white;
 
         border-color:
-            rgba(148, 163, 184, 0.2);
+            rgba(113, 131, 165, 0.2);
     }
 
     .reject-form textarea:focus {
@@ -1250,7 +1260,7 @@
 
         box-shadow:
             0 0 0 4px
-            rgba(244, 63, 94, 0.12);
+            rgba(233, 20, 108, 0.12);
     }
 
     .modal-actions {
@@ -1300,15 +1310,15 @@
 
     .btn-cancel {
         background:
-            #e2e8f0;
+            #DCE6F7;
 
         color:
-            #1e293b;
+            #001E5B;
     }
 
     body.dark-mode .btn-cancel {
         background:
-            rgba(148, 163, 184, 0.16);
+            rgba(113, 131, 165, 0.16);
 
         color: white;
     }
@@ -1322,7 +1332,7 @@
             2rem;
 
         color:
-            #64748b;
+            #52688F;
 
         font-size:
             0.85rem;
@@ -1330,7 +1340,7 @@
 
     body.dark-mode .admin-footer {
         color:
-            #94a3b8;
+            #7183A5;
     }
 
     .admin-footer strong {
@@ -1536,7 +1546,7 @@
         }
     }
 
-    
+
 
 .register-logo img {
     width: 50px;
@@ -1563,7 +1573,7 @@
 }
 
 .profile-back-button:hover {
-    background: #f1f5f9;
+    background: #EEF3FF;
     transform: translateX(-2px);
 }
 
@@ -1571,6 +1581,41 @@
     transform: scale(.92);
 }
 
+
+
+    .page-intro h2 svg,
+    .filter-btn svg,
+    .admin-footer svg,
+    .loading svg,
+    .empty svg,
+    .status-badge svg,
+    .member-location svg,
+    .testimonial-meta svg,
+    .admin-note svg,
+    .actions button svg,
+    .modal h2 svg {
+        display: inline-block;
+        width: 1.1em;
+        height: 1.1em;
+        vertical-align: -0.18em;
+        flex-shrink: 0;
+    }
+
+    .filter-btn,
+    .actions button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+    }
+
+    .page-intro h2 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        flex-wrap: wrap;
+    }
 
 </style>
 
@@ -1607,16 +1652,14 @@
     </nav>
 </header>
 
-<section>
-
 <main class="container">
 
 
-    <section class="page-intro">
+    <section class="page-intro" data-ac-animate="scale">
 
         <h2>
 
-            📝 Gestion des
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg> Gestion des
 
             <span>
                 témoignages
@@ -1692,7 +1735,7 @@
             class="filter-btn active"
             data-filter="all"
         >
-            📋 Tous
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg> Tous
         </button>
 
 
@@ -1700,7 +1743,7 @@
             class="filter-btn"
             data-filter="pending"
         >
-            ⏳ En attente
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> En attente
         </button>
 
 
@@ -1708,7 +1751,7 @@
             class="filter-btn"
             data-filter="approved"
         >
-            🟢 Publiés
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg> Publiés
         </button>
 
 
@@ -1716,16 +1759,16 @@
             class="filter-btn"
             data-filter="rejected"
         >
-            🔴 Refusés
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 6-12 12M6 6l12 12"/></svg> Refusés
         </button>
 
     </div>
 
-    <div id="testimonialsContainer">
+    <div id="testimonialsContainer" data-ac-stagger>
 
         <div class="loading">
 
-            ⏳ Chargement des témoignages...
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Chargement des témoignages...
 
         </div>
 
@@ -1750,7 +1793,7 @@
 
 
         <h2>
-            💬 Témoignage
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21c3-2 5-5 5-9H3V5h7v7c0 5-2 8-7 9ZM14 21c3-2 5-5 5-9h-5V5h7v7c0 5-2 8-7 9Z"/></svg> Témoignage
         </h2>
 
 
@@ -1782,7 +1825,7 @@
 
 
         <h2>
-            ❌ Refuser le témoignage
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 6-12 12M6 6l12 12"/></svg> Refuser le témoignage
         </h2>
 
 
@@ -1823,7 +1866,7 @@
                     class="btn-confirm-reject"
                     id="confirmRejectButton"
                 >
-                    ❌ Confirmer le refus
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 6-12 12M6 6l12 12"/></svg> Confirmer le refus
                 </button>
 
             </div>
@@ -1838,7 +1881,7 @@
 
     <p>
 
-        ✝️
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg>
 
         <strong>
             Alliance Chrétienne
@@ -1860,6 +1903,22 @@
 
 <script>
 
+    window.ADMIN_TESTIMONIAL_ICONS = {
+        note: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>`,
+        list: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>`,
+        clock: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+        check: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg>`,
+        x: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 6-12 12M6 6l12 12"/></svg>`,
+        globe: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>`,
+        calendar: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+        eye: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+        user: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>`,
+        quote: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21c3-2 5-5 5-9H3V5h7v7c0 5-2 8-7 9ZM14 21c3-2 5-5 5-9h-5V5h7v7c0 5-2 8-7 9Z"/></svg>`,
+        sun: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>`,
+        moon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>`,
+        sparkle: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 14 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z"/></svg>`
+    };
+
     const darkModeToggle =
         document.getElementById(
             'darkModeToggle'
@@ -1878,8 +1937,7 @@
             'dark-mode'
         );
 
-        darkModeToggle.textContent =
-            '☀️';
+        darkModeToggle.innerHTML = window.ADMIN_TESTIMONIAL_ICONS.sun
 
     }
 
@@ -1902,8 +1960,8 @@
 
             darkModeToggle.textContent =
                 isDark
-                    ? '☀️'
-                    : '🌙';
+                    ? window.ADMIN_TESTIMONIAL_ICONS.sun
+                    : window.ADMIN_TESTIMONIAL_ICONS.moon;
 
 
             createParticles(event);
@@ -1941,8 +1999,7 @@
             particle.style.zIndex =
                 '100000';
 
-            particle.textContent =
-                '✨';
+            particle.innerHTML = window.ADMIN_TESTIMONIAL_ICONS.sparkle
 
             particle.style.fontSize =
                 '14px';
@@ -2008,6 +2065,8 @@
 
 <script>
 
+    const ADMIN_TESTIMONIAL_ICONS = window.ADMIN_TESTIMONIAL_ICONS;
+
     let testimonials = [];
 
     let currentFilter = 'all';
@@ -2020,7 +2079,7 @@
         async function () {
 
             console.log(
-                '📝 Admin témoignages chargé'
+                ' Admin témoignages chargé'
             );
 
 
@@ -2043,7 +2102,7 @@
 
             <div class="loading">
 
-                ⏳ Chargement des témoignages...
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Chargement des témoignages...
 
             </div>
 
@@ -2100,7 +2159,7 @@
         } catch (error) {
 
             console.error(
-                '❌ Erreur :',
+                ' Erreur :',
                 error
             );
 
@@ -2109,7 +2168,7 @@
 
                 <div class="empty">
 
-                    ❌ Impossible de charger
+                    Impossible de charger
                     les témoignages.
 
                     <br><br>
@@ -2292,7 +2351,7 @@
 
                 <div class="empty">
 
-                    📝 Aucun témoignage
+                    ${ADMIN_TESTIMONIAL_ICONS.note} Aucun témoignage
                     dans cette catégorie.
 
                 </div>
@@ -2417,7 +2476,7 @@
                                 ? ''
                                 : `
                                     <div class="member-location">
-                                        🌍
+                                        ${ADMIN_TESTIMONIAL_ICONS.globe}
                                         ${escapeHtml(location)}
                                     </div>
                                 `
@@ -2440,7 +2499,7 @@
 
 
                 <div class="quote-icon">
-                    ❝
+                    ${ADMIN_TESTIMONIAL_ICONS.quote}
                 </div>
 
 
@@ -2464,7 +2523,7 @@
                 >
 
                     <span>
-                        📅 Envoyé le
+                        ${ADMIN_TESTIMONIAL_ICONS.calendar} Envoyé le
                         ${createdDate}
                     </span>
 
@@ -2472,7 +2531,7 @@
                         publishedDate
                             ? `
                                 <span>
-                                    🟢 Publié le
+                                    ${ADMIN_TESTIMONIAL_ICONS.check} Publié le
                                     ${publishedDate}
                                 </span>
                             `
@@ -2487,7 +2546,7 @@
                         ? `
                             <div class="admin-note">
 
-                                📝
+                                ${ADMIN_TESTIMONIAL_ICONS.note}
                                 <strong>
                                     Note admin :
                                 </strong>
@@ -2512,7 +2571,7 @@
                             )
                         "
                     >
-                        👁️ Voir
+                        ${ADMIN_TESTIMONIAL_ICONS.eye} Voir
                     </button>
 
 
@@ -2528,7 +2587,7 @@
                                         )
                                     "
                                 >
-                                    🟢 Publier
+                                    ${ADMIN_TESTIMONIAL_ICONS.check} Publier
                                 </button>
                             `
                             : `
@@ -2540,7 +2599,7 @@
                                         cursor:not-allowed;
                                     "
                                 >
-                                    ✅ Publié
+                                    ${ADMIN_TESTIMONIAL_ICONS.check} Publié
                                 </button>
                             `
                     }
@@ -2558,7 +2617,7 @@
                                         )
                                     "
                                 >
-                                    🔴 Refuser
+                                    ${ADMIN_TESTIMONIAL_ICONS.x} Refuser
                                 </button>
                             `
                             : ''
@@ -2585,7 +2644,7 @@
                     'Publié',
 
                 icon:
-                    '🟢',
+                    ADMIN_TESTIMONIAL_ICONS.check,
 
                 className:
                     'status-approved'
@@ -2606,7 +2665,7 @@
                     'Refusé',
 
                 icon:
-                    '🔴',
+                    ADMIN_TESTIMONIAL_ICONS.x,
 
                 className:
                     'status-rejected'
@@ -2622,7 +2681,7 @@
                 'En attente',
 
             icon:
-                '⏳',
+                ADMIN_TESTIMONIAL_ICONS.clock,
 
             className:
                 'status-pending'
@@ -2689,7 +2748,7 @@
                     font-size:1.05rem;
                 "
             >
-                👤 ${escapeHtml(name)}
+                ${ADMIN_TESTIMONIAL_ICONS.user} ${escapeHtml(name)}
             </div>
 
 
@@ -2699,11 +2758,11 @@
                     : `
                         <div
                             style="
-                                color:#64748b;
+                                color:#52688F;
                                 margin-bottom:1rem;
                             "
                         >
-                            🌍 ${escapeHtml(location)}
+                            ${ADMIN_TESTIMONIAL_ICONS.globe} ${escapeHtml(location)}
                         </div>
                     `
             }
@@ -2738,11 +2797,11 @@
             <div
                 style="
                     margin-top:1rem;
-                    color:#64748b;
+                    color:#52688F;
                     font-size:0.82rem;
                 "
             >
-                📅 Envoyé le
+                ${ADMIN_TESTIMONIAL_ICONS.calendar} Envoyé le
                 ${formatDate(
                     testimonial.created_at
                 )}
@@ -2773,7 +2832,7 @@
 
     const confirmed =
         confirm(
-            '🟢 Publier ce témoignage ?\n\n' +
+            '${ADMIN_TESTIMONIAL_ICONS.check} Publier ce témoignage ?\n\n' +
             'Il apparaîtra sur la page publique des témoignages.'
         );
 
@@ -2868,7 +2927,7 @@
                             'testimonial_approved',
 
                         content:
-                            '✅ Votre témoignage a été approuvé et publié sur Alliance Chrétienne.',
+                            ' Votre témoignage a été approuvé et publié sur Alliance Chrétienne.',
 
                         data: {
                             testimonial_id:
@@ -2886,7 +2945,7 @@
         if (!testimonial.user_id) {
 
             showAlert(
-                '✅ Témoignage publié. Auteur anonymisé : aucune notification envoyée.',
+                ' Témoignage publié. Auteur anonymisé : aucune notification envoyée.',
                 'success'
             );
 
@@ -2897,14 +2956,14 @@
             );
 
             showAlert(
-                '⚠️ Témoignage publié, mais la notification n’a pas pu être envoyée.',
+                ' Témoignage publié, mais la notification n’a pas pu être envoyée.',
                 'warning'
             );
 
         } else {
 
             showAlert(
-                '✅ Témoignage publié et notification envoyée au membre.',
+                ' Témoignage publié et notification envoyée au membre.',
                 'success'
             );
 
@@ -2920,7 +2979,7 @@
         );
 
         showAlert(
-            '❌ Impossible de publier le témoignage.',
+            ' Impossible de publier le témoignage.',
             'error'
         );
 
@@ -3046,7 +3105,7 @@
         }
 
         let notificationContent =
-            '🔴 Votre témoignage n’a pas été retenu pour publication sur Alliance Chrétienne.';
+            ' Votre témoignage n’a pas été retenu pour publication sur Alliance Chrétienne.';
 
         if (reason) {
             notificationContent +=
@@ -3098,7 +3157,7 @@
         if (!testimonial.user_id) {
 
             showAlert(
-                '🔴 Témoignage refusé. Auteur anonymisé : aucune notification envoyée.',
+                ' Témoignage refusé. Auteur anonymisé : aucune notification envoyée.',
                 'warning'
             );
 
@@ -3110,14 +3169,14 @@
             );
 
             showAlert(
-                '⚠️ Témoignage refusé, mais la notification n’a pas pu être envoyée.',
+                ' Témoignage refusé, mais la notification n’a pas pu être envoyée.',
                 'warning'
             );
 
         } else {
 
             showAlert(
-                '🔴 Témoignage refusé et notification envoyée au membre.',
+                ' Témoignage refusé et notification envoyée au membre.',
                 'warning'
             );
 
@@ -3133,7 +3192,7 @@
         );
 
         showAlert(
-            '❌ Impossible de refuser le témoignage.',
+            ' Impossible de refuser le témoignage.',
             'error'
         );
 
@@ -3283,6 +3342,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
+<script src="js/ac-animations.js"></script>
 </body>
 
 </html>

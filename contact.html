@@ -6,16 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact - Alliance Chrétienne</title>
     <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/alliance-theme.css">
 
 <style>
     :root {
-        --pink: #f43f5e;
-        --purple: #7c3aed;
-        --blue: #2563eb;
-        --dark: #172033;
-        --text: #64748b;
+        --pink: #E9146C;
+        --purple: #123B83;
+        --blue: #001E5B;
+        --dark: #00123D;
+        --text: #334155;
         --white: #ffffff;
-        --border: #e2e8f0;
+        --border: #DCE5F2;
         --whatsapp: #25D366;
     }
 
@@ -27,14 +28,14 @@
         margin: 0;
         font-family: system-ui, -apple-system, BlinkMacSystemFont,
             "Segoe UI", Roboto, sans-serif;
-        background: #fff8f8;
+        background: #fbf9ff;
         color: var(--text);
         transition: background .3s ease, color .3s ease;
     }
 
     body.dark-mode {
-        background: #0f172a;
-        color: #cbd5e1;
+        background: #00123D;
+        color: #DCE7FF;
     }
 
     /* HEADER */
@@ -48,8 +49,8 @@
     }
 
     body.dark-mode header {
-        background: rgba(30,41,59,.95);
-        border-bottom-color: rgba(148,163,184,.2);
+        background: rgba(48, 38, 65,.95);
+        border-bottom-color: rgba(130, 120, 143,.2);
     }
 
     .navbar {
@@ -89,11 +90,11 @@
         border-radius: 50%;
         cursor: pointer;
         font-size: 1.2rem;
-        background: #f1f5f9;
+        background: #FFF0F6;
     }
 
     body.dark-mode .dark-mode-toggle {
-        background: rgba(148,163,184,.2);
+        background: rgba(130, 120, 143,.2);
     }
 
     .btn-register {
@@ -103,7 +104,7 @@
         color: white;
         font-weight: 700;
         background: linear-gradient(135deg, var(--pink), var(--purple));
-        box-shadow: 0 5px 15px rgba(244,63,94,.25);
+        box-shadow: 0 5px 15px rgba(213, 173, 88,.25);
     }
 
     /* PAGE */
@@ -114,21 +115,34 @@
     }
 
     .contact-header {
+        position: relative;
+        overflow: hidden;
         display: flex;
         align-items: center;
-        gap: 1rem;
-        background: rgba(255,255,255,.96);
-        border: 1px solid var(--border);
+        gap: 1.2rem;
+        background: linear-gradient(135deg, var(--primary, #001E5B) 0%, #00123D 60%, #00123D 100%);
+        border: none;
         border-radius: 22px;
-        padding: 1.5rem;
+        padding: 1.8rem 2rem;
         margin-bottom: 1.5rem;
-        box-shadow: 0 10px 30px rgba(15,23,42,.07);
+        box-shadow: 0 25px 55px rgba(50, 20, 95, .28);
     }
 
-    body.dark-mode .contact-header,
+    .contact-header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 12% 15%, rgba(213, 173, 88, .22), transparent 42%),
+            radial-gradient(circle at 92% 90%, rgba(213, 173, 88, .14), transparent 40%);
+        pointer-events: none;
+    }
+
+    .contact-header > * { position: relative; z-index: 1; }
+
     body.dark-mode .contact-card {
-        background: #1e293b;
-        border-color: rgba(148,163,184,.15);
+        background: #102D5C;
+        border-color: rgba(130, 120, 143,.15);
     }
 
     .contact-header-icon {
@@ -142,22 +156,24 @@
         font-size: 1.6rem;
         color: white;
         background: linear-gradient(135deg, var(--pink), var(--purple));
-        box-shadow: 0 8px 20px rgba(244,63,94,.2);
+        box-shadow: 0 8px 20px rgba(213, 173, 88,.2);
+        animation: contactIconFloat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes contactIconFloat {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-6px) rotate(-3deg); }
     }
 
     .contact-header h2 {
         margin: 0 0 .3rem;
-        color: var(--dark);
+        color: #fff;
         font-size: 1.8rem;
-    }
-
-    body.dark-mode .contact-header h2 {
-        color: white;
     }
 
     .contact-header p {
         margin: 0;
-        color: #64748b;
+        color: rgba(255,255,255,0.75);
     }
 
     /* CARD */
@@ -167,7 +183,7 @@
         border-radius: 22px;
         padding: 2rem;
         margin-bottom: 1.25rem;
-        box-shadow: 0 10px 30px rgba(15,23,42,.07);
+        box-shadow: 0 10px 30px rgba(21, 10, 46,.07);
     }
 
     .contact-card h3 {
@@ -186,7 +202,7 @@
     }
 
     body.dark-mode .contact-card > p {
-        color: #cbd5e1;
+        color: #DCE7FF;
     }
 
     /* WHATSAPP */
@@ -197,7 +213,7 @@
         background: linear-gradient(
             135deg,
             rgba(37,211,102,.10),
-            rgba(37,99,235,.06)
+            rgba(50, 20, 95,.06)
         );
         border: 1px solid rgba(37,211,102,.25);
         text-align: center;
@@ -238,13 +254,13 @@
 
     .whatsapp-only {
         margin: .5rem 0 1.2rem;
-        color: #64748b;
+        color: #334155;
         font-size: .9rem;
         font-weight: 600;
     }
 
     body.dark-mode .whatsapp-only {
-        color: #cbd5e1;
+        color: #DCE7FF;
     }
 
     .btn-whatsapp {
@@ -278,13 +294,13 @@
     .info-item {
         padding: 1.2rem;
         border-radius: 16px;
-        background: #f8fafc;
+        background: #fbf9ff;
         border: 1px solid var(--border);
     }
 
     body.dark-mode .info-item {
-        background: rgba(148,163,184,.07);
-        border-color: rgba(148,163,184,.15);
+        background: rgba(130, 120, 143,.07);
+        border-color: rgba(130, 120, 143,.15);
     }
 
     .info-item-icon {
@@ -304,17 +320,17 @@
 
     .info-item span {
         font-size: .85rem;
-        color: #64748b;
+        color: #334155;
     }
 
     body.dark-mode .info-item span {
-        color: #94a3b8;
+        color: #64748B;
     }
 
     /* FOOTER */
     footer {
-        background: #0f172a;
-        color: #cbd5e1;
+        background: #00123D;
+        color: #DCE7FF;
         text-align: center;
         padding: 2rem 1.5rem;
     }
@@ -328,7 +344,7 @@
     }
 
     .footer-links a {
-        color: #cbd5e1;
+        color: #DCE7FF;
         text-decoration: none;
         font-size: .9rem;
     }
@@ -394,7 +410,7 @@
 
     <div class="nav-right">
         <button id="darkModeToggle" class="dark-mode-toggle" title="Mode sombre">
-            🌙
+
         </button>
 
         <a href="register.html" class="btn-register">
@@ -409,17 +425,17 @@
 <main class="contact-page">
 
 
-<div class="contact-header">
-    <div class="contact-header-icon">💬</div>
+<div class="contact-header" data-ac-animate="scale">
+    <div class="contact-header-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
     <div>
         <h2>Contactez-nous</h2>
         <p>Une question, un problème ou besoin d'aide ? Nous sommes là pour vous accompagner.</p>
     </div>
 </div>
 
-<div class="contact-card">
+<div class="contact-card" data-ac-animate>
 
-    <h3>📱 Nous contacter sur WhatsApp</h3>
+    <h3><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg> Nous contacter sur WhatsApp</h3>
 
     <p>
         Pour toute question concernant Alliance Chrétienne, votre compte,
@@ -429,7 +445,7 @@
 
     <div class="whatsapp-box">
 
-        <div class="whatsapp-icon">💬</div>
+        <div class="whatsapp-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
 
         <h4>WhatsApp uniquement</h4>
 
@@ -443,7 +459,7 @@
         </a>
 
         <p class="whatsapp-only">
-            📵 WhatsApp uniquement — pas d'appels téléphoniques
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="m3 3 18 18"/><path d="M10 18h4"/></svg> WhatsApp uniquement — pas d'appels téléphoniques
         </p>
 
         <a
@@ -452,7 +468,7 @@
             target="_blank"
             rel="noopener noreferrer"
         >
-            💬 Écrire sur WhatsApp
+            <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg> Écrire sur WhatsApp
         </a>
 
     </div>
@@ -460,13 +476,13 @@
     <div class="contact-info">
 
         <div class="info-item">
-            <div class="info-item-icon">💬</div>
+            <div class="info-item-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
             <strong>Canal de contact</strong>
             <span>WhatsApp uniquement</span>
         </div>
 
         <div class="info-item">
-            <div class="info-item-icon">🌍</div>
+            <div class="info-item-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
             <strong>Communauté</strong>
             <span>Alliance Chrétienne — Côte d'Ivoire</span>
         </div>
@@ -475,9 +491,9 @@
 
 </div>
 
-<div class="contact-card">
+<div class="contact-card" data-ac-animate>
 
-    <h3>🙏 Une communauté à votre écoute</h3>
+    <h3><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M8 12V5a1.5 1.5 0 0 1 3 0v6"/><path d="M11 11V4a1.5 1.5 0 0 1 3 0v8"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v8"/><path d="M8 10 6 8a1.5 1.5 0 0 0-2 2l5 9a4 4 0 0 0 3 2h3a5 5 0 0 0 5-5v-2a1.5 1.5 0 0 0-3 0"/></svg> Une communauté à votre écoute</h3>
 
     <p>
         Alliance Chrétienne souhaite offrir un espace sérieux, respectueux
@@ -508,9 +524,9 @@
     <a href="signaler.html">Signaler un problème</a>
 </div>
 
-<p>✝️ Alliance Chrétienne — Rencontres chrétiennes sérieuses</p>
+<p><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M12 3v18"/><path d="M6 9h12"/></svg> Alliance Chrétienne — Rencontres chrétiennes sérieuses</p>
 <p>&copy; 2026 Alliance Chrétienne. Tous droits réservés.</p>
-<p>Fait avec ❤️ pour la communauté chrétienne</p>
+<p>Fait avec <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg> pour la communauté chrétienne</p>
 
 
 </footer>
@@ -518,21 +534,74 @@
 <script>
     const darkModeToggle = document.getElementById('darkModeToggle');
 
+
+    function setThemeSvgIcon(button, isDark) {
+        if (!button) return;
+
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("width", "22");
+        svg.setAttribute("height", "22");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.8");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        svg.classList.add("ac-theme-icon");
+
+        if (isDark) {
+            const circle = document.createElementNS(ns, "circle");
+            circle.setAttribute("cx", "12");
+            circle.setAttribute("cy", "12");
+            circle.setAttribute("r", "4");
+            svg.appendChild(circle);
+
+            [
+                "M12 2v2", "M12 20v2",
+                "M4.93 4.93l1.42 1.42",
+                "M17.65 17.65l1.42 1.42",
+                "M2 12h2", "M20 12h2",
+                "M4.93 19.07l1.42-1.42",
+                "M17.65 6.35l1.42-1.42"
+            ].forEach(d => {
+                const path = document.createElementNS(ns, "path");
+                path.setAttribute("d", d);
+                svg.appendChild(path);
+            });
+        } else {
+            const path = document.createElementNS(ns, "path");
+            path.setAttribute(
+                "d",
+                "M20.9 13.1A8.5 8.5 0 0 1 10.9 3.1 8.5 8.5 0 1 0 20.9 13.1Z"
+            );
+            svg.appendChild(path);
+        }
+
+        button.replaceChildren(svg);
+    }
+
+
     const isDarkMode = localStorage.getItem('darkMode') === 'true';
 
     if (isDarkMode) {
         document.body.classList.add('dark-mode');
-        darkModeToggle.textContent = '☀️';
+        setThemeSvgIcon(darkModeToggle, true);
     }
+    setThemeSvgIcon(darkModeToggle, document.body.classList.contains('dark-mode'));
+
 
     darkModeToggle.addEventListener('click', () => {
         const isDark = document.body.classList.toggle('dark-mode');
 
         localStorage.setItem('darkMode', isDark);
 
-        darkModeToggle.textContent = isDark ? '☀️' : '🌙';
+        setThemeSvgIcon(darkModeToggle, document.body.classList.contains('dark-mode'));
     });
 </script>
 
+<script src="js/ac-animations.js"></script>
 </body>
 </html>

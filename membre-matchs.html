@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#001E5B">
+<title>Mes matchs - Alliance Chrétienne</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/alliance-theme.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+
+<style>
+:root {
+    --match-navy: #001E5B;
+    --match-pink: #E9146C;
+    --match-muted: #65708a;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding-bottom: 100px;
+    background: #f5f7fc;
+    color: #16213e;
+}
+.matches-header {
+    position: relative;
+    z-index: 20;
+    background: transparent;
+    border: 0;
+    backdrop-filter: none;
+}
+.matches-header-inner {
+    max-width: 900px;
+    min-height: 0;
+    margin: auto;
+    padding: 12px 18px 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.matches-back {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #edf2fb;
+    color: var(--match-navy);
+    text-decoration: none;
+}
+.matches-back svg { width: 21px; height: 21px; }
+.matches-brand {
+    font-weight: 800;
+    color: var(--match-navy);
+}
+.matches-main {
+    width: min(900px, 100%);
+    margin: 0 auto;
+    padding: 25px 18px 35px;
+}
+.matches-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 24px;
+    color: white;
+    background: linear-gradient(120deg, #001E5B 0%, #123B83 52%, #E9146C 100%);
+    box-shadow: 0 15px 35px rgba(0,30,91,.17);
+}
+.matches-hero-icon {
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: rgba(255,255,255,.15);
+}
+.matches-hero-icon svg { width: 31px; height: 31px; }
+.matches-hero h1 {
+    margin: 0 0 6px;
+    font-size: clamp(1.35rem, 4vw, 1.8rem);
+    font-weight: 850;
+}
+.matches-hero p {
+    margin: 0;
+    color: rgba(255,255,255,.9);
+    line-height: 1.5;
+    font-size: .94rem;
+}
+.matches-count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 2px 14px;
+}
+.matches-count h2 {
+    margin: 0;
+    color: var(--match-navy);
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+.matches-count span {
+    color: var(--match-muted);
+    font-size: .88rem;
+    font-weight: 700;
+}
+.matches-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.match-card {
+    min-width: 0;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #e7ebf4;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,30,91,.07);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.match-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 30px rgba(0,30,91,.12);
+}
+.match-photo-wrap {
+    position: relative;
+    height: 190px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #eaf0fc, #fde8f1);
+}
+.match-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.match-photo-wrap img.is-default-logo {
+    object-fit: contain;
+    padding: 14px;
+    background: #fff;
+}
+.match-initial {
+    position: absolute;
+    color: var(--match-navy);
+    font-size: 2.5rem;
+    font-weight: 850;
+}
+.match-card-info { padding: 15px; }
+.match-name {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 7px;
+    color: var(--match-navy);
+    font-size: 1.02rem;
+    font-weight: 850;
+}
+.match-verified {
+    width: 17px;
+    height: 17px;
+    color: #1877F2;
+}
+.match-city {
+    margin: 0 0 14px;
+    color: var(--match-muted);
+    font-size: .86rem;
+}
+.match-chat {
+    width: 100%;
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(120deg, #001E5B, #E9146C);
+    font-size: .9rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+.match-chat svg { width: 18px; height: 18px; }
+.matches-state {
+    grid-column: 1 / -1;
+    padding: 38px 20px;
+    text-align: center;
+    background: white;
+    border: 1px solid #e7ebf4;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,30,91,.05);
+}
+.matches-state svg {
+    width: 43px;
+    height: 43px;
+    margin-bottom: 12px;
+    color: var(--match-pink);
+}
+.matches-state h3 {
+    margin: 0 0 8px;
+    color: var(--match-navy);
+}
+.matches-state p {
+    max-width: 420px;
+    margin: 0 auto 17px;
+    color: var(--match-muted);
+    line-height: 1.6;
+}
+.matches-discover {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 0 19px;
+    border-radius: 12px;
+    color: white;
+    background: var(--match-navy);
+    text-decoration: none;
+    font-weight: 800;
+}
+.matches-bottom-nav {
+    position: fixed;
+    z-index: 50;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.97);
+    border-top: 1px solid #e5eaf4;
+    box-shadow: 0 -7px 24px rgba(0,30,91,.07);
+    backdrop-filter: blur(14px);
+}
+.matches-bottom-nav a {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #68728a;
+    text-decoration: none;
+    font-size: .72rem;
+    font-weight: 700;
+}
+.matches-bottom-nav a svg {
+    width: 22px;
+    height: 22px;
+}
+.matches-bottom-nav a.active { color: var(--match-pink); }
+.matches-bottom-nav a.active svg { stroke: var(--match-pink); }
+@media (max-width: 600px) {
+    .matches-main { padding: 18px 13px 25px; }
+    .matches-hero { padding: 20px 16px; gap: 13px; border-radius: 20px; }
+    .matches-hero-icon { width: 48px; height: 48px; flex-basis: 48px; }
+    .matches-grid { grid-template-columns: 1fr; gap: 13px; }
+    .match-card { display: grid; grid-template-columns: 112px minmax(0,1fr); }
+    .match-photo-wrap { height: 100%; min-height: 145px; }
+    .match-card-info { padding: 13px 12px; display: flex; flex-direction: column; justify-content: center; }
+    .match-name { font-size: .95rem; }
+    .match-city { margin-bottom: 10px; }
+    .match-chat { min-height: 39px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+
+<style id="uniform-profile-back-button">
+.profile-back-button,
+.matches-back {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    margin-right: 8px !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    color: var(--dark-color, #001E5B) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    font-size: 2rem !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    transform: none !important;
+    transition: background .2s ease, transform .2s ease !important;
+}
+
+.profile-back-button:hover,
+.matches-back:hover {
+    background: #f5f0fa !important;
+    transform: translateX(-2px) !important;
+}
+
+.profile-back-button:active,
+.matches-back:active {
+    transform: scale(.92) !important;
+}
+
+body.dark-mode .profile-back-button {
+    color: var(--white, #fff) !important;
+}
+
+body.dark-mode .profile-back-button:hover {
+    background: rgba(255,255,255,.08) !important;
+}
+
+@media (max-width: 480px) {
+    .profile-back-button,
+    .matches-back {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        font-size: 24px !important;
+        transform: none !important;
+    }
+
+    .profile-back-button:hover,
+    .matches-back:hover {
+        transform: translateX(-2px) !important;
+    }
+
+    .profile-back-button:active,
+    .matches-back:active {
+        transform: scale(.92) !important;
+    }
+}
+</style>
+
+</head>
+
+<body>
+<header class="matches-header">
+    <div class="matches-header-inner">
+        <a class="matches-back" href="search.html" aria-label="Retour à la découverte">‹</a>
+
+    </div>
+</header>
+
+<main class="matches-main">
+    <section class="matches-hero">
+        <div class="matches-hero-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+            </svg>
+        </div>
+        <div>
+            <h1>Mes matchs</h1>
+            <p>Quand l'intérêt est réciproque, une belle rencontre peut commencer.</p>
+        </div>
+    </section>
+
+    <div class="matches-count">
+        <h2>Vos rencontres réciproques</h2>
+        <span id="matchesCount">Chargement...</span>
+    </div>
+
+    <section class="matches-grid" id="matchesGrid" aria-live="polite">
+        <div class="matches-state">
+            <p>Chargement de vos matchs...</p>
+        </div>
+    </section>
+</main>
+
+
+<script>
+let currentUser = null;
+
+function calculateMatchAge(birthDate) {
+    if (!birthDate) return null;
+    const birth = new Date(birthDate);
+    if (Number.isNaN(birth.getTime())) return null;
+    const today = new Date();
+    let age = today.getFullYear() - birth.getFullYear();
+    const month = today.getMonth() - birth.getMonth();
+    if (month < 0 || (month === 0 && today.getDate() < birth.getDate())) age--;
+    return age > 0 ? age : null;
+}
+
+function showMatchesState(title, message, showDiscover = false) {
+    const grid = document.getElementById('matchesGrid');
+    grid.replaceChildren();
+
+    const box = document.createElement('div');
+    box.className = 'matches-state';
+
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('fill', 'none');
+    icon.setAttribute('stroke', 'currentColor');
+    icon.setAttribute('stroke-width', '1.7');
+    icon.setAttribute('stroke-linecap', 'round');
+    icon.setAttribute('stroke-linejoin', 'round');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z');
+    icon.appendChild(path);
+
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    const description = document.createElement('p');
+    description.textContent = message;
+
+    box.append(icon, heading, description);
+
+    if (showDiscover) {
+        const link = document.createElement('a');
+        link.className = 'matches-discover';
+        link.href = 'search.html';
+        link.textContent = 'Découvrir des membres';
+        box.appendChild(link);
+    }
+
+    grid.appendChild(box);
+}
+
+function openMatchChat(userId, userName) {
+    window.location.href = 'membre-messages.html?user=' +
+        encodeURIComponent(userId) + '&name=' + encodeURIComponent(userName);
+}
+
+function renderMatchCard(profile) {
+    const card = document.createElement('article');
+    card.className = 'match-card';
+
+    const photoWrap = document.createElement('div');
+    photoWrap.className = 'match-photo-wrap';
+
+    const initial = document.createElement('span');
+    initial.className = 'match-initial';
+    initial.textContent = (profile.first_name || '?').trim().charAt(0).toUpperCase();
+
+    const img = document.createElement('img');
+    const defaultLogo = 'images/logo.png';
+    const hasProfilePhoto = typeof profile.photo_url === 'string' &&
+        /^https?:\/\//i.test(profile.photo_url.trim());
+
+    img.alt = 'Photo de ' + (profile.first_name || 'membre');
+    img.loading = 'lazy';
+
+    if (hasProfilePhoto) {
+        img.src = profile.photo_url.trim();
+        img.onerror = () => {
+            img.onerror = () => {
+                img.style.display = 'none';
+                photoWrap.appendChild(initial);
+            };
+            img.classList.add('is-default-logo');
+            img.src = defaultLogo;
+        };
+    } else {
+        img.classList.add('is-default-logo');
+        img.src = defaultLogo;
+        img.onerror = () => {
+            img.style.display = 'none';
+            photoWrap.appendChild(initial);
+        };
+    }
+
+    photoWrap.appendChild(img);
+
+    const info = document.createElement('div');
+    info.className = 'match-card-info';
+
+    const name = document.createElement('h3');
+    name.className = 'match-name';
+    const age = calculateMatchAge(profile.birth_date);
+    name.textContent = (profile.first_name || 'Membre') + (age ? ', ' + age : '');
+
+    if (profile.is_verified === true) {
+        const verified = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        verified.setAttribute('viewBox', '0 0 24 24');
+        verified.setAttribute('class', 'match-verified');
+        verified.setAttribute('aria-label', 'Compte certifié');
+        const badge = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        badge.setAttribute('fill', 'currentColor');
+        badge.setAttribute('d', 'M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z');
+        const check = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        check.setAttribute('fill', '#fff');
+        check.setAttribute('d', 'm10.5 15.5-3.5-3.5 1.414-1.414 2.086 2.086 6.086-6.086L18 8z');
+        verified.append(badge, check);
+        name.appendChild(verified);
+    }
+
+    const city = document.createElement('p');
+    city.className = 'match-city';
+    city.textContent = profile.city ? '📍 ' + profile.city : 'Une belle rencontre vous attend';
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'match-chat';
+    button.textContent = 'Envoyer un message';
+    button.addEventListener('click', () => openMatchChat(profile.id, profile.first_name || 'Membre'));
+
+    info.append(name, city, button);
+    card.append(photoWrap, info);
+    return card;
+}
+
+async function loadIndependentMatches() {
+    const grid = document.getElementById('matchesGrid');
+    const count = document.getElementById('matchesCount');
+
+    try {
+        currentUser = await requireAuth();
+        if (!currentUser) return;
+
+        const { data: myLikes, error: myLikesError } = await window.supabaseClient
+            .from('likes')
+            .select('liked_user_id')
+            .eq('user_id', currentUser.id);
+
+        if (myLikesError) throw myLikesError;
+
+        if (!myLikes || myLikes.length === 0) {
+            count.textContent = '0 match';
+            showMatchesState(
+                'Pas encore de match',
+                'Vous n’avez pas encore liké de profil. Découvrez des membres et faites connaissance.',
+                true
+            );
+            return;
+        }
+
+        const { data: receivedLikes, error: receivedError } = await window.supabaseClient
+            .from('likes')
+            .select('user_id')
+            .eq('liked_user_id', currentUser.id);
+
+        if (receivedError) throw receivedError;
+
+        const receivedIds = new Set((receivedLikes || []).map(item => item.user_id));
+        const matchIds = [...new Set(myLikes.map(item => item.liked_user_id))]
+            .filter(id => id && receivedIds.has(id));
+
+        if (matchIds.length === 0) {
+            count.textContent = '0 match';
+            showMatchesState(
+                'Vos prochains matchs vous attendent',
+                'Pour le moment, aucun de vos likes n’est encore réciproque. Continuez à découvrir des membres.',
+                true
+            );
+            return;
+        }
+
+        const { data: profiles, error: profilesError } = await window.supabaseClient
+            .from('profiles')
+            .select('*')
+            .in('id', matchIds);
+
+        if (profilesError) throw profilesError;
+
+        const matches = profiles || [];
+        count.textContent = matches.length + (matches.length > 1 ? ' matchs' : ' match');
+        grid.replaceChildren();
+
+        if (matches.length === 0) {
+            showMatchesState('Profils indisponibles', 'Les profils de vos matchs ne sont pas disponibles actuellement.');
+            return;
+        }
+
+        matches.forEach(profile => grid.appendChild(renderMatchCard(profile)));
+
+    } catch (error) {
+        console.error('Erreur chargement des matchs :', error);
+        count.textContent = 'Indisponible';
+        showMatchesState(
+            'Impossible de charger vos matchs',
+            'Une erreur est survenue. Vérifiez votre connexion puis rechargez la page.'
+        );
+    }
+}
+
+document.addEventListener('DOMContentLoaded', loadIndependentMatches);
+</script>
+</body>
+</html>

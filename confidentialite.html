@@ -6,23 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Confidentialité - Alliance Chrétienne</title>
 
+<link rel="stylesheet" href="css/alliance-theme.css">
 <style>
     :root {
-        --primary: #2563eb;
-        --primary-light: #eff6ff;
-        --pink: #f43f5e;
-        --pink-light: #fff1f2;
-        --purple: #7c3aed;
-        --dark: #172033;
-        --text: #475569;
-        --muted: #94a3b8;
+        --primary: #001E5B;
+        --primary-light: #EEF3FF;
+        --pink: #E9146C;
+        --pink-light: #FFF0F6;
+        --purple: #123B83;
+        --dark: #00123D;
+        --text: #334155;
+        --muted: #64748B;
         --white: #ffffff;
-        --border: #e2e8f0;
-        --bg: #fff8f8;
+        --border: #DCE5F2;
+        --bg: #fbf9ff;
 
-        --dark-bg: #0f172a;
-        --dark-card: #1e293b;
-        --dark-text: #e2e8f0;
+        --dark-bg: #00123D;
+        --dark-card: #102D5C;
+        --dark-text: #DCE5F2;
     }
 
     * {
@@ -61,8 +62,8 @@
     }
 
     body.dark-mode header {
-        background: rgba(30,41,59,.95);
-        border-color: rgba(148,163,184,.18);
+        background: rgba(48, 38, 65,.95);
+        border-color: rgba(130, 120, 143,.18);
     }
 
     .navbar {
@@ -108,7 +109,7 @@
     }
 
     body.dark-mode .dark-mode-toggle {
-        background: rgba(148,163,184,.15);
+        background: rgba(130, 120, 143,.15);
     }
 
     .dark-mode-toggle:hover {
@@ -123,7 +124,7 @@
         text-decoration: none;
         font-size: .88rem;
         font-weight: 700;
-        box-shadow: 0 6px 18px rgba(244,63,94,.25);
+        box-shadow: 0 6px 18px rgba(213, 173, 88,.25);
     }
 
     /* ================= PAGE ================= */
@@ -135,18 +136,32 @@
     }
 
     .privacy-header {
+        position: relative;
+        overflow: hidden;
         text-align: center;
         margin-bottom: 2rem;
-        padding: 2.5rem 1.5rem;
-        background: rgba(255,255,255,.96);
-        border: 1px solid var(--border);
+        padding: 2.7rem 1.5rem;
+        background: linear-gradient(135deg, var(--primary, #001E5B) 0%, #00123D 60%, #00123D 100%);
+        border: none;
         border-radius: 24px;
-        box-shadow: 0 15px 40px rgba(15,23,42,.07);
+        box-shadow: 0 25px 55px rgba(50, 20, 95, .28);
     }
 
+    .privacy-header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 15% 20%, rgba(213, 173, 88, .22), transparent 42%),
+            radial-gradient(circle at 85% 90%, rgba(213, 173, 88, .14), transparent 40%);
+        pointer-events: none;
+    }
+
+    .privacy-header > * { position: relative; z-index: 1; }
+
     body.dark-mode .privacy-header {
-        background: var(--dark-card);
-        border-color: rgba(148,163,184,.15);
+        background: linear-gradient(135deg, var(--primary, #001E5B) 0%, #00123D 60%, #00123D 100%);
+        border-color: transparent;
     }
 
     .privacy-header-icon {
@@ -160,29 +175,32 @@
         font-size: 1.8rem;
         color: white;
         background: linear-gradient(135deg, var(--pink), var(--purple));
-        box-shadow: 0 10px 25px rgba(244,63,94,.25);
+        box-shadow: 0 10px 25px rgba(213, 173, 88,.25);
+        animation: privacyIconFloat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes privacyIconFloat {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-6px) rotate(-3deg); }
     }
 
     .privacy-header h2 {
-        color: var(--dark);
+        color: #fff;
         font-size: 2rem;
         font-weight: 850;
         margin-bottom: .5rem;
     }
 
     body.dark-mode .privacy-header h2 {
-        color: #f8fafc;
+        color: #fbf9ff;
     }
 
     .privacy-header h2 span {
-        background: linear-gradient(135deg, var(--pink), var(--primary));
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+        color: var(--pink, #E9146C);
     }
 
     .privacy-header p {
-        color: var(--muted);
+        color: rgba(255,255,255,0.75);
         font-size: .95rem;
         max-width: 700px;
         margin: auto;
@@ -208,12 +226,12 @@
         border-radius: 20px;
         padding: 1.6rem;
         margin-bottom: 1.2rem;
-        box-shadow: 0 10px 30px rgba(15,23,42,.05);
+        box-shadow: 0 10px 30px rgba(21, 10, 46,.05);
     }
 
     body.dark-mode .privacy-card {
         background: var(--dark-card);
-        border-color: rgba(148,163,184,.15);
+        border-color: rgba(130, 120, 143,.15);
     }
 
     .privacy-card-header {
@@ -222,11 +240,11 @@
         gap: .9rem;
         padding-bottom: 1rem;
         margin-bottom: 1rem;
-        border-bottom: 1px solid #eef2f7;
+        border-bottom: 1px solid #FFF0F6;
     }
 
     body.dark-mode .privacy-card-header {
-        border-color: rgba(148,163,184,.12);
+        border-color: rgba(130, 120, 143,.12);
     }
 
     .privacy-icon {
@@ -248,7 +266,7 @@
     }
 
     body.dark-mode .privacy-card h3 {
-        color: #f8fafc;
+        color: #fbf9ff;
     }
 
     .privacy-card p {
@@ -259,7 +277,7 @@
     }
 
     body.dark-mode .privacy-card p {
-        color: #cbd5e1;
+        color: #DCE7FF;
     }
 
     .privacy-card p:last-child {
@@ -279,7 +297,7 @@
     }
 
     body.dark-mode .privacy-card li {
-        color: #cbd5e1;
+        color: #DCE7FF;
     }
 
     .privacy-card strong {
@@ -287,7 +305,7 @@
     }
 
     body.dark-mode .privacy-card strong {
-        color: #f8fafc;
+        color: #fbf9ff;
     }
 
     /* ================= HIGHLIGHT ================= */
@@ -307,8 +325,8 @@
     body.dark-mode .privacy-highlight {
         background: linear-gradient(
             135deg,
-            rgba(244,63,94,.1),
-            rgba(37,99,235,.1)
+            rgba(213, 173, 88,.1),
+            rgba(50, 20, 95,.1)
         );
     }
 
@@ -328,13 +346,13 @@
     .right-item {
         padding: 1rem;
         border-radius: 14px;
-        background: #f8fafc;
-        border: 1px solid #eef2f7;
+        background: #fbf9ff;
+        border: 1px solid #FFF0F6;
     }
 
     body.dark-mode .right-item {
-        background: rgba(148,163,184,.07);
-        border-color: rgba(148,163,184,.12);
+        background: rgba(130, 120, 143,.07);
+        border-color: rgba(130, 120, 143,.12);
     }
 
     .right-item strong {
@@ -356,7 +374,7 @@
         padding: 2rem;
         text-align: center;
         border-radius: 22px;
-        background: linear-gradient(135deg, #1e293b, #0f172a);
+        background: linear-gradient(135deg, #102D5C, #00123D);
         border-top: 4px solid var(--pink);
         color: white;
     }
@@ -367,7 +385,7 @@
     }
 
     .privacy-cta p {
-        color: #cbd5e1;
+        color: #DCE7FF;
         font-size: .88rem;
         margin-bottom: 1.2rem;
     }
@@ -386,8 +404,8 @@
     /* ================= FOOTER ================= */
 
     footer {
-        background: #0f172a;
-        color: #cbd5e1;
+        background: #00123D;
+        color: #DCE7FF;
         text-align: center;
         padding: 2rem 1.5rem;
     }
@@ -406,7 +424,7 @@
     }
 
     .footer-links a {
-        color: #cbd5e1;
+        color: #DCE7FF;
         text-decoration: none;
         font-size: .82rem;
         transition: color .2s ease;
@@ -490,7 +508,7 @@
                 class="dark-mode-toggle"
                 title="Mode sombre"
                 aria-label="Changer le mode"
-            >🌙</button>
+            ></button>
 
             <a href="register.html" class="btn-register">
                 Inscription
@@ -505,10 +523,10 @@
 
 <main class="privacy-page">
 
-    <section class="privacy-header">
+    <section class="privacy-header" data-ac-animate="scale">
 
         <div class="privacy-header-icon">
-            🔒
+            <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/><path d="M12 14v3"/></svg>
         </div>
 
         <h2>
@@ -530,10 +548,10 @@
 
     <!-- 1 -->
 
-    <section class="privacy-card">
+    <section class="privacy-card" data-ac-animate>
 
         <div class="privacy-card-header">
-            <div class="privacy-icon">ℹ️</div>
+            <div class="privacy-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 7h.01"/></svg></div>
             <h3>1. Introduction</h3>
         </div>
 
@@ -563,10 +581,10 @@
 
     <!-- 2 -->
 
-    <section class="privacy-card">
+    <section class="privacy-card" data-ac-animate>
 
         <div class="privacy-card-header">
-            <div class="privacy-icon">📋</div>
+            <div class="privacy-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h3"/></svg></div>
             <h3>2. Informations que nous pouvons collecter</h3>
         </div>
 
@@ -591,10 +609,10 @@
 
     <!-- 3 -->
 
-    <section class="privacy-card">
+    <section class="privacy-card" data-ac-animate>
 
         <div class="privacy-card-header">
-            <div class="privacy-icon">🎯</div>
+            <div class="privacy-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
             <h3>3. Pourquoi utilisons-nous vos informations ?</h3>
         </div>
 
@@ -617,10 +635,10 @@
 
     <!-- 4 -->
 
-    <section class="privacy-card">
+    <section class="privacy-card" data-ac-animate>
 
         <div class="privacy-card-header">
-            <div class="privacy-icon">👤</div>
+            <div class="privacy-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div>
             <h3>4. Votre profil et les informations visibles</h3>
         </div>
 
@@ -650,10 +668,10 @@
 
     <!-- 5 -->
 
-    <section class="privacy-card">
+    <section class="privacy-card" data-ac-animate>
 
         <div class="privacy-card-header">
-            <div class="privacy-icon">💬</div>
+            <div class="privacy-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
             <h3>5. Messages et communications</h3>
         </div>
 
@@ -680,10 +698,10 @@
 
     <!-- 6 -->
 
-    <section class="privacy-card">
+    <section class="privacy-card" data-ac-animate>
 
         <div class="privacy-card-header">
-            <div class="privacy-icon">🔐</div>
+            <div class="privacy-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
             <h3>6. Sécurité des informations</h3>
         </div>
 
@@ -704,10 +722,10 @@
 
     <!-- 7 -->
 
-    <section class="privacy-card">
+    <section class="privacy-card" data-ac-animate>
 
         <div class="privacy-card-header">
-            <div class="privacy-icon">🍪</div>
+            <div class="privacy-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="9" r="1"/><circle cx="14" cy="7" r="1"/><circle cx="16" cy="14" r="1"/><circle cx="9" cy="16" r="1"/></svg></div>
             <h3>7. Cookies et technologies similaires</h3>
         </div>
 
@@ -728,10 +746,10 @@
 
     <!-- 8 -->
 
-    <section class="privacy-card">
+    <section class="privacy-card" data-ac-animate>
 
         <div class="privacy-card-header">
-            <div class="privacy-icon">⏳</div>
+            <div class="privacy-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2h12M6 22h12M7 2c0 5 5 6 5 10s-5 5-5 10M17 2c0 5-5 6-5 10s5 5 5 10"/></svg></div>
             <h3>8. Conservation des informations</h3>
         </div>
 
@@ -752,10 +770,10 @@
 
     <!-- 9 -->
 
-    <section class="privacy-card">
+    <section class="privacy-card" data-ac-animate>
 
         <div class="privacy-card-header">
-            <div class="privacy-icon">⚖️</div>
+            <div class="privacy-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M5 7h14M8 21h8M5 7l-3 7h6L5 7ZM19 7l-3 7h6l-3-7Z"/></svg></div>
             <h3>9. Vos droits</h3>
         </div>
 
@@ -767,7 +785,7 @@
         <div class="rights-grid">
 
             <div class="right-item">
-                <strong>👁️ Accès</strong>
+                <strong><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> Accès</strong>
                 <span>
                     Demander quelles informations personnelles sont
                     détenues à votre sujet.
@@ -775,14 +793,14 @@
             </div>
 
             <div class="right-item">
-                <strong>✏️ Rectification</strong>
+                <strong><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15l-0.8 5Z"/></svg> Rectification</strong>
                 <span>
                     Demander la correction d'informations inexactes.
                 </span>
             </div>
 
             <div class="right-item">
-                <strong>🗑️ Suppression</strong>
+                <strong><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6M10 11v6M14 11v6"/></svg> Suppression</strong>
                 <span>
                     Demander la suppression de certaines informations
                     lorsque les conditions sont réunies.
@@ -790,7 +808,7 @@
             </div>
 
             <div class="right-item">
-                <strong>🚫 Opposition</strong>
+                <strong><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg> Opposition</strong>
                 <span>
                     Vous opposer à certains traitements lorsque le droit
                     applicable le permet.
@@ -798,7 +816,7 @@
             </div>
 
             <div class="right-item">
-                <strong>⏸️ Limitation</strong>
+                <strong><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg> Limitation</strong>
                 <span>
                     Demander, dans certaines situations, une limitation
                     du traitement de vos données.
@@ -806,7 +824,7 @@
             </div>
 
             <div class="right-item">
-                <strong>📦 Portabilité</strong>
+                <strong><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg> Portabilité</strong>
                 <span>
                     Demander la récupération de certaines données dans
                     un format exploitable lorsque ce droit s'applique.
@@ -820,10 +838,10 @@
 
     <!-- 10 -->
 
-    <section class="privacy-card">
+    <section class="privacy-card" data-ac-animate>
 
         <div class="privacy-card-header">
-            <div class="privacy-icon">🚨</div>
+            <div class="privacy-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 18h18M5 18l2-9h10l2 9M9 9V6a3 3 0 0 1 6 0v3M12 2v1M3 5l2 2M21 5l-2 2"/></svg></div>
             <h3>10. Signalement et protection de la communauté</h3>
         </div>
 
@@ -844,10 +862,10 @@
 
     <!-- 11 -->
 
-    <section class="privacy-card">
+    <section class="privacy-card" data-ac-animate>
 
         <div class="privacy-card-header">
-            <div class="privacy-icon">🌍</div>
+            <div class="privacy-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
             <h3>11. Utilisation depuis différents pays</h3>
         </div>
 
@@ -868,10 +886,10 @@
 
     <!-- 12 -->
 
-    <section class="privacy-card">
+    <section class="privacy-card" data-ac-animate>
 
         <div class="privacy-card-header">
-            <div class="privacy-icon">📩</div>
+            <div class="privacy-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
             <h3>12. Nous contacter</h3>
         </div>
 
@@ -929,7 +947,7 @@
     </div>
 
     <p>
-        ✝️ Alliance Chrétienne — Plateforme de rencontres chrétiennes
+        <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M12 3v18"/><path d="M6 9h12"/></svg> Alliance Chrétienne — Plateforme de rencontres chrétiennes
     </p>
 
     <p>
@@ -937,7 +955,7 @@
     </p>
 
     <p>
-        Fait avec ❤️ pour la communauté chrétienne
+        Fait avec <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg> pour la communauté chrétienne
     </p>
 
 </footer>
@@ -950,13 +968,65 @@
     const darkModeToggle =
         document.getElementById("darkModeToggle");
 
+
+    function setThemeSvgIcon(button, isDark) {
+        if (!button) return;
+
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("width", "22");
+        svg.setAttribute("height", "22");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.8");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        svg.classList.add("ac-theme-icon");
+
+        if (isDark) {
+            const circle = document.createElementNS(ns, "circle");
+            circle.setAttribute("cx", "12");
+            circle.setAttribute("cy", "12");
+            circle.setAttribute("r", "4");
+            svg.appendChild(circle);
+
+            [
+                "M12 2v2", "M12 20v2",
+                "M4.93 4.93l1.42 1.42",
+                "M17.65 17.65l1.42 1.42",
+                "M2 12h2", "M20 12h2",
+                "M4.93 19.07l1.42-1.42",
+                "M17.65 6.35l1.42-1.42"
+            ].forEach(d => {
+                const path = document.createElementNS(ns, "path");
+                path.setAttribute("d", d);
+                svg.appendChild(path);
+            });
+        } else {
+            const path = document.createElementNS(ns, "path");
+            path.setAttribute(
+                "d",
+                "M20.9 13.1A8.5 8.5 0 0 1 10.9 3.1 8.5 8.5 0 1 0 20.9 13.1Z"
+            );
+            svg.appendChild(path);
+        }
+
+        button.replaceChildren(svg);
+    }
+
+
     const savedDarkMode =
         localStorage.getItem("darkMode") === "true";
 
     if (savedDarkMode) {
         document.body.classList.add("dark-mode");
-        darkModeToggle.textContent = "☀️";
+        setThemeSvgIcon(darkModeToggle, true);
     }
+    setThemeSvgIcon(darkModeToggle, document.body.classList.contains('dark-mode'));
+
 
     darkModeToggle.addEventListener("click", function () {
 
@@ -965,13 +1035,13 @@
 
         localStorage.setItem("darkMode", active);
 
-        darkModeToggle.textContent =
-            active ? "☀️" : "🌙";
+        setThemeSvgIcon(darkModeToggle, document.body.classList.contains('dark-mode'));
 
     });
 
 </script>
 
 
+<script src="js/ac-animations.js"></script>
 </body>
 </html>

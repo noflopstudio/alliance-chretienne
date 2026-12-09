@@ -1,0 +1,376 @@
+/* =========================================================
+   ALLIANCE CHRÉTIENNE — SYSTÈME DE DESIGN
+   Bleu marine • Rose vif • Blanc lumineux
+   (identité fidèle au logo officiel — sans or ni violet)
+   Chargé sur TOUTES les pages, avant le <style> propre à
+   chaque page (qui peut toujours surcharger localement).
+   ========================================================= */
+
+:root {
+    /* --- Identité de marque ---
+       Les noms de variables historiques (--ac-purple-*, --ac-gold-*)
+       sont conservés pour ne rien casser sur les pages existantes ;
+       seules leurs VALEURS changent désormais pour le marine et le rose. */
+    --ac-purple-abyss:  #000c26;   /* marine le plus profond (fond dark mode) */
+    --ac-purple-dark:   #001845;   /* marine foncé / hover foncé */
+    --ac-purple:        #001e5b;   /* bleu marine principal (marque) */
+    --ac-purple-mid:    #0a3a7a;   /* marine intermédiaire (3e stop dégradés) */
+    --ac-purple-light:  #2b5ca8;   /* marine clair (accent, hover) */
+    --ac-purple-plum:   #142f66;   /* marine-indigo (dégradés profonds) */
+
+    --ac-gold-deep:     #9e0c4d;   /* rose foncé / profond (texte sur clair) */
+    --ac-gold-dark:     #c20f5a;   /* rose foncé (hover, accent fort) */
+    --ac-gold:          #e9146c;   /* rose vif principal (accent de marque) */
+    --ac-gold-light:    #ff5fa0;   /* rose clair (surbrillance, dark mode) */
+    --ac-gold-pale:     #ffd5e8;   /* rose très clair */
+
+    --ac-white:         #ffffff;
+    --ac-cream:         #f7f8fc;   /* blanc légèrement bleuté (fonds) */
+    --ac-tint:          #eaf0fc;   /* teinte marine très claire (fonds de bloc) */
+    --ac-tint-soft:      #f2f5fc; /* variante encore plus neutre */
+    --ac-gold-tint:     #fde8f1;   /* teinte rose très claire (fonds de bloc) */
+
+    /* --- Texte --- */
+    --ac-text:          #16213e;  /* texte principal (titres) */
+    --ac-text-soft:     #26324f;
+    --ac-text-muted:    #4b5670;  /* texte secondaire */
+    --ac-muted:         #5b6480;
+    --ac-muted-light:   #7a8299;  /* texte tertiaire / placeholders */
+    --ac-muted-lighter: #9ba2b5;
+
+    /* --- Bordures & surfaces --- */
+    --ac-border:        #e1e6f2;
+    --ac-border-soft:   #eaeef7;
+    --ac-border-strong: #c9d2e8;
+
+    /* --- Sémantique (volontairement conservée : rouge = erreur, vert = succès) --- */
+    --ac-success:       #10b981;
+    --ac-danger:        #ef4444;
+    --ac-warning:       #f59e0b;
+
+    /* --- Ombres & formes --- */
+    --ac-shadow-sm:  0 4px 14px rgba(0, 30, 91, 0.08);
+    --ac-shadow:     0 16px 45px rgba(0, 20, 64, 0.12);
+    --ac-shadow-lg:  0 25px 70px rgba(0, 20, 64, 0.18);
+    --ac-shadow-gold: 0 10px 30px rgba(233, 20, 108, 0.25);
+
+    --ac-radius-sm: 12px;
+    --ac-radius:    18px;
+    --ac-radius-lg: 24px;
+
+    /* --- Typographie --- */
+    --ac-font: "Inter", "Plus Jakarta Sans", system-ui, -apple-system,
+               "Segoe UI", Roboto, sans-serif;
+
+    /* --- Mouvement --- */
+    --ac-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --ac-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+    --ac-speed-fast: 0.2s;
+    --ac-speed: 0.3s;
+    --ac-speed-slow: 0.6s;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--ac-font);
+}
+
+a {
+    transition: color var(--ac-speed-fast) ease,
+                background var(--ac-speed-fast) ease,
+                border-color var(--ac-speed-fast) ease,
+                transform var(--ac-speed-fast) ease;
+}
+
+::selection {
+    background: var(--ac-gold-light);
+    color: var(--ac-purple-dark);
+}
+
+/* Barre de défilement discrète, dans le ton */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: var(--ac-border-strong);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--ac-purple-light); }
+
+/* =========================================================
+   BOUTONS COMMUNS
+   ========================================================= */
+button, .btn, .btn-primary, .btn-register, .btn-discover,
+input[type="submit"] {
+    transition: transform var(--ac-speed-fast) ease,
+                box-shadow var(--ac-speed-fast) ease,
+                filter var(--ac-speed-fast) ease,
+                background var(--ac-speed-fast) ease,
+                border-color var(--ac-speed-fast) ease;
+}
+
+.btn-primary, .btn-discover, input[type="submit"] {
+    border-radius: 13px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--ac-purple), var(--ac-purple-light));
+    color: var(--ac-white);
+    border: 1px solid transparent;
+    box-shadow: 0 8px 22px rgba(0, 30, 91, .2);
+}
+
+.btn-register {
+    border-radius: 13px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--ac-gold), var(--ac-gold-light));
+    color: var(--ac-white);
+    border: 1px solid rgba(233, 20, 108, .5);
+}
+
+.btn-primary:hover, .btn-register:hover, .btn-discover:hover,
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+    box-shadow: 0 12px 28px rgba(0, 30, 91, .22);
+}
+
+.btn-primary:active, .btn-register:active, .btn-discover:active {
+    transform: translateY(0) scale(.98);
+}
+
+/* =========================================================
+   CHAMPS DE FORMULAIRE
+   ========================================================= */
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+    border-radius: 12px;
+    transition: border-color var(--ac-speed-fast) ease,
+                box-shadow var(--ac-speed-fast) ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus, textarea:focus {
+    border-color: var(--ac-purple-light) !important;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(43, 92, 168, .16);
+}
+
+/* =========================================================
+   UTILITAIRES D'ANIMATION (ajoutés sans rien casser :
+   classes additives, jamais de suppression d'ID/classe)
+   ========================================================= */
+
+/* Révélation douce au scroll : piloté par js/ac-animations.js
+   qui ajoute .ac-in-view quand l'élément entre dans l'écran */
+[data-ac-animate] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .7s var(--ac-ease), transform .7s var(--ac-ease);
+}
+[data-ac-animate].ac-in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+[data-ac-animate="fade"] { transform: none; }
+[data-ac-animate="scale"] { transform: scale(.96); }
+[data-ac-animate="scale"].ac-in-view { transform: scale(1); }
+[data-ac-animate="left"] { transform: translateX(-24px); }
+[data-ac-animate="left"].ac-in-view { transform: translateX(0); }
+[data-ac-animate="right"] { transform: translateX(24px); }
+[data-ac-animate="right"].ac-in-view { transform: translateX(0); }
+
+/* Entrée en cascade pour les grilles de cartes */
+[data-ac-stagger] > * {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: ac-card-in .6s var(--ac-ease) forwards;
+}
+[data-ac-stagger] > *:nth-child(1) { animation-delay: .04s; }
+[data-ac-stagger] > *:nth-child(2) { animation-delay: .09s; }
+[data-ac-stagger] > *:nth-child(3) { animation-delay: .14s; }
+[data-ac-stagger] > *:nth-child(4) { animation-delay: .19s; }
+[data-ac-stagger] > *:nth-child(5) { animation-delay: .24s; }
+[data-ac-stagger] > *:nth-child(6) { animation-delay: .29s; }
+[data-ac-stagger] > *:nth-child(7) { animation-delay: .34s; }
+[data-ac-stagger] > *:nth-child(8) { animation-delay: .39s; }
+[data-ac-stagger] > *:nth-child(n+9) { animation-delay: .44s; }
+
+@keyframes ac-card-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Lueur rose discrète au survol des cartes/boutons marquants */
+.ac-glow-hover {
+    transition: box-shadow var(--ac-speed) ease, transform var(--ac-speed) ease;
+}
+.ac-glow-hover:hover {
+    box-shadow: var(--ac-shadow-gold);
+    transform: translateY(-3px);
+}
+
+/* Shimmer (ex: bouton CTA principal) */
+.ac-shimmer { position: relative; overflow: hidden; }
+.ac-shimmer::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -120%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+    transform: skewX(-20deg);
+    animation: ac-shimmer-sweep 3.2s ease-in-out infinite;
+}
+@keyframes ac-shimmer-sweep {
+    0% { left: -120%; }
+    45%, 100% { left: 140%; }
+}
+
+/* Pastille "en ligne" rose */
+.ac-pulse {
+    animation: ac-pulse 2s ease-in-out infinite;
+}
+@keyframes ac-pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(233, 20, 108, .18); }
+    50%      { box-shadow: 0 0 0 9px rgba(233, 20, 108, .05); }
+}
+
+/* Apparition de page */
+.ac-page-in {
+    animation: ac-page-in .6s var(--ac-ease) both;
+}
+@keyframes ac-page-in {
+    from { opacity: 0; transform: translateY(14px) scale(.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Transitions douces pour modales */
+.ac-modal-in { animation: ac-modal-in .35s var(--ac-ease-soft) both; }
+@keyframes ac-modal-in {
+    from { opacity: 0; transform: translateY(16px) scale(.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* =========================================================
+   ACCESSIBILITÉ : réduction des animations
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+    [data-ac-animate] { opacity: 1 !important; transform: none !important; }
+    [data-ac-stagger] > * { opacity: 1 !important; transform: none !important; animation: none !important; }
+}
+
+@media (max-width: 768px) {
+    .welcome-card { border-radius: 22px; }
+    .login-content { border-radius: 18px; }
+    .register-wrapper { width: 100%; }
+}
+
+/* =========================================================
+   PIED DE PAGE COMMUN (ac-footer)
+   Remplace les pieds de page en style inline dispersés dans
+   les pages publiques — mêmes liens, présentation unifiée.
+   ========================================================= */
+.ac-footer {
+    background: linear-gradient(180deg, var(--ac-purple-dark), var(--ac-purple-abyss));
+    color: var(--ac-muted-lighter);
+    padding: 3.5rem 1.5rem 2rem;
+    font-family: var(--ac-font);
+    position: relative;
+    overflow: hidden;
+}
+.ac-footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 500px 300px at 10% 0%, rgba(233,20,108,.10), transparent 60%),
+        radial-gradient(ellipse 500px 300px at 90% 100%, rgba(43,92,168,.18), transparent 60%);
+    pointer-events: none;
+}
+.ac-footer-inner {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+    text-align: center;
+}
+.ac-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem 1.4rem;
+    font-weight: 500;
+}
+.ac-footer-links a {
+    color: var(--ac-border-strong);
+    text-decoration: none;
+    font-size: .92rem;
+    transition: color var(--ac-speed-fast) ease;
+}
+.ac-footer-links a:hover { color: var(--ac-gold-light); }
+
+.ac-footer-countries {
+    border-top: 1px solid var(--ac-gold);
+    border-bottom: 1px solid var(--ac-purple);
+    width: 100%;
+    padding: 1.5rem 0;
+}
+.ac-footer-countries strong {
+    color: var(--ac-gold-light);
+    display: block;
+    margin-bottom: .6rem;
+    font-size: .95rem;
+    font-weight: 700;
+}
+.ac-footer-countries p {
+    margin: 0;
+    font-size: .92rem;
+    color: var(--ac-border-strong);
+    letter-spacing: .4px;
+    line-height: 2;
+}
+.ac-footer-bottom {
+    font-size: .85rem;
+    color: var(--ac-muted);
+}
+.ac-footer-bottom p { margin: 0; }
+
+/* =========================================================
+   BADGES ICÔNES RONDS (stats, avantages, cartes)
+   ========================================================= */
+.ac-icon-badge {
+    width: 46px; height: 46px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    background: linear-gradient(135deg, var(--ac-tint), var(--ac-gold-tint));
+    box-shadow: inset 0 0 0 1px var(--ac-border);
+    flex-shrink: 0;
+    transition: transform var(--ac-speed) ease;
+}
+.ac-icon-badge.round { border-radius: 50%; }
+
+/* =========================================================
+   CHAMPS AVEC ICÔNE INTÉGRÉE
+   ========================================================= */
+.ac-input-icon { position: relative; }
+.ac-input-icon > span {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.05rem;
+    opacity: .8;
+    pointer-events: none;
+}
+.ac-input-icon input { padding-left: 2.6rem !important; }

@@ -1,3 +1,6 @@
+
+const ADMIN_PAYMENT_ICONS = {"card": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18M7 15h3\"/></svg>", "check": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 2.5 2.5L16 9\"/></svg>", "clock": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>", "x": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m9 9 6 6m0-6-6 6\"/></svg>", "user": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M5 21a7 7 0 0 1 14 0\"/></svg>", "certification": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"m8.5 12-1 9 4.5-2.5 4.5 2.5-1-9\"/></svg>"};
+
 /* ==========================================================
    💰 ADMIN — PAIEMENTS
    ALLIANCE CHRÉTIENNE
@@ -452,7 +455,7 @@ function afficherPaiements(
                     <div class="empty-state">
 
                         <div class="empty-icon">
-                            💳
+                            ${ADMIN_PAYMENT_ICONS.card}
                         </div>
 
                         <h3>
@@ -496,7 +499,7 @@ function afficherPaiements(
                             status-badge
                             status-confirmed
                         ">
-                            ✅ Confirmé
+                            ${ADMIN_PAYMENT_ICONS.check} Confirmé
                         </span>
 
                     `;
@@ -509,7 +512,7 @@ else if (
     statutHTML = `
 
         <span class="status-badge status-rejected">
-            ❌ Rejeté
+            ${ADMIN_PAYMENT_ICONS.x} Rejeté
         </span>
 
     `;
@@ -524,7 +527,7 @@ else if (
                             status-badge
                             status-pending
                         ">
-                            ⏳ En attente
+                            ${ADMIN_PAYMENT_ICONS.clock} En attente
                         </span>
 
                     `;
@@ -541,7 +544,7 @@ else if (
                             font-size:18px;
                         "
                     >
-                        👤
+                        ${ADMIN_PAYMENT_ICONS.user}
                     </div>
                 `;
 
@@ -585,7 +588,7 @@ else if (
 
                             <span class="payment-type">
 
-                                🔵 Certification
+                                ${ADMIN_PAYMENT_ICONS.certification} Certification
 
                             </span>
 
@@ -882,7 +885,7 @@ function afficherErreur(
                 <div class="empty-state">
 
                     <div class="empty-icon">
-                        ❌
+                        ${ADMIN_PAYMENT_ICONS.x}
                     </div>
 
                     <h3>

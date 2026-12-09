@@ -6,16 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conseils de sécurité - Alliance Chrétienne</title>
 
+<link rel="stylesheet" href="css/alliance-theme.css">
 <style>
     :root {
-        --primary: #2563eb;
-        --pink: #f43f5e;
-        --purple: #7c3aed;
-        --dark: #172033;
-        --text: #64748b;
-        --light: #f8fafc;
+        --primary: #001E5B;
+        --pink: #E9146C;
+        --purple: #123B83;
+        --dark: #00123D;
+        --text: #334155;
+        --light: #fbf9ff;
         --white: #ffffff;
-        --border: #e2e8f0;
+        --border: #DCE5F2;
         --success: #10b981;
         --warning: #f59e0b;
         --danger: #ef4444;
@@ -31,9 +32,9 @@
         font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         color: var(--text);
         background:
-            radial-gradient(circle at 10% 10%, rgba(244,63,94,.05), transparent 30%),
-            radial-gradient(circle at 90% 20%, rgba(37,99,235,.05), transparent 30%),
-            #fff8f8;
+            radial-gradient(circle at 10% 10%, rgba(213, 173, 88,.05), transparent 30%),
+            radial-gradient(circle at 90% 20%, rgba(50, 20, 95,.05), transparent 30%),
+            #fbf9ff;
         min-height: 100vh;
     }
 
@@ -89,13 +90,13 @@
 
     .nav-links a:hover {
         color: var(--pink);
-        background: #fff1f2;
+        background: #FFF0F6;
     }
 
     .btn-register {
         background: linear-gradient(135deg, var(--pink), var(--purple));
         color: white !important;
-        box-shadow: 0 5px 15px rgba(244,63,94,.2);
+        box-shadow: 0 5px 15px rgba(213, 173, 88,.2);
     }
 
     .btn-register:hover {
@@ -124,7 +125,7 @@
         font-size: 2rem;
         color: white;
         background: linear-gradient(135deg, var(--pink), var(--purple));
-        box-shadow: 0 12px 30px rgba(244,63,94,.2);
+        box-shadow: 0 12px 30px rgba(213, 173, 88,.2);
     }
 
     .hero h2 {
@@ -202,13 +203,13 @@
         border: 1px solid var(--border);
         border-radius: 22px;
         padding: 1.5rem;
-        box-shadow: 0 10px 30px rgba(15,23,42,.06);
+        box-shadow: 0 10px 30px rgba(21, 10, 46,.06);
         transition: .25s ease;
     }
 
     .security-card:hover {
         transform: translateY(-3px);
-        box-shadow: 0 18px 40px rgba(244,63,94,.1);
+        box-shadow: 0 18px 40px rgba(213, 173, 88,.1);
     }
 
     .security-card-icon {
@@ -218,7 +219,7 @@
         align-items: center;
         justify-content: center;
         border-radius: 14px;
-        background: linear-gradient(135deg, #fff1f2, #eff6ff);
+        background: linear-gradient(135deg, #FFF0F6, #EEF3FF);
         font-size: 1.35rem;
         margin-bottom: 1rem;
     }
@@ -274,8 +275,8 @@
 
     .meeting-section {
         margin-top: 1.5rem;
-        background: linear-gradient(135deg, #eff6ff, #fff1f2);
-        border: 1px solid #dbeafe;
+        background: linear-gradient(135deg, #EEF3FF, #FFF0F6);
+        border: 1px solid #EEF3FF;
         border-radius: 22px;
         padding: 1.7rem;
     }
@@ -321,7 +322,7 @@
         border-radius: 22px;
         border: 1px solid var(--border);
         text-align: center;
-        box-shadow: 0 10px 30px rgba(15,23,42,.05);
+        box-shadow: 0 10px 30px rgba(21, 10, 46,.05);
     }
 
     .report-box h3 {
@@ -349,7 +350,7 @@
 
     .report-btn:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(244,63,94,.25);
+        box-shadow: 0 8px 20px rgba(213, 173, 88,.25);
     }
 
     /* =========================
@@ -357,8 +358,8 @@
     ========================= */
 
     footer {
-        background: #172033;
-        color: #cbd5e1;
+        background: #00123D;
+        color: #DCE7FF;
         text-align: center;
         padding: 2.5rem 1.5rem;
     }
@@ -372,7 +373,7 @@
     }
 
     .footer-links a {
-        color: #cbd5e1;
+        color: #DCE7FF;
         text-decoration: none;
         font-size: .85rem;
         transition: .2s ease;
@@ -419,6 +420,61 @@
     display: block;
 }
 
+
+
+/* ===== AC HERO UPGRADE (redesign pass) ===== */
+.hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.6rem;
+    padding: 3rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary, #001E5B) 0%, var(--dark, #00123D) 60%, #00123D 100%);
+    box-shadow: 0 25px 55px rgba(50, 20, 95, .28);
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(213, 173, 88, .22), transparent 42%),
+        radial-gradient(circle at 85% 90%, rgba(213, 173, 88, .14), transparent 40%);
+    pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-icon {
+    background: linear-gradient(135deg, var(--pink, #E9146C), var(--primary, #001E5B)) !important;
+    box-shadow: 0 12px 30px rgba(213,173,88,.25) !important;
+    color: #fff !important;
+    animation: acHeroIconFloat 3.2s ease-in-out infinite;
+}
+@keyframes acHeroIconFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(-3deg); }
+}
+.hero h1 { color: #fff !important; }
+.hero h1 span {
+    background: none !important;
+    -webkit-text-fill-color: unset !important;
+    color: var(--pink, #E9146C) !important;
+}
+.hero p { color: rgba(255,255,255,0.75) !important; }
+body.dark-mode .hero {
+    background: linear-gradient(135deg, var(--primary, #001E5B) 0%, var(--dark, #00123D) 60%, #00123D 100%) !important;
+}
+body.dark-mode .hero h1 { color: #fff !important; }
+body.dark-mode .hero p { color: rgba(255,255,255,0.72) !important; }
+
+
+/* ===== CONTRASTE DU TITRE HERO ===== */
+.hero h2,
+.hero h2 span {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    background: none !important;
+    background-image: none !important;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35) !important;
+}
+
 </style>
 
 
@@ -446,8 +502,8 @@
 
 </header>
 
-<section class="hero">
-    <div class="hero-icon">🛡️</div>
+<section class="hero" data-ac-animate>
+    <div class="hero-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
 
 
 <h2>Conseils pour <span>rester en sécurité</span></h2>
@@ -465,7 +521,7 @@
 
 
 <div class="security-alert">
-    <div class="security-alert-icon">⚠️</div>
+    <div class="security-alert-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
 
     <div>
         <strong>Restez vigilant, même lorsque la relation semble sérieuse.</strong>
@@ -478,10 +534,20 @@
     </div>
 </div>
 
-<div class="security-grid">
+<div class="security-grid" data-ac-stagger>
 
     <div class="security-card">
-        <div class="security-card-icon">🔐</div>
+        <div class="security-card-icon">
+    <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 24 24" width="1.35em" height="1.35em"
+         fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round"
+         aria-hidden="true" focusable="false">
+        <rect x="4" y="10" width="16" height="11" rx="2"/>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+        <path d="M12 14v3"/>
+    </svg>
+</div>
 
         <h3>Protégez votre compte</h3>
 
@@ -500,7 +566,7 @@
     </div>
 
     <div class="security-card">
-        <div class="security-card-icon">👤</div>
+        <div class="security-card-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div>
 
         <h3>Méfiez-vous des faux profils</h3>
 
@@ -519,7 +585,16 @@
     </div>
 
     <div class="security-card">
-        <div class="security-card-icon">💳</div>
+        <div class="security-card-icon">
+            <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24" width="1.35em" height="1.35em"
+                 fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true" focusable="false">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <path d="M2 10h20M6 15h4"/>
+            </svg>
+        </div>
 
         <h3>Ne donnez jamais d'argent</h3>
 
@@ -529,7 +604,7 @@
         </p>
 
         <div class="money-warning">
-            <h3>🚨 Attention aux demandes d'argent</h3>
+            <h3><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg> Attention aux demandes d'argent</h3>
 
             <p>
                 Ne transférez jamais d'argent à une personne rencontrée en ligne,
@@ -547,7 +622,7 @@
     </div>
 
     <div class="security-card">
-        <div class="security-card-icon">🔒</div>
+        <div class="security-card-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/><path d="M12 14v3"/></svg></div>
 
         <h3>Protégez vos informations personnelles</h3>
 
@@ -567,7 +642,16 @@
     </div>
 
     <div class="security-card">
-        <div class="security-card-icon">📸</div>
+        <div class="security-card-icon">
+            <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24" width="1.35em" height="1.35em"
+                 fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true" focusable="false">
+                <path d="M14 4H10L8 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-4l-2-3Z"/>
+                <circle cx="12" cy="13" r="3"/>
+            </svg>
+        </div>
 
         <h3>Faites attention aux photos</h3>
 
@@ -586,7 +670,7 @@
     </div>
 
     <div class="security-card">
-        <div class="security-card-icon">💬</div>
+        <div class="security-card-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
 
         <h3>Prenez votre temps</h3>
 
@@ -607,7 +691,7 @@
 
 <section class="meeting-section">
 
-    <h3>🤝 Si vous décidez de rencontrer quelqu'un</h3>
+    <h3><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="m8 12 3 3a2 2 0 0 0 3 0l5-5"/><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m3 11 5 7 2-2"/><path d="m14 8 2-2 5 5"/></svg> Si vous décidez de rencontrer quelqu'un</h3>
 
     <p>
         Pour une première rencontre, privilégiez toujours votre sécurité.
@@ -618,7 +702,7 @@
     <div class="meeting-grid">
 
         <div class="meeting-item">
-            <strong>📍 Lieu public</strong>
+            <strong><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Lieu public</strong>
             <span>
                 Choisissez un restaurant, café, centre commercial ou autre
                 endroit fréquenté.
@@ -626,14 +710,14 @@
         </div>
 
         <div class="meeting-item">
-            <strong>👨‍👩‍👧 Prévenez quelqu'un</strong>
+            <strong><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg> Prévenez quelqu'un</strong>
             <span>
                 Donnez à un proche le lieu et l'heure de votre rendez-vous.
             </span>
         </div>
 
         <div class="meeting-item">
-            <strong>🚗 Transport</strong>
+            <strong><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 17h14l1-6-2-5H6l-2 5 1 6Z"/><path d="M4 11h16M7 17v2M17 17v2"/><circle cx="7.5" cy="14" r="1"/><circle cx="16.5" cy="14" r="1"/></svg> Transport</strong>
             <span>
                 Pour une première rencontre, gardez votre propre moyen
                 de transport si possible.
@@ -645,7 +729,7 @@
 
 <div class="report-box">
 
-    <h3>🚨 Vous avez rencontré un problème ?</h3>
+    <h3><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg> Vous avez rencontré un problème ?</h3>
 
     <p>
         Si vous pensez qu'un profil est faux, qu'une personne vous harcèle,
@@ -679,10 +763,11 @@
 </div>
 
 <p>© 2026 Alliance Chrétienne. Tous droits réservés.</p>
-<p>Fait avec ❤️ pour la communauté chrétienne.</p>
+<p>Fait avec <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg> pour la communauté chrétienne.</p>
 
 
 </footer>
 
+<script src="js/ac-animations.js"></script>
 </body>
 </html>

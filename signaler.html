@@ -6,20 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Signaler un problème - Alliance Chrétienne</title>
 
+<link rel="stylesheet" href="css/alliance-theme.css">
 <style>
     :root {
-        --primary: #2563eb;
-        --pink: #f43f5e;
-        --pink-light: #fff1f2;
-        --blue-light: #eff6ff;
-        --dark: #172033;
-        --text: #475569;
-        --muted: #94a3b8;
+        --primary: #001E5B;
+        --pink: #E9146C;
+        --pink-light: #FFF0F6;
+        --blue-light: #EEF3FF;
+        --dark: #00123D;
+        --text: #334155;
+        --muted: #64748B;
         --white: #ffffff;
-        --border: #e2e8f0;
+        --border: #DCE5F2;
         --success: #10b981;
         --danger: #dc2626;
-        --bg: #fff8f8;
+        --bg: #fbf9ff;
     }
 
     * {
@@ -34,8 +35,8 @@
             "Segoe UI", Roboto, sans-serif;
         color: var(--text);
         background:
-            radial-gradient(circle at 10% 10%, rgba(244,63,94,.06), transparent 30%),
-            radial-gradient(circle at 90% 20%, rgba(37,99,235,.06), transparent 30%),
+            radial-gradient(circle at 10% 10%, rgba(213, 173, 88,.06), transparent 30%),
+            radial-gradient(circle at 90% 20%, rgba(50, 20, 95,.06), transparent 30%),
             var(--bg);
     }
 
@@ -89,9 +90,9 @@
     }
 
     .btn-home {
-        background: linear-gradient(135deg, var(--pink), #e11d48);
+        background: linear-gradient(135deg, var(--pink), #C20F5A);
         color: white !important;
-        box-shadow: 0 5px 15px rgba(244,63,94,.2);
+        box-shadow: 0 5px 15px rgba(213, 173, 88,.2);
     }
 
     /* ===== PAGE ===== */
@@ -117,8 +118,8 @@
         border-radius: 20px;
         font-size: 1.8rem;
         color: white;
-        background: linear-gradient(135deg, var(--pink), #7c3aed);
-        box-shadow: 0 12px 30px rgba(244,63,94,.2);
+        background: linear-gradient(135deg, var(--pink), #123B83);
+        box-shadow: 0 12px 30px rgba(213, 173, 88,.2);
     }
 
     .hero h1 {
@@ -143,7 +144,7 @@
         border-radius: 22px;
         padding: 2rem;
         margin-bottom: 1.5rem;
-        box-shadow: 0 12px 35px rgba(15,23,42,.07);
+        box-shadow: 0 12px 35px rgba(21, 10, 46,.07);
     }
 
     .card h2 {
@@ -199,7 +200,7 @@
         padding: .9rem 1rem;
         border: 1.5px solid var(--border);
         border-radius: 12px;
-        background: #fafbfc;
+        background: #fbf9ff;
         color: var(--dark);
         font-family: inherit;
         font-size: .92rem;
@@ -217,7 +218,7 @@
     textarea:focus {
         background: white;
         border-color: var(--pink);
-        box-shadow: 0 0 0 4px rgba(244,63,94,.1);
+        box-shadow: 0 0 0 4px rgba(213, 173, 88,.1);
     }
 
     .required {
@@ -261,14 +262,14 @@
     }
 
     .report-type label:hover {
-        border-color: #fda4af;
+        border-color: #e8d5a8;
         background: var(--pink-light);
     }
 
     .report-type input:checked + label {
         border-color: var(--pink);
         background: var(--pink-light);
-        box-shadow: 0 5px 15px rgba(244,63,94,.08);
+        box-shadow: 0 5px 15px rgba(213, 173, 88,.08);
     }
 
     .type-icon {
@@ -279,7 +280,7 @@
         align-items: center;
         justify-content: center;
         border-radius: 11px;
-        background: #f8fafc;
+        background: #fbf9ff;
         font-size: 1.15rem;
     }
 
@@ -290,18 +291,18 @@
         padding: 1rem;
         border: none;
         border-radius: 13px;
-        background: linear-gradient(135deg, var(--pink), #e11d48);
+        background: linear-gradient(135deg, var(--pink), #C20F5A);
         color: white;
         font-size: .95rem;
         font-weight: 750;
         cursor: pointer;
-        box-shadow: 0 7px 20px rgba(244,63,94,.25);
+        box-shadow: 0 7px 20px rgba(213, 173, 88,.25);
         transition: .25s ease;
     }
 
     .btn-submit:hover {
         transform: translateY(-2px);
-        box-shadow: 0 10px 25px rgba(244,63,94,.35);
+        box-shadow: 0 10px 25px rgba(213, 173, 88,.35);
     }
 
     /* ===== SUCCESS ===== */
@@ -330,8 +331,8 @@
         padding: 1.2rem;
         text-align: center;
         border-radius: 16px;
-        background: linear-gradient(135deg, #fff1f2, #eff6ff);
-        border: 1px solid #f1f5f9;
+        background: linear-gradient(135deg, #FFF0F6, #EEF3FF);
+        border: 1px solid #FFF0F6;
     }
 
     .info-item span {
@@ -356,8 +357,8 @@
     /* ===== FOOTER ===== */
 
     footer {
-        background: #172033;
-        color: #cbd5e1;
+        background: #00123D;
+        color: #DCE7FF;
         text-align: center;
         padding: 2.5rem 1.5rem;
     }
@@ -371,7 +372,7 @@
     }
 
     .footer-links a {
-        color: #cbd5e1;
+        color: #DCE7FF;
         text-decoration: none;
         font-size: .85rem;
         transition: .2s;
@@ -430,6 +431,50 @@
     display: block;
 }
 
+
+
+/* ===== AC HERO UPGRADE (redesign pass) ===== */
+.hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.6rem;
+    padding: 3rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary, #001E5B) 0%, var(--dark, #00123D) 60%, #00123D 100%);
+    box-shadow: 0 25px 55px rgba(50, 20, 95, .28);
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(213, 173, 88, .22), transparent 42%),
+        radial-gradient(circle at 85% 90%, rgba(213, 173, 88, .14), transparent 40%);
+    pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-icon {
+    background: linear-gradient(135deg, var(--pink, #E9146C), var(--primary, #001E5B)) !important;
+    box-shadow: 0 12px 30px rgba(213,173,88,.25) !important;
+    color: #fff !important;
+    animation: acHeroIconFloat 3.2s ease-in-out infinite;
+}
+@keyframes acHeroIconFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(-3deg); }
+}
+.hero h1 { color: #fff !important; }
+.hero h1 span {
+    background: none !important;
+    -webkit-text-fill-color: unset !important;
+    color: var(--pink, #E9146C) !important;
+}
+.hero p { color: rgba(255,255,255,0.75) !important; }
+body.dark-mode .hero {
+    background: linear-gradient(135deg, var(--primary, #001E5B) 0%, var(--dark, #00123D) 60%, #00123D 100%) !important;
+}
+body.dark-mode .hero h1 { color: #fff !important; }
+body.dark-mode .hero p { color: rgba(255,255,255,0.72) !important; }
+
 </style>
 
 
@@ -460,9 +505,9 @@
 <main class="page">
 
 
-<section class="hero">
+<section class="hero" data-ac-animate>
 
-    <div class="hero-icon">⚠️</div>
+    <div class="hero-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
 
     <h1>Signaler un problème</h1>
 
@@ -485,7 +530,7 @@
     </p>
 
     <div class="warning">
-        <span class="warning-icon">🛡️</span>
+        <span class="warning-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
 
         <div>
             <strong>Important</strong><br>
@@ -510,7 +555,7 @@
                 <div class="report-type">
                     <input type="radio" id="profile" name="reportType" value="Profil" required>
                     <label for="profile">
-                        <span class="type-icon">👤</span>
+                        <span class="type-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></span>
                         <span>Un profil</span>
                     </label>
                 </div>
@@ -518,7 +563,7 @@
                 <div class="report-type">
                     <input type="radio" id="message" name="reportType" value="Message">
                     <label for="message">
-                        <span class="type-icon">💬</span>
+                        <span class="type-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
                         <span>Un message</span>
                     </label>
                 </div>
@@ -526,7 +571,7 @@
                 <div class="report-type">
                     <input type="radio" id="photo" name="reportType" value="Photo">
                     <label for="photo">
-                        <span class="type-icon">🖼️</span>
+                        <span class="type-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
                         <span>Une photo</span>
                     </label>
                 </div>
@@ -534,7 +579,7 @@
                 <div class="report-type">
                     <input type="radio" id="technical" name="reportType" value="Problème technique">
                     <label for="technical">
-                        <span class="type-icon">🛠️</span>
+                        <span class="type-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="m14.5 6.5 3 3"/><path d="M5 21 3 19l9-9a5 5 0 0 1 6-6l-3 3 3 3 3-3a5 5 0 0 1-6 6Z"/></svg></span>
                         <span>Problème technique</span>
                     </label>
                 </div>
@@ -653,11 +698,19 @@
 
 
         <button type="submit" class="btn-submit">
-            🚨 Envoyer le signalement
+            <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12 3 2.8 19a1.5 1.5 0 0 0 1.3 2.2h15.8a1.5 1.5 0 0 0 1.3-2.2L12 3z"/>
+                <path d="M12 9v5m0 3h.01"/>
+            </svg>
+            Envoyer le signalement
         </button>
 
         <div id="successMessage">
-            ✅ <strong>Signalement envoyé.</strong><br>
+            <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="m8 12 2.5 2.5L16 9"/>
+            </svg>
+            <strong>Signalement envoyé.</strong><br>
             Merci de nous avoir alertés. Notre équipe examinera votre
             signalement avec attention.
         </div>
@@ -676,10 +729,10 @@
         respectueuse, sérieuse et sécurisée.
     </p>
 
-    <div class="info-grid">
+    <div class="info-grid" data-ac-stagger>
 
         <div class="info-item">
-            <span>🔒</span>
+            <span><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/><path d="M12 14v3"/></svg></span>
             <strong>Confidentialité</strong>
             <p>
                 Vos signalements sont traités de manière confidentielle.
@@ -687,7 +740,7 @@
         </div>
 
         <div class="info-item">
-            <span>🛡️</span>
+            <span><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
             <strong>Sécurité</strong>
             <p>
                 Nous agissons contre les comportements dangereux ou abusifs.
@@ -695,7 +748,7 @@
         </div>
 
         <div class="info-item">
-            <span>❤️</span>
+            <span><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></span>
             <strong>Respect</strong>
             <p>
                 Chaque membre doit pouvoir utiliser la plateforme
@@ -729,7 +782,7 @@
 
 </div>
 
-<p>✝️ Alliance Chrétienne — Une communauté fondée sur la foi, le respect et l'amour.</p>
+<p><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M12 3v18"/><path d="M6 9h12"/></svg> Alliance Chrétienne — Une communauté fondée sur la foi, le respect et l'amour.</p>
 
 <p>
     © 2026 Alliance Chrétienne. Tous droits réservés.
@@ -760,5 +813,6 @@
 
 </script>
 
+<script src="js/ac-animations.js"></script>
 </body>
 </html>

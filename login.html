@@ -5,24 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion - Alliance Chrétienne</title>
     <link rel="stylesheet" href="css/style.css">
-    
+<link rel="stylesheet" href="css/alliance-theme.css">
+
     <style>
         :root {
-            --primary-color: #2563eb;
-            --primary-light: #eff6ff;
-            --accent-pink: #f43f5e;
-            --accent-pink-light: #fff1f2;
-            --dark-color: #1e293b;
-            --text-color: #475569;
+            /* Variables générales de la page */
+            --primary-color: #e9146c;
+            --primary-light: #fde8f1;
+            --accent-pink: #e9146c;
+            --accent-pink-light: #fde8f1;
+            --dark-color: #001e5b;
+            --text-color: #4b5670;
             --white: #ffffff;
-            --border-color: #e2e8f0;
+            --border-color: #e1e6f2;
             --success-color: #10b981;
-            --shadow: 0 20px 40px rgba(244, 63, 94, 0.08);
-            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03);
-            
-            --dark-bg: #0f172a;
-            --dark-card: #1e293b;
-            --dark-text: #e2e8f0;
+            --shadow: 0 20px 40px rgba(233,20,108,.13);
+            --shadow-sm: 0 4px 12px rgba(233,20,108,.08);
+
+            --dark-bg: #000c26;
+            --dark-card: #16213e;
+            --dark-text: #e1e6f2;
+
+            --brand-pink: #e9146c;
+
+            /* Variables de la carte de connexion (auth-card) */
+            --login-navy: #001e5b;
+            --login-navy-deep: #000d2b;
+            --login-pink: #e9146c;
+            --login-pink-light: #fff0f6;
+            --login-white: #ffffff;
+            --login-text: #26344f;
+            --login-muted: #748099;
+            --login-border: #e5e9f1;
         }
 
         * {
@@ -32,9 +46,9 @@
         }
 
         body {
-            background-color: #fff8f8;
+            background-color: #f7f8fc;
             color: var(--text-color);
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: var(--ac-font);
             display: flex;
             flex-direction: column;
             min-height: 100vh;
@@ -48,72 +62,23 @@
             color: var(--dark-text);
         }
 
-        /* ===== FOND ANIMÉ AVANCÉ ===== */
-        .animated-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .floating-shape {
-            position: absolute;
-            bottom: -150px;
-            background: linear-gradient(135deg, rgba(244, 63, 94, 0.08), rgba(37, 99, 235, 0.06));
-            backdrop-filter: blur(5px);
-            border-radius: 50%;
-            animation: floatUp 15s infinite linear;
-        }
-
-        .floating-shape:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-duration: 12s; }
-        .floating-shape:nth-child(2) { width: 120px; height: 120px; left: 30%; animation-duration: 18s; animation-delay: 2s; }
-        .floating-shape:nth-child(3) { width: 60px; height: 60px; left: 70%; animation-duration: 10s; animation-delay: 4s; }
-        .floating-shape:nth-child(4) { width: 100px; height: 100px; left: 85%; animation-duration: 14s; animation-delay: 1s; }
-
-        body.dark-mode .floating-shape {
-            background: linear-gradient(135deg, rgba(244, 63, 94, 0.12), rgba(37, 99, 235, 0.1));
-        }
-
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) rotate(0deg) scale(1);
-                opacity: 0.8;
-            }
-            50% {
-                opacity: 0.4;
-            }
-            100% {
-                transform: translateY(-100vh) rotate(360deg) scale(1.2);
-                opacity: 0;
-            }
-        }
-
-        /* ===== PARTICULES INTERACTIVES ===== */
+        /* ===== PARTICULES INTERACTIVES (clic) ===== */
         .particle {
             position: absolute;
             pointer-events: none;
             animation: particleFloat 3s ease-out forwards;
+            z-index: 9999;
         }
 
         @keyframes particleFloat {
-            0% {
-                opacity: 1;
-                transform: translate(0, 0) scale(1);
-            }
-            100% {
-                opacity: 0;
-                transform: translate(var(--tx), var(--ty)) scale(0);
-            }
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); }
         }
 
         /* ===== EN-TÊTE ===== */
         header {
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
@@ -122,14 +87,14 @@
         }
 
         body.dark-mode header {
-            background-color: rgba(30, 41, 59, 0.95);
-            border-bottom-color: rgba(148, 163, 184, 0.2);
+            background-color: rgba(0, 12, 38, 0.92);
+            border-bottom-color: rgba(225, 230, 242, 0.12);
         }
 
         .navbar {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 1rem 1.5rem;
+            padding: 0.9rem 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -138,25 +103,16 @@
         .logo a {
             text-decoration: none;
             color: inherit;
-        }
-
-        .logo h1 {
-            font-size: 1.5rem;
-            margin: 0;
-            color: var(--dark-color);
-            font-weight: 800;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            transition: transform 0.3s ease;
+            gap: .6rem;
         }
 
-        body.dark-mode .logo h1 {
-            color: var(--white);
-        }
-
-        .logo h1:hover {
-            transform: scale(1.05);
+        .register-logo img {
+            width: 42px;
+            height: auto;
+            display: block;
+            border-radius: 10px;
         }
 
         .nav-right {
@@ -165,418 +121,184 @@
             gap: 1rem;
         }
 
-.language-selector {
-    height: 45px;
-    padding: 0 0.8rem;
-    border: 1px solid var(--border-color);
-    border-radius: 0.75rem;
-    background: var(--white);
-    color: var(--dark-color);
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    outline: none;
-    transition: all 0.3s ease;
-}
-
-.language-selector:hover {
-    border-color: var(--accent-pink);
-}
-
-.language-selector:focus {
-    border-color: var(--accent-pink);
-    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12);
-}
-
-body.dark-mode .language-selector {
-    background: rgba(30, 41, 59, 0.8);
-    color: var(--dark-text);
-    border-color: rgba(148, 163, 184, 0.2);
-}
-
-@media (max-width: 600px) {
-    .language-selector {
-        width: 48px;
-        padding: 0;
-        font-size: 0;
-        text-align: center;
-    }
-
-    .language-selector option {
-        font-size: 0.85rem;
-    }
-
-    .nav-right {
-        gap: 0.5rem;
-    }
-}
-
-
-        .dark-mode-toggle {
-            background: var(--light-color);
-            border: none;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
+        .language-selector {
+            height: 44px;
+            padding: 0 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            background: var(--white);
+            color: var(--dark-color);
+            font-size: 0.85rem;
+            font-weight: 600;
             cursor: pointer;
-            font-size: 1.3rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            outline: none;
             transition: all 0.3s ease;
         }
 
-        body.dark-mode .dark-mode-toggle {
-            background: rgba(148, 163, 184, 0.2);
+        .language-selector:hover { border-color: var(--accent-pink); }
+        .language-selector:focus {
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 0 3px rgba(233, 20, 108, 0.15);
         }
 
-        .dark-mode-toggle:hover {
-            transform: rotate(20deg) scale(1.1);
+        body.dark-mode .language-selector {
+            background: rgba(22, 33, 62, 0.8);
+            color: var(--dark-text);
+            border-color: rgba(225, 230, 242, 0.15);
+        }
+
+        @media (max-width: 600px) {
+            .language-selector { width: 48px; padding: 0; font-size: 0; text-align: center; }
+            .language-selector option { font-size: 0.85rem; }
+            .nav-right { gap: 0.5rem; }
         }
 
         .btn-register {
-            padding: 0.6rem 1.5rem;
+            padding: 0.6rem 1.4rem;
             border-radius: 0.75rem;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.9rem;
-            background: linear-gradient(135deg, var(--accent-pink), #e11d48);
-            color: var(--white);
-            border: none;
+            background: linear-gradient(135deg, var(--accent-pink), #E9146C);
+            color: var(--dark-color);
+            border: 1px solid rgba(233, 20, 108,.5);
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(244, 63, 94, 0.3);
+            box-shadow: 0 4px 15px rgba(233, 20, 108, 0.25);
         }
 
-        .btn-register:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(244, 63, 94, 0.4);
-        }
+        .btn-register:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(233, 20, 108, 0.35); }
 
-        /* ===== SECTION PRINCIPALE ===== */
+        /* =========================================================
+           NOUVELLE SECTION D'AUTHENTIFICATION
+           Une seule colonne centrée façon app mobile, inspirée de la
+           maquette — plus de grille marketing/formulaire côte à côte.
+        ========================================================= */
         .auth-hero {
-            padding: 3rem 1.5rem;
             flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .login-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 3rem;
-            align-items: center;
-            max-width: 1200px;
-            width: 100%;
-        }
-
-        /* ===== COLONNE GAUCHE ===== */
-        .login-content h2 {
-            color: var(--dark-color);
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-            font-weight: 800;
-            animation: slideInLeft 0.8s ease-out;
-        }
-
-        body.dark-mode .login-content h2 {
-            color: var(--white);
-        }
-
-        .login-content h2 span {
-            background: linear-gradient(135deg, var(--accent-pink), #ec4899);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes pulse {
-            0%, 100% { filter: brightness(1); }
-            50% { filter: brightness(1.1); }
-        }
-
-        .login-content > p {
-            color: var(--text-color);
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            line-height: 1.6;
-            animation: slideInLeft 0.8s ease-out 0.1s both;
-        }
-
-        body.dark-mode .login-content > p {
-            color: #cbd5e1;
-        }
-
-        .christian-couple-banner {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            background: linear-gradient(135deg, var(--accent-pink-light), var(--primary-light));
-            padding: 1.5rem;
-            border-radius: 1rem;
-            margin-bottom: 1.5rem;
-            border: 1px solid rgba(244, 63, 94, 0.2);
-            backdrop-filter: blur(10px);
-            animation: slideInLeft 0.8s ease-out 0.2s both;
-            transition: all 0.3s ease;
-        }
-
-        body.dark-mode .christian-couple-banner {
-            background: linear-gradient(135deg, rgba(244, 63, 94, 0.15), rgba(37, 99, 235, 0.15));
-            border-color: rgba(244, 63, 94, 0.3);
-        }
-
-        .christian-couple-banner:hover {
-            transform: translateX(10px);
-            box-shadow: 0 8px 20px rgba(244, 63, 94, 0.2);
-        }
-
-        .christian-couple-banner .symbols {
-            font-size: 2.5rem;
-            animation: pulseCouple 2s infinite ease-in-out;
-        }
-
-        @keyframes pulseCouple {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); }
-        }
-
-        .christian-couple-banner div h4 {
-            margin: 0 0 0.2rem 0;
-            color: var(--dark-color);
-            font-size: 1.05rem;
-            font-weight: 700;
-        }
-
-        body.dark-mode .christian-couple-banner div h4 {
-            color: var(--white);
-        }
-
-        .christian-couple-banner div p {
-            margin: 0;
-            font-size: 0.85rem;
-            color: var(--text-color);
-        }
-
-        .login-benefits {
-            list-style: none;
-            padding: 0;
-            margin: 0 0 2rem 0;
-            display: grid;
-            gap: 0.85rem;
-        }
-
-        .login-benefits li {
-            color: var(--dark-color);
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            font-size: 1rem;
-            font-weight: 600;
-            background: rgba(255, 255, 255, 0.8);
-            padding: 1rem 1.5rem;
-            border-radius: 1rem;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(5px);
-            animation: slideInLeft 0.8s ease-out both;
-            transition: all 0.3s ease;
-        }
-
-        body.dark-mode .login-benefits li {
-            background: rgba(30, 41, 59, 0.6);
-            color: var(--dark-text);
-            border-color: rgba(148, 163, 184, 0.2);
-        }
-
-        .login-benefits li:hover {
-            transform: translateX(10px);
-            box-shadow: 0 8px 20px rgba(244, 63, 94, 0.15);
-        }
-
-        .login-benefits li:nth-child(1) { animation-delay: 0.3s; }
-        .login-benefits li:nth-child(2) { animation-delay: 0.4s; }
-        .login-benefits li:nth-child(3) { animation-delay: 0.5s; }
-
-        .login-benefits li span.icon-check {
-            width: 24px;
-            height: 24px;
-            background: linear-gradient(135deg, var(--accent-pink), #ec4899);
-            color: var(--white);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            font-size: 0.8rem;
-            font-weight: 800;
-            flex-shrink: 0;
-            box-shadow: 0 4px 10px rgba(244, 63, 94, 0.3);
-        }
-
-        .verse-box {
-            background: linear-gradient(135deg, #fff1f2, #eff6ff);
-            border-left: 4px solid var(--accent-pink);
-            padding: 1.5rem;
-            border-radius: 0 1rem 1rem 0;
-            font-style: italic;
-            color: var(--dark-color);
-            font-size: 0.95rem;
-            line-height: 1.6;
-            box-shadow: var(--shadow-sm);
-            animation: slideInLeft 0.8s ease-out 0.6s both;
-            transition: all 0.3s ease;
-        }
-
-        body.dark-mode .verse-box {
-            background: linear-gradient(135deg, rgba(244, 63, 94, 0.1), rgba(37, 99, 235, 0.1));
-            color: var(--dark-text);
-            border-left-color: var(--accent-pink);
-        }
-
-        .verse-box:hover {
-            box-shadow: 0 8px 25px rgba(244, 63, 94, 0.2);
-        }
-
-       /* Texte du verset */
-.verse-box > span:first-child {
-    display: inline;
-    margin-top: 0;
-    font-style: italic;
-    font-weight: normal;
-    font-size: inherit;
-    color: inherit;
-}
-
-/* Référence biblique */
-.verse-box > span:last-child {
-    display: block;
-    margin-top: 0.75rem;
-    font-style: normal;
-    font-weight: 700;
-    font-size: 0.85rem;
-    color: var(--accent-pink);
-}
-
-        /* ===== COLONNE DROITE : FORMULAIRE ===== */
-        .form-card {
-            background-color: var(--white);
-            padding: 2.5rem;
-            border-radius: 1.5rem;
-            box-shadow: var(--shadow);
-            border: 1px solid rgba(244, 63, 94, 0.15);
             position: relative;
-            backdrop-filter: blur(10px);
-            animation: slideInRight 0.8s ease-out;
-            transition: all 0.3s ease;
+            padding: 3rem 1.5rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 700px 460px at 8% -10%, rgba(233, 20, 108,.1), transparent 60%),
+                radial-gradient(ellipse 700px 460px at 100% 110%, rgba(233, 20, 108,.08), transparent 60%),
+                #f7f8fc;
         }
 
-        body.dark-mode .form-card {
-            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.8));
-            border-color: rgba(244, 63, 94, 0.2);
+        body.dark-mode .auth-hero { background: var(--dark-bg); }
+
+        .auth-card {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            background: var(--white);
+            padding: 2.6rem 2.2rem 2.2rem;
+            border-radius: 1.8rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(233, 20, 108, 0.18);
+            text-align: center;
         }
 
-        .form-card:hover {
-            box-shadow: 0 25px 50px rgba(244, 63, 94, 0.15);
+        body.dark-mode .auth-card {
+            background: linear-gradient(135deg, rgba(22, 33, 62, 0.9), rgba(0, 12, 38, 0.9));
+            border-color: rgba(233, 20, 108, 0.2);
         }
 
-        @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+        .auth-glyph-wrapper {
+            width: 68px; height: 68px;
+            margin: 0 auto 1rem;
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--brand-pink));
+            box-shadow: 0 12px 28px rgba(0, 30, 91, 0.28);
         }
+        .auth-glyph-wrapper svg { width: 34px; height: 34px; }
+
+        .auth-card .auth-brand {
+            font-size: .82rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            margin-bottom: .3rem;
+        }
+        body.dark-mode .auth-card .auth-brand { color: var(--white); }
+        .auth-card .auth-brand em { font-style: normal; color: var(--brand-pink); }
 
         .form-card h2 {
             text-align: center;
             color: var(--dark-color);
-            margin-bottom: 1.5rem;
-            font-size: 1.8rem;
+            margin-bottom: .35rem;
+            font-size: 1.55rem;
             font-weight: 800;
+            position: relative;
+        }
+        .form-card .form-sub {
+            text-align: center;
+            color: var(--text-color);
+            font-size: .88rem;
+            margin-bottom: 1.6rem;
+            position: relative;
         }
 
-        body.dark-mode .form-card h2 {
-            color: var(--white);
-        }
+        body.dark-mode .form-card h2 { color: var(--white); }
 
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
+        .form-group { margin-bottom: 1.1rem; position: relative; text-align: left; }
 
         .form-group label {
             display: block;
-            font-size: 0.85rem;
+            font-size: 0.74rem;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
             font-weight: 700;
-            color: #64748b;
-            margin-bottom: 0.75rem;
+            color: #5b6480;
+            margin-bottom: 0.5rem;
         }
 
-        body.dark-mode .form-group label {
-            color: #94a3b8;
-        }
+        body.dark-mode .form-group label { color: #9ba2b5; }
 
-        .form-group input[type="email"],
-        .form-group input[type="password"],
-        .form-group input[type="text"] {
+        /* Champs façon "pilule" avec icône, comme la maquette */
+        .ac-input-icon { position: relative; }
+        .ac-input-icon > span[aria-hidden] {
+            position: absolute;
+            left: 1.1rem; top: 2.45rem;
+            font-size: 1rem;
+            pointer-events: none;
+        }
+        .ac-input-icon input[type="email"],
+        .ac-input-icon input[type="password"],
+        .ac-input-icon input[type="text"] {
             width: 100%;
-            padding: 0.95rem 1.2rem;
+            padding: 0.95rem 1.2rem 0.95rem 2.6rem;
             font-size: 0.95rem;
-            border-radius: 0.85rem;
+            border-radius: 999px;
             border: 1.5px solid var(--border-color);
-            background-color: #fafbfc;
+            background-color: #f7f8fc;
             box-sizing: border-box;
             transition: all 0.3s ease;
             font-family: inherit;
         }
 
-        body.dark-mode .form-group input[type="email"],
-        body.dark-mode .form-group input[type="password"],
-        body.dark-mode .form-group input[type="text"] {
-            background-color: rgba(148, 163, 184, 0.1);
-            border-color: rgba(148, 163, 184, 0.2);
+        body.dark-mode .ac-input-icon input {
+            background-color: rgba(225, 230, 242, 0.08);
+            border-color: rgba(225, 230, 242, 0.18);
             color: var(--dark-text);
         }
 
         .form-group input:focus {
             background-color: var(--white);
             border-color: var(--accent-pink);
-            box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.15);
+            box-shadow: 0 0 0 4px rgba(233, 20, 108, 0.16);
             outline: none;
-            transform: scale(1.02);
         }
 
-        body.dark-mode .form-group input:focus {
-            background-color: rgba(148, 163, 184, 0.15);
-        }
+        body.dark-mode .form-group input:focus { background-color: rgba(225, 230, 242, 0.12); }
 
-        .password-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .password-wrapper input {
-            padding-right: 50px !important;
-        }
+        .password-wrapper { position: relative; display: flex; align-items: center; }
+        .password-wrapper input { padding-right: 50px !important; }
 
         .toggle-password {
             position: absolute;
@@ -584,28 +306,24 @@ body.dark-mode .language-selector {
             background: none;
             border: none;
             cursor: pointer;
-            font-size: 1.2rem;
-            color: #94a3b8;
+            font-size: 1.15rem;
+            color: #7a8299;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 0;
-            width: 40px;
-            height: 40px;
+            width: 38px; height: 38px;
+            border-radius: 10px;
             transition: all 0.2s ease;
         }
-
-        .toggle-password:hover {
-            color: var(--accent-pink);
-            transform: scale(1.1);
-        }
+        .toggle-password:hover { color: var(--accent-pink); background: var(--accent-pink-light); }
 
         .checkbox-group {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            margin-bottom: 1.3rem;
         }
 
         .checkbox-group label {
@@ -619,40 +337,29 @@ body.dark-mode .language-selector {
             margin-bottom: 0;
         }
 
-        body.dark-mode .checkbox-group label {
-            color: var(--dark-text);
-        }
+        body.dark-mode .checkbox-group label { color: var(--dark-text); }
 
         .checkbox-group input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
+            width: 18px; height: 18px;
             cursor: pointer;
             accent-color: var(--accent-pink);
         }
 
-        .checkbox-group a {
-            color: var(--accent-pink);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .checkbox-group a:hover {
-            text-decoration: underline;
-        }
+        .checkbox-group a { color: var(--primary-color); text-decoration: none; font-weight: 700; transition: all 0.3s ease; }
+        .checkbox-group a:hover { text-decoration: underline; }
 
         .btn-submit {
-            background: linear-gradient(135deg, var(--accent-pink), #e11d48);
+            background: linear-gradient(135deg, var(--primary-color), var(--brand-pink));
             color: var(--white);
             width: 100%;
-            padding: 1rem;
+            padding: 1.05rem;
             border: none;
-            border-radius: 0.85rem;
+            border-radius: 999px;
             font-weight: 700;
             font-size: 1rem;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(244, 63, 94, 0.3);
+            box-shadow: 0 10px 26px rgba(0, 30, 91, 0.28);
             position: relative;
             overflow: hidden;
         }
@@ -660,92 +367,155 @@ body.dark-mode .language-selector {
         .btn-submit::before {
             content: '';
             position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
+            top: 0; left: -120%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+            transform: skewX(-20deg);
+            animation: shimmerSweep 3.4s ease-in-out infinite;
         }
+        @keyframes shimmerSweep { 0% { left: -120%; } 45%, 100% { left: 140%; } }
 
-        .btn-submit:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
-        .btn-submit:hover {
-            filter: brightness(1.05);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(244, 63, 94, 0.4);
-        }
-
-        .btn-submit:active {
-            transform: translateY(0);
-        }
-
-        .divider {
-            display: flex;
-            align-items: center;
-            text-align: center;
-            margin: 1.5rem 0;
-            color: #94a3b8;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .divider::before, .divider::after {
-            content: '';
-            flex: 1;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        body.dark-mode .divider::before,
-        body.dark-mode .divider::after {
-            border-bottom-color: rgba(148, 163, 184, 0.2);
-        }
-
-        .divider::before { margin-right: .75em; }
-        .divider::after { margin-left: .75em; }
+        .btn-submit:hover { filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0, 30, 91, 0.36); }
+        .btn-submit:active { transform: translateY(0); }
 
         .register-redirect {
             text-align: center;
-            margin-top: 1.5rem;
-            font-size: 0.95rem;
+            margin-top: 1.4rem;
+            font-size: 0.9rem;
             color: var(--text-color);
         }
 
-        body.dark-mode .register-redirect {
-            color: var(--dark-text);
-        }
+        body.dark-mode .register-redirect { color: var(--dark-text); }
 
-        .register-redirect a {
-            color: var(--accent-pink);
+        .register-redirect a { color: var(--primary-color); font-weight: 700; text-decoration: none; transition: all 0.3s ease; }
+        .register-redirect a:hover { text-decoration: underline; filter: brightness(1.1); }
+
+        /* Verset court, discret, sous la carte (remplace l'ancien bloc latéral) */
+        .auth-verse {
+            margin-top: 1.6rem;
+            max-width: 420px;
+            text-align: center;
+            font-size: .82rem;
+            font-style: italic;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        body.dark-mode .auth-verse { color: #c9d2e8; }
+        .auth-verse strong {
+            display: block;
+            margin-top: .3rem;
+            font-style: normal;
             font-weight: 700;
-            text-decoration: none;
-            transition: all 0.3s ease;
+            color: var(--accent-pink);
+            font-size: .72rem;
+            letter-spacing: .4px;
         }
 
-        .register-redirect a:hover {
-            text-decoration: underline;
-            filter: brightness(1.1);
+        /* =========================================================
+           NOUVELLE BANDE "POURQUOI NOUS REJOINDRE"
+           (remplace l'ancien panneau marketing collé au formulaire)
+        ========================================================= */
+        .why-join {
+            padding: 3.5rem 1.5rem;
+            background: var(--white);
+        }
+        body.dark-mode .why-join { background: var(--dark-bg); }
+
+        .why-join-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .why-join-head {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 2.2rem;
+        }
+        .why-join-head span.kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .35rem .9rem;
+            border-radius: 999px;
+            background: var(--primary-light);
+            color: var(--primary-color);
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: .9rem;
+        }
+        .why-join-head h2 {
+            color: var(--dark-color);
+            font-size: 1.9rem;
+            font-weight: 800;
+            margin-bottom: .6rem;
+        }
+        body.dark-mode .why-join-head h2 { color: var(--white); }
+        .why-join-head p {
+            color: var(--text-color);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        body.dark-mode .why-join-head p { color: #c9d2e8; }
+
+        .why-join-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+        }
+
+        .why-join-card {
+            background: rgba(255,255,255,.85);
+            border: 1px solid var(--border-color);
+            border-radius: 1.2rem;
+            padding: 1.6rem 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all .3s ease;
+        }
+        body.dark-mode .why-join-card {
+            background: rgba(22, 33, 62, 0.6);
+            border-color: rgba(225, 230, 242, 0.15);
+        }
+        .why-join-card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0, 30, 91,.14); border-color: var(--accent-pink); }
+
+        .why-join-card .icon-check {
+            width: 40px; height: 40px;
+            margin-bottom: .9rem;
+            background: linear-gradient(135deg, var(--accent-pink), #E9146C);
+            color: var(--white);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            box-shadow: 0 8px 18px rgba(233, 20, 108, 0.3);
+        }
+        .why-join-card h4 {
+            color: var(--dark-color);
+            font-size: 1.02rem;
+            margin-bottom: .4rem;
+        }
+        body.dark-mode .why-join-card h4 { color: var(--white); }
+        .why-join-card p {
+            color: var(--text-color);
+            font-size: .88rem;
+            line-height: 1.55;
+        }
+        body.dark-mode .why-join-card p { color: #c9d2e8; }
+
+        @media (max-width: 860px) {
+            .why-join-grid { grid-template-columns: 1fr; }
         }
 
         /* ===== SECTION CTA ===== */
         .enhanced-cta {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
+            background: linear-gradient(135deg, var(--dark-color), var(--dark-bg));
             color: var(--white);
-            padding: 4rem 1.5rem;
+            padding: 4.5rem 1.5rem;
             text-align: center;
             position: relative;
             overflow: hidden;
-            border-top: 4px solid var(--accent-pink);
-        }
-
-        body.dark-mode .enhanced-cta {
-            background: linear-gradient(135deg, #0f172a, #020617);
+            border-top: 3px solid var(--accent-pink);
         }
 
         .enhanced-cta::before {
@@ -756,678 +526,1516 @@ body.dark-mode .language-selector {
             opacity: 0.1;
         }
 
-        .enhanced-cta > * {
-            position: relative;
-            z-index: 1;
-        }
+        .enhanced-cta > * { position: relative; z-index: 1; }
 
-        .enhanced-cta h2 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-            animation: slideInUp 0.8s ease-out;
-        }
+        .enhanced-cta h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
 
-        @keyframes slideInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .enhanced-cta p {
-            font-size: 1.15rem;
-            color: #cbd5e1;
+        .enhanced-cta p.lead {
+            font-size: 1.1rem;
+            color: #c9d2e8;
             max-width: 600px;
-            margin: 0 auto 2rem auto;
-            animation: slideInUp 0.8s ease-out 0.1s both;
+            margin: 0 auto 2.5rem auto;
         }
 
         .cta-stats {
             display: flex;
             justify-content: center;
-            gap: 3rem;
+            gap: 1.5rem;
             margin-bottom: 2.5rem;
             flex-wrap: wrap;
-            animation: slideInUp 0.8s ease-out 0.2s both;
         }
 
+        .stat-item {
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(233, 20, 108,.22);
+            border-radius: 1.2rem;
+            padding: 1.6rem 1.8rem;
+            min-width: 160px;
+            transition: transform .3s ease, background .3s ease;
+        }
+        .stat-item:hover { transform: translateY(-6px); background: rgba(255,255,255,.08); }
+
         .stat-item h3 {
-            font-size: 2.2rem;
+            font-size: 2.1rem;
             font-weight: 800;
-            background: linear-gradient(135deg, var(--accent-pink), #ec4899);
+            background: linear-gradient(135deg, var(--accent-pink), #ff5fa0);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin: 0 0 0.25rem 0;
-            animation: pulse 2s ease-in-out infinite;
+            margin: 0 0 0.3rem 0;
         }
 
-        .stat-item p {
-            font-size: 0.9rem;
-            color: #cbd5e1;
-            margin: 0;
-        }
+        .stat-item p { font-size: 0.88rem; color: #c9d2e8; margin: 0; }
 
         .btn-cta-light {
-            background: linear-gradient(135deg, var(--accent-pink), #e11d48);
-            color: var(--white);
-            padding: 1rem 2.5rem;
-            border-radius: 0.85rem;
-            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-pink), #E9146C);
+            color: var(--dark-color);
+            padding: 1.05rem 2.6rem;
+            border-radius: 999px;
+            font-weight: 800;
             text-decoration: none;
             display: inline-block;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(244, 63, 94, 0.4);
-            animation: slideInUp 0.8s ease-out 0.3s both;
+            box-shadow: 0 14px 32px rgba(233, 20, 108, 0.35);
         }
 
-        .btn-cta-light:hover {
-            filter: brightness(1.1);
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(244, 63, 94, 0.5);
-        }
-
-        /* ===== PIED DE PAGE ===== */
-        footer {
-            background-color: var(--white);
-            border-top: 1px solid var(--border-color);
-            padding: 2rem 1.5rem;
-            text-align: center;
-            color: #64748b;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-        }
-
-        body.dark-mode footer {
-            background-color: #0f172a;
-            border-top-color: rgba(148, 163, 184, 0.2);
-            color: #94a3b8;
-        }
-
-        footer p {
-            margin: 0.4rem 0;
-        }
+        .btn-cta-light:hover { filter: brightness(1.08); transform: translateY(-3px); box-shadow: 0 18px 40px rgba(233, 20, 108, 0.45); }
 
         /* ===== RESPONSIVE ===== */
-        @media (max-width: 900px) {
-            .login-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .login-content h2 {
-                font-size: 2rem;
-            }
-
-            .auth-hero {
-                padding: 2rem 1.5rem;
-            }
-
-            .form-card {
-                padding: 2rem;
-            }
-
-            .enhanced-cta h2 {
-                font-size: 2rem;
-            }
-
-            .cta-stats {
-                gap: 2rem;
-            }
-        }
-
         @media (max-width: 600px) {
-            .login-content h2 {
-                font-size: 1.5rem;
-            }
-
-            .login-benefits li {
-                padding: 0.75rem 1rem;
-                font-size: 0.9rem;
-            }
-
-            .form-card {
-                padding: 1.5rem;
-            }
-
-            .form-card h2 {
-                font-size: 1.4rem;
-            }
-
-            .checkbox-group {
-                flex-direction: column;
-                gap: 1rem;
-                align-items: flex-start;
-            }
-
-            .enhanced-cta {
-                padding: 2rem 1.5rem;
-            }
-
-            .enhanced-cta h2 {
-                font-size: 1.5rem;
-            }
-
-            .cta-stats {
-                flex-direction: column;
-                gap: 1.5rem;
-            }
-            
+            .auth-card { padding: 2rem 1.5rem; }
+            .form-card h2 { font-size: 1.35rem; }
+            .checkbox-group { flex-direction: column; gap: 1rem; align-items: flex-start; }
+            .enhanced-cta { padding: 2.5rem 1.5rem; }
+            .enhanced-cta h2 { font-size: 1.5rem; }
+            .cta-stats { flex-direction: column; align-items: center; }
+            .why-join { padding: 2.5rem 1.2rem; }
         }
 
+        @media (max-width: 480px) {
+            .language-selector {
+                display: block !important;
+                min-width: 125px !important;
+                height: 38px !important;
+                padding: 0 30px 0 10px !important;
+                background-color: rgba(255, 255, 255, 0.95) !important;
+                color: #222 !important;
+                border: 1px solid rgba(0, 0, 0, 0.15) !important;
+                border-radius: 10px !important;
+                font-size: 13px !important;
+                font-weight: 600 !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                appearance: auto !important;
+                -webkit-appearance: auto !important;
+            }
+            .language-selector option { background: #ffffff !important; color: #222 !important; }
+        }
+    </style>
 
-.register-logo img {
-    width: 50px;
-    height: auto;
+<style id="login-redesign-v1">
+/* ===== ALLIANCE CHRÉTIENNE — NOUVELLE IDENTITÉ LOGIN ===== */
+/* (variables fusionnées dans le :root unique en tête de fichier) */
+
+body {
+    background: #f5f7fb !important;
+    color: var(--login-text);
+}
+
+.auth-hero {
+    width: 100%;
+    flex: 1;
+    min-height: 690px;
+    padding: 34px clamp(18px, 4vw, 64px);
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr);
+    align-items: stretch;
+    gap: clamp(28px, 5vw, 76px);
+    background:
+        radial-gradient(circle at 80% 10%, rgba(233,20,108,.07), transparent 30%),
+        #f5f7fb !important;
+    overflow: hidden;
+}
+
+.auth-visual {
+    position: relative;
+    isolation: isolate;
+    min-height: 620px;
+    padding: clamp(35px, 5vw, 76px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 30px;
+    color: white;
+    background: linear-gradient(145deg, #00266e 0%, #001747 52%, #000d2b 100%);
+    box-shadow: 0 28px 70px rgba(0, 20, 65, .20);
+}
+
+.auth-visual::before,
+.auth-visual::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255,255,255,.11);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.auth-visual::before {
+    width: 540px;
+    height: 540px;
+    right: -230px;
+    top: -180px;
+}
+
+.auth-visual::after {
+    width: 390px;
+    height: 390px;
+    right: -145px;
+    top: -105px;
+}
+
+.visual-orb {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+.visual-orb-one {
+    width: 260px;
+    height: 260px;
+    right: -80px;
+    bottom: 8%;
+    background: radial-gradient(circle, rgba(233,20,108,.28), transparent 70%);
+    animation: loginFloat 9s ease-in-out infinite;
+}
+
+.visual-orb-two {
+    width: 180px;
+    height: 180px;
+    left: -75px;
+    bottom: -65px;
+    background: radial-gradient(circle, rgba(75,135,255,.22), transparent 70%);
+    animation: loginFloat 12s ease-in-out infinite reverse;
+}
+
+.visual-content {
+    width: 100%;
+    max-width: 620px;
+    animation: loginReveal .85s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.visual-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    border: 1px solid rgba(255,255,255,.19);
+    border-radius: 100px;
+    background: rgba(255,255,255,.07);
+    color: rgba(255,255,255,.9);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.visual-label-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--login-pink);
+    box-shadow: 0 0 0 5px rgba(233,20,108,.15);
+}
+
+.visual-symbol {
+    width: 76px;
+    height: 76px;
+    margin: 42px 0 25px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 24px;
+    background: rgba(255,255,255,.09);
+    box-shadow: 0 15px 40px rgba(0,0,0,.13);
+    animation: loginFloat 6s ease-in-out infinite;
+}
+
+.visual-symbol svg {
+    width: 57px;
+    height: 57px;
+}
+
+.visual-overline {
+    margin: 0 0 9px;
+    color: rgba(255,255,255,.65);
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.visual-content h1 {
+    margin: 0;
+    color: white;
+    font-size: clamp(2.5rem, 4.4vw, 4.6rem);
+    font-weight: 850;
+    line-height: 1.06;
+    letter-spacing: -2.5px;
+}
+
+.visual-content h1 span {
     display: block;
+    color: #E9146C;
+}
+
+.visual-line {
+    width: 72px;
+    height: 4px;
+    margin: 25px 0;
+    border-radius: 20px;
+    background: var(--login-pink);
+}
+
+.visual-description {
+    max-width: 470px;
+    margin: 0;
+    color: rgba(255,255,255,.78);
+    font-size: clamp(.98rem, 1.2vw, 1.12rem);
+    line-height: 1.85;
+}
+
+.visual-verse {
+    position: relative;
+    max-width: 480px;
+    margin-top: 38px;
+    padding: 20px 23px 19px;
+    border-left: 3px solid var(--login-pink);
+    border-radius: 0 15px 15px 0;
+    background: rgba(255,255,255,.075);
+}
+
+.visual-verse .verse-mark {
+    position: absolute;
+    top: 1px;
+    left: 14px;
+    color: #E9146C;
+    font-family: Georgia, serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    opacity: .8;
+}
+
+.visual-verse p {
+    margin: 8px 0 12px;
+    color: rgba(255,255,255,.88);
+    font-family: Georgia, serif;
+    font-size: .92rem;
+    font-style: italic;
+    line-height: 1.75;
+}
+
+.visual-verse strong {
+    color: #E9146C;
+    font-size: .72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.visual-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 30px;
+}
+
+.visual-trust span {
+    color: rgba(255,255,255,.8);
+    font-size: .75rem;
+}
+
+.visual-trust b {
+    margin-right: 5px;
+    color: #E9146C;
+}
+
+.visual-bottom {
+    position: absolute;
+    right: 35px;
+    bottom: 25px;
+    left: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(255,255,255,.46);
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.visual-bottom-cross {
+    color: #E9146C;
+    font-size: 1.1rem;
+}
+
+.auth-form-side {
+    width: 100%;
+    max-width: 510px;
+    margin: auto;
+    padding: 25px 0;
+    animation: loginReveal .9s .12s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: none;
+    padding: clamp(28px, 3.5vw, 48px);
+    border: 1px solid rgba(0,30,91,.07);
+    border-radius: 27px;
+    background: white;
+    box-shadow: 0 22px 65px rgba(0,25,75,.09);
+    text-align: left;
+}
+
+.auth-mobile-brand {
+    display: none;
+}
+
+.auth-glyph-wrapper {
+    width: 58px;
+    height: 58px;
+    margin: 0 0 20px;
+    border-radius: 18px;
+    background: var(--login-pink-light);
+    box-shadow: none;
+}
+
+.auth-glyph-wrapper svg {
+    width: 34px;
+    height: 34px;
+}
+
+.auth-card .auth-brand {
+    margin-bottom: 25px;
+    color: var(--login-navy);
+    font-size: .76rem;
+    letter-spacing: 2px;
+}
+
+.auth-card .auth-brand em {
+    color: var(--login-pink);
+}
+
+.auth-heading {
+    margin-bottom: 27px;
+}
+
+.auth-welcome {
+    color: var(--login-pink);
+    font-size: .68rem;
+    font-weight: 850;
+    letter-spacing: 1.8px;
+}
+
+.auth-card .auth-heading h2 {
+    margin: 9px 0 7px;
+    color: var(--login-navy);
+    font-size: clamp(2rem, 3vw, 2.55rem);
+    font-weight: 850;
+    letter-spacing: -1.2px;
+    text-align: left;
+}
+
+.auth-card .form-sub {
+    margin: 0;
+    color: var(--login-muted);
+    font-size: .91rem;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.auth-card .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-card .form-group label {
+    margin-bottom: 9px;
+    color: var(--login-navy);
+    font-size: .78rem;
+    font-weight: 750;
+    letter-spacing: .2px;
+    text-transform: none;
+}
+
+.auth-card .ac-input-icon > span[aria-hidden] {
+    top: 43px;
+    left: 17px;
+    z-index: 1;
+    color: #8793aa;
+    font-size: 1.05rem;
+}
+
+.auth-card .ac-input-icon input[type="email"],
+.auth-card .ac-input-icon input[type="password"],
+.auth-card .ac-input-icon input[type="text"] {
+    min-height: 56px;
+    padding: 0 48px 0 48px;
+    border: 1.5px solid var(--login-border);
+    border-radius: 13px;
+    background: #f8f9fc;
+    color: var(--login-navy);
+    font-size: .92rem;
+}
+
+.auth-card .ac-input-icon input::placeholder {
+    color: #a2aabd;
+}
+
+.auth-card .ac-input-icon input:focus {
+    border-color: var(--login-pink);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(233,20,108,.09);
+}
+
+.auth-card .password-wrapper input {
+    padding-right: 54px !important;
+}
+
+.auth-card .toggle-password {
+    right: 8px;
+    color: #77839a;
+}
+
+.auth-card .toggle-password:hover {
+    color: var(--login-pink);
+    background: var(--login-pink-light);
+}
+
+.auth-card .checkbox-group {
+    gap: 12px;
+    margin: 4px 0 24px;
+    font-size: .78rem;
+}
+
+.auth-card .checkbox-group label {
+    gap: 8px;
+    color: var(--login-muted);
+}
+
+.auth-card .checkbox-group a,
+.auth-card .register-redirect a {
+    color: var(--login-pink);
+    font-weight: 750;
+}
+
+.auth-card .btn-submit {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 13px;
+    background: linear-gradient(110deg, #001e5b 0%, #00327e 55%, #e9146c 150%);
+    color: white;
+    box-shadow: 0 12px 25px rgba(0,30,91,.18);
+    font-size: .96rem;
+    font-weight: 800;
+}
+
+.auth-card .btn-submit span {
+    font-size: 1.25rem;
+    transition: transform .25s ease;
+}
+
+.auth-card .btn-submit:hover span {
+    transform: translateX(5px);
+}
+
+.auth-card .btn-submit:disabled {
+    cursor: wait;
+    opacity: .7;
+    transform: none;
+}
+
+.auth-secure-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 19px;
+    color: #8490a5;
+    font-size: .72rem;
+}
+
+.auth-card .register-redirect {
+    margin-top: 23px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0f5;
+    color: var(--login-muted);
+    font-size: .83rem;
+}
+
+.auth-side-footer {
+    margin: 17px 0 0;
+    color: #8a94a8;
+    font-size: .75rem;
+    text-align: center;
+}
+
+#alertContainer:empty {
+    display: none;
+}
+
+#alertContainer .alert {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    font-size: .84rem;
+    line-height: 1.5;
+}
+
+#alertContainer .alert-error {
+    border: 1px solid #ffd1df;
+    background: #fff1f5;
+    color: #a50e49;
+}
+
+#alertContainer .alert-success {
+    border: 1px solid #bdebd3;
+    background: #effcf5;
+    color: #087443;
+}
+
+@keyframes loginReveal {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes loginFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-13px); }
+}
+
+@media (max-width: 1050px) {
+    .auth-hero {
+        grid-template-columns: minmax(0, 1fr) minmax(350px, .9fr);
+        gap: 25px;
+        padding: 25px;
+    }
+
+    .auth-visual {
+        padding: 35px;
+    }
+
+    .visual-content h1 {
+        font-size: clamp(2.3rem, 4vw, 3.4rem);
+    }
+
+    .auth-card {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 780px) {
+    .auth-hero {
+        display: flex !important;
+        flex-direction: column;
+        gap: 0;
+        padding: 20px 16px 35px;
+    }
+
+    .auth-visual {
+        min-height: 0;
+        padding: 32px 27px;
+        border-radius: 23px;
+    }
+
+    .visual-symbol {
+        width: 58px;
+        height: 58px;
+        margin: 25px 0 17px;
+        border-radius: 17px;
+    }
+
+    .visual-symbol svg {
+        width: 45px;
+        height: 45px;
+    }
+
+    .visual-content h1 {
+        font-size: clamp(2.2rem, 8vw, 3.4rem);
+    }
+
+    .visual-description {
+        font-size: .92rem;
+    }
+
+    .visual-verse {
+        margin-top: 22px;
+    }
+
+    .visual-trust {
+        gap: 9px 15px;
+        margin-top: 20px;
+    }
+
+    .visual-bottom {
+        display: none;
+    }
+
+    .auth-form-side {
+        max-width: 560px;
+        padding: 25px 0 0;
+    }
+
+    .auth-card {
+        padding: clamp(25px, 6vw, 38px);
+    }
 }
 
 @media (max-width: 480px) {
-
-    .language-selector {
-        display: block !important;
-        min-width: 125px !important;
-        height: 38px !important;
-
-        padding: 0 30px 0 10px !important;
-
-        background-color: rgba(255, 255, 255, 0.95) !important;
-        color: #222 !important;
-
-        border: 1px solid rgba(0, 0, 0, 0.15) !important;
-        border-radius: 10px !important;
-
-        font-size: 13px !important;
-        font-weight: 600 !important;
-
-        opacity: 1 !important;
-        visibility: visible !important;
-
-        appearance: auto !important;
-        -webkit-appearance: auto !important;
+    .auth-hero {
+        padding: 12px 12px 28px;
     }
 
-    .language-selector option {
-        background: #ffffff !important;
-        color: #222 !important;
+    .auth-visual {
+        padding: 27px 22px;
+        border-radius: 19px;
+    }
+
+    .visual-label {
+        font-size: .57rem;
+        letter-spacing: 1px;
+    }
+
+    .visual-verse {
+        padding: 17px;
+    }
+
+    .visual-trust {
+        flex-direction: column;
+    }
+
+    .auth-form-side {
+        padding-top: 17px;
+    }
+
+    .auth-card {
+        padding: 25px 21px;
+        border-radius: 21px;
+    }
+
+    .auth-mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 23px;
+        color: var(--login-navy);
+        font-size: .72rem;
+        font-weight: 850;
+        letter-spacing: 1.2px;
+    }
+
+    .mobile-brand-icon {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        background: var(--login-pink-light);
+        color: var(--login-pink);
+        font-size: 1.2rem;
+    }
+
+    .auth-glyph-wrapper,
+    .auth-card .auth-brand {
+        display: none;
+    }
+
+    .auth-card .auth-heading h2 {
+        font-size: 2rem;
+    }
+
+    .auth-card .checkbox-group {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .auth-card .btn-submit {
+        min-height: 55px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-visual *,
+    .auth-form-side,
+    .auth-card .btn-submit span {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ===== IDENTITÉ ROSE PRINCIPALE ===== */
+/* (variables fusionnées dans le :root unique en tête de fichier) */
+
+/* Grand panneau d'accueil : rose dominant, bleu en accent */
+.auth-visual {
+    background: linear-gradient(145deg, #E9146C 0%, #E9146C 72%, #001E5B 145%) !important;
+}
+
+.visual-content h1 span {
+    color: #ffffff !important;
+}
+
+.visual-line {
+    background: #001e5b !important;
+}
+
+.visual-verse {
+    border-left-color: #ffffff !important;
+}
+
+.visual-verse strong,
+.visual-verse .verse-mark {
+    color: #ffffff !important;
+}
+
+.visual-label-dot {
+    background: #ffffff !important;
+    box-shadow: 0 0 0 5px rgba(255,255,255,.18) !important;
+}
+
+/* Bouton principal */
+.auth-card .btn-submit {
+    background: linear-gradient(110deg, #E9146C 0%, #e9146c 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 12px 26px rgba(233,20,108,.25) !important;
+}
+
+.auth-card .btn-submit:hover {
+    background: linear-gradient(110deg, #E9146C, #bd0b53) !important;
+}
+
+/* Liens, accents et interactions */
+.auth-card .auth-brand em,
+.auth-card .checkbox-group a,
+.auth-card .register-redirect a,
+.auth-welcome {
+    color: #e9146c !important;
+}
+
+.auth-card .ac-input-icon input:focus {
+    border-color: #e9146c !important;
+    box-shadow: 0 0 0 4px rgba(233,20,108,.12) !important;
+}
+
+.auth-card .toggle-password:hover {
+    color: #e9146c !important;
+    background: #fde8f1 !important;
+}
+
+.auth-card input[type="checkbox"] {
+    accent-color: #e9146c !important;
+}
+
+/* Bouton d'inscription de l'en-tête */
+.btn-register {
+    background: linear-gradient(120deg, #E9146C, #e9146c) !important;
+    color: #ffffff !important;
+}
+
+/* Conserver le bleu marine comme couleur secondaire */
+.visual-bottom-cross {
+    color: #ffffff !important;
+}
+
+
+/* ===== GRANDE CARTE ANIMÉE ===== */
+@media (min-width: 781px) {
+    .auth-hero {
+        grid-template-columns: minmax(0, 1.28fr) minmax(370px, .72fr) !important;
+        gap: clamp(25px, 3vw, 48px) !important;
+        padding: 30px clamp(24px, 3vw, 52px) !important;
+        min-height: 790px !important;
+    }
+
+    .auth-visual {
+        min-height: 740px !important;
+        padding: clamp(45px, 5vw, 78px) !important;
+        border-radius: 34px !important;
+    }
+
+    .visual-content h1 {
+        font-size: clamp(3.2rem, 5vw, 5.2rem) !important;
+    }
+}
+
+.auth-visual {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 85px rgba(233,20,108,.27) !important;
+}
+
+.auth-visual::before {
+    animation: visualOrbit 18s linear infinite;
+}
+
+.auth-visual::after {
+    animation: visualOrbit 13s linear infinite reverse;
+}
+
+.visual-auto-message {
+    position: relative;
+    min-height: 145px;
+    margin-top: 28px;
+    padding: 23px 25px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 20px;
+    background: linear-gradient(120deg, rgba(255,255,255,.18), rgba(255,255,255,.07));
+    backdrop-filter: blur(12px);
+    transition: opacity .65s ease, transform .65s ease;
+}
+
+.visual-auto-message.is-leaving {
+    opacity: 0;
+    transform: translateY(18px) scale(.97);
+}
+
+.visual-auto-message.is-entering {
+    animation: messageEnter .75s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.visual-auto-label {
+    display: block;
+    margin-bottom: 12px;
+    color: #ffffff;
+    font-size: .68rem;
+    font-weight: 850;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.visual-auto-title {
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    font-weight: 850;
+}
+
+.visual-auto-text {
+    margin: 0;
+    color: rgba(255,255,255,.88);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+.visual-auto-progress {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: rgba(255,255,255,.18);
+}
+
+.visual-auto-progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    transform-origin: left;
+    animation: visualProgress 5.5s linear infinite;
+}
+
+@keyframes messageEnter {
+    from { opacity: 0; transform: translateY(24px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes visualProgress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes visualOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 780px) {
+    .auth-visual {
+        min-height: 0 !important;
+    }
+
+    .visual-auto-message {
+        min-height: 130px;
+        margin-top: 22px;
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-visual::before,
+    .auth-visual::after,
+    .visual-auto-progress span {
+        animation: none !important;
     }
 }
 
 
-    </style>
+
+/* Carte rose compacte */
+@media (min-width: 769px) {
+  .auth-hero {
+    grid-template-columns: 1fr 0.85fr !important;
+    gap: 28px !important;
+  }
+
+  .auth-visual {
+    min-height: 570px !important;
+    height: 570px !important;
+    padding: 38px !important;
+    border-radius: 26px !important;
+  }
+
+  .visual-content {
+    max-width: 440px !important;
+    margin: auto !important;
+  }
+
+  .visual-content h1 {
+    font-size: clamp(2.4rem, 4vw, 3.6rem) !important;
+  }
+
+  .visual-description,
+  .visual-verse,
+  .visual-trust,
+  .visual-bottom {
+    display: none !important;
+  }
+
+  .visual-auto-message {
+    margin-top: 28px !important;
+    padding: 20px !important;
+    border-radius: 18px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-visual {
+    min-height: 350px !important;
+    height: auto !important;
+    padding: 28px 22px !important;
+  }
+
+  .visual-verse,
+  .visual-trust,
+  .visual-bottom {
+    display: none !important;
+  }
+}
+
+
+
+
+</style>
+
+<style id="login-hide-pink-panel">
+.auth-visual {
+    display: none !important;
+}
+
+.auth-hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center !important;
+}
+
+.auth-form-side {
+    width: 100% !important;
+    max-width: 560px !important;
+    margin: 0 auto !important;
+}
+</style>
+
+
+<style id="pink-shared-values-card">
+.why-join-card-pink {
+    background: #E9146C !important;
+    border: 1px solid #E9146C !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 12px 28px rgba(233, 20, 108, .22) !important;
+}
+.why-join-card-pink h4,
+.why-join-card-pink p {
+    color: #FFFFFF !important;
+}
+.why-join-card-pink .icon-check {
+    background: #FFFFFF !important;
+    color: #E9146C !important;
+}
+</style>
+
 </head>
 <body>
-
-    <!-- FOND ANIMÉ -->
-    <div class="animated-bg">
-        <div class="floating-shape" style="left: 10%;"></div>
-        <div class="floating-shape" style="left: 25%; animation-delay: 3s;"></div>
-        <div class="floating-shape" style="left: 50%; animation-delay: 6s;"></div>
-        <div class="floating-shape" style="left: 75%; animation-delay: 1s;"></div>
-        <div class="floating-shape" style="left: 90%; animation-delay: 4s;"></div>
-    </div>
 
     <!-- EN-TÊTE -->
     <header>
         <nav class="navbar">
             <div class="logo">
                 <a href="index.html" class="register-logo">
-    <img src="images/logo.png" alt="Alliance Chrétienne">
-</a>
+                    <img src="images/logo.png" alt="Alliance Chrétienne">
+                </a>
             </div>
-           <div class="nav-right">
-
-    <select id="languageSelector" class="language-selector" aria-label="Choisir la langue">
-        <option value="fr">🇫🇷 Français</option>
-        <option value="en">🇬🇧 English</option>
-        <option value="es">🇪🇸 Español</option>
-    </select>
-
-    <a href="register.html" class="btn-register" data-i18n="header.register">
-        Inscription
-    </a>
-
-</div>
+            <div class="nav-right">
+                <select id="languageSelector" class="language-selector" aria-label="Choisir la langue">
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="en">🇬🇧 English</option>
+                    <option value="es">🇪🇸 Español</option>
+                </select>
+                <a href="register.html" class="btn-register" data-i18n="header.register">
+                    Inscription
+                </a>
+            </div>
         </nav>
     </header>
 
-    <!-- SECTION PRINCIPALE -->
-    <section class="auth-hero">
-        <div class="login-grid">
-            
-         
-          <div class="login-content">
+    <!-- SECTION D'AUTHENTIFICATION -->
+<section class="auth-hero">
 
-    <h2>
-        <span data-i18n="login.title_before">Trouvez l'amour béni par</span>
-        <span data-i18n="login.god">Dieu</span>
-    </h2>
+    <div class="auth-visual">
+        <div class="visual-orb visual-orb-one"></div>
+        <div class="visual-orb visual-orb-two"></div>
 
-    <p data-i18n="login.description">
-        Connectez-vous pour retrouver votre espace et faire des rencontres authentiques entre célibataires chrétiens engagés.
-    </p>
-               <div class="christian-couple-banner">
-    <span class="symbols">💍🕊️</span>
-    <div>
-        <h4 data-i18n="login.faith_title">
-            Bâti sur la foi et l'engagement
-        </h4>
-
-        <p data-i18n="login.faith_description">
-            Des relations sérieuses orientées vers le mariage chrétien et des alliances durables.
-        </p>
-    </div>
-</div>
-
-                <ul class="login-benefits">
-    <li>
-        <span class="icon-check">✓</span>
-        <span data-i18n="login.benefit1">
-            Explorez des profils compatibles et pieux
-        </span>
-    </li>
-
-    <li>
-        <span class="icon-check">✓</span>
-        <span data-i18n="login.benefit2">
-            Matchez avec des personnes partageant vos valeurs
-        </span>
-    </li>
-
-    <li>
-        <span class="icon-check">✓</span>
-        <span data-i18n="login.benefit3">
-            Discutez dans un cadre respectueux et sécurisé
-        </span>
-    </li>
-</ul>
-
-  <div class="verse-box">
-    <span data-i18n="login.verse">
-        "L’amour est patient, l’amour est plein de bonté ; l’amour n’est point envieux ; l’amour ne se vante point, il ne s’enfle point d’orgueil."
-    </span>
-
-    <span data-i18n="login.verse_reference">
-        — 1 Corinthiens 13:4
-    </span>
-</div>
+        <div class="visual-content">
+            <div class="visual-label">
+                <span class="visual-label-dot"></span>
+                UNE RENCONTRE, UNE FOI, UNE HISTOIRE
             </div>
 
-            <!-- COLONNE DROITE : FORMULAIRE -->
-            <div class="form-card">
-              <h2 data-i18n="login.form_title">
-    Connexion
-</h2>
+            <div class="visual-symbol" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none">
+                    <path d="M50 83C29 69 13 56 13 37C13 24 23 15 36 15C43 15 48 19 50 25C53 19 59 15 66 15C79 15 88 24 88 37C88 56 71 70 50 83Z"
+                          fill="white" fill-opacity=".13" stroke="white" stroke-width="2"/>
+                    <path d="M50 31V61M37 46H63" stroke="#E9146C"
+                          stroke-width="6" stroke-linecap="round"/>
+                </svg>
+            </div>
 
-                <div id="alertContainer"></div>
+            <p class="visual-overline">BIENVENUE CHEZ</p>
+            <h1>Alliance <span>Chrétienne</span></h1>
+            <div class="visual-line"></div>
 
-                <form id="loginForm">
-                    <div class="form-group">
-                        <label for="loginEmail" data-i18n="login.email">
-    Adresse Email
-</label>
-                        <input 
-                            type="email" 
-                            id="loginEmail" 
-                            name="loginEmail" 
-                            placeholder="vous@exemple.com"
+            <p class="visual-description">
+                Là où la foi rapproche les cœurs et où les belles histoires
+                commencent avec des valeurs communes.
+            </p>
+
+            <div class="visual-verse">
+                <span class="verse-mark">“</span>
+                <p data-i18n="login.verse">
+                    L'amour est patient, l'amour est plein de bonté ;
+                    l'amour ne se vante point, il ne s'enfle point d'orgueil.
+                </p>
+                <strong data-i18n="login.verse_reference">1 Corinthiens 13:4</strong>
+            </div>
+
+            <div class="visual-trust">
+                <span><b>✓</b> Une communauté chrétienne</span>
+                <span><b>✓</b> Des valeurs partagées</span>
+                <span><b>✓</b> Des échanges respectueux</span>
+            </div>
+        </div>
+
+        <div class="visual-bottom">
+            <span></span>
+            <span class="visual-bottom-cross"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.8 6.2L22 11l-6.2 2.8L12 20l-2.8-6.2L3 11l6.2-2.8L12 2Z"/></svg></span>
+        </div>
+    </div>
+
+    <div class="auth-form-side">
+        <div class="auth-card" data-ac-animate="scale">
+
+            <div class="auth-mobile-brand">
+                <span class="mobile-brand-icon">✝</span>
+                <span>ALLIANCE <b>CHRÉTIENNE</b></span>
+            </div>
+
+            <div class="auth-glyph-wrapper">
+                <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path d="M32 54C18 45 6 36 6 23.5C6 15 13 9 21 9C26 9 30 11.5 32 15.5C34 11.5 38 9 43 9C51 9 58 15 58 23.5C58 36 46 45 32 54Z" fill="#E9146C"/>
+                    <path d="M32 18V38M23 28H41" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <div class="auth-brand">ALLIANCE <em>CHRÉTIENNE</em></div>
+
+            <div class="auth-heading">
+                <span class="auth-welcome">HEUREUX DE VOUS REVOIR</span>
+                <h2 data-i18n="login.form_title">Connexion</h2>
+                <p class="form-sub">Retrouvez votre espace et poursuivez votre belle histoire.</p>
+            </div>
+
+            <div id="alertContainer"></div>
+
+            <form id="loginForm">
+                <div class="form-group ac-input-icon">
+                    <label for="loginEmail" data-i18n="login.email">Adresse Email</label>
+                    <span aria-hidden="true">✉</span>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        name="loginEmail"
+                        placeholder="vous@exemple.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group ac-input-icon">
+                    <label for="loginPassword" data-i18n="login.password">Mot de passe</label>
+                    <span aria-hidden="true">⌑</span>
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            name="loginPassword"
+                            placeholder="Votre mot de passe"
+                            autocomplete="current-password"
                             required
                         >
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePasswordBtn"
+                            aria-label="Afficher le mot de passe"
+                        ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
                     </div>
+                </div>
 
-                    <div class="form-group">
-                        <label for="loginPassword" data-i18n="login.password">
-    Mot de passe
-</label>
-                        <div class="password-wrapper">
-                            <input 
-                                type="password" 
-                                id="loginPassword" 
-                                name="loginPassword" 
-                               placeholder="Mot de passe"
-                                required
-                            >
-                            <button type="button" class="toggle-password" id="togglePasswordBtn" aria-label="Afficher le mot de passe">
-                                👁️
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="checkbox-group">
-                        <label>
-                            <input type="checkbox" id="rememberMe" name="rememberMe">
-                        <span data-i18n="login.remember">
-    Se souvenir de moi
-</span>
-                        </label>
-                        <a href="#" data-i18n="login.forgot_password">
-    Mot de passe oublié ?
-</a>
-                    </div>
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <span data-i18n="login.remember">Se souvenir de moi</span>
+                    </label>
+                    <a href="#" data-i18n="login.forgot_password">Mot de passe oublié ?</a>
+                </div>
 
                 <button type="submit" class="btn-submit" data-i18n="login.submit">
-    Se connecter
-</button>
-                </form>
-<div class="register-redirect">
-    <span data-i18n="login.no_account">
-        Pas encore de compte ?
-    </span>
+                    Se connecter <span aria-hidden="true">→</span>
+                </button>
+            </form>
 
-    <a href="register.html" data-i18n="login.create_account">
-        Créer un compte
-    </a>
-</div>
+            <div class="auth-secure-note">
+                <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg></span>
+                <span>Votre espace personnel en toute confidentialité</span>
+            </div>
+
+            <div class="register-redirect">
+                <span data-i18n="login.no_account">Pas encore de compte ?</span>
+                <a href="register.html" data-i18n="login.create_account">Créer un compte</a>
             </div>
 
         </div>
-    </section>
 
- <!-- SECTION CTA -->
-<section class="enhanced-cta">
-
-    <h2 data-i18n="login.cta_title">
-        Trouvez votre moitié 💕
-    </h2>
-
-    <p data-i18n="login.cta_description">
-        Des milliers de chrétiens célibataires partagent la même foi
-        et vous attendent déjà pour écrire une belle histoire.
-    </p>
-
-    <div class="cta-stats">
-
-        <div class="stat-item">
-            <h3>100%</h3>
-            <p data-i18n="login.cta_community">
-                Communauté chrétienne
-            </p>
-        </div>
-
-        <div class="stat-item">
-            <h3>💍</h3>
-            <p data-i18n="login.cta_marriage">
-                Projets de mariage bénis
-            </p>
-        </div>
-
-        <div class="stat-item">
-            <h3>🔒</h3>
-            <p data-i18n="login.cta_moderated">
-                Profils modérés & respectueux
-            </p>
-        </div>
-
+        <p class="auth-side-footer">
+            En vous connectant, vous retrouvez votre communauté.
+        </p>
     </div>
-
-    <a href="register.html"
-       class="btn-cta-light"
-       data-i18n="login.cta_button">
-        Rejoignez notre communauté gratuitement
-    </a>
 
 </section>
 
-<footer style="background-color: #0f172a; color: #94a3b8; padding: 3rem 1rem 1.5rem; font-family: system-ui, -apple-system, sans-serif;">
+<!-- POURQUOI NOUS REJOINDRE -->
+    <section class="why-join">
+        <div class="why-join-inner">
+            <div class="why-join-head" data-ac-animate>
+                <span class="kicker"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.8 6.2L22 11l-6.2 2.8L12 20l-2.8-6.2L3 11l6.2-2.8L12 2Z"/></svg> Communauté chrétienne vérifiée</span>
+                <h2>
+                    <span data-i18n="login.title_before">Trouvez l'amour béni par</span>
+                    <span data-i18n="login.god">Dieu</span>
+                </h2>
+                <p data-i18n="login.description">
+                    Connectez-vous pour retrouver votre espace et faire des rencontres authentiques entre célibataires chrétiens engagés.
+                </p>
+            </div>
 
-    <div class="container" style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem; align-items: center; text-align: center;">
-<div class="footer-links" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; font-weight: 500;">
+            <div class="why-join-grid" data-ac-stagger>
+                <div class="why-join-card">
+                    <span class="icon-check">✓</span>
+                    <h4>Profils compatibles</h4>
+                    <p data-i18n="login.benefit1">Explorez des profils compatibles et pieux</p>
+                </div>
+                <div class="why-join-card why-join-card-pink">
+                    <span class="icon-check">✓</span>
+                    <h4>Valeurs partagées</h4>
+                    <p data-i18n="login.benefit2">Matchez avec des personnes partageant vos valeurs</p>
+                </div>
+                <div class="why-join-card">
+                    <span class="icon-check">✓</span>
+                    <h4>Cadre sécurisé</h4>
+                    <p data-i18n="login.benefit3">Discutez dans un cadre respectueux et sécurisé</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<a href="aide.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">Aide</a>
-<a href="blog.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">Blog</a>
-<a href="faq.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">FAQ</a>
-<a href="confidentialite.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">Confidentialité</a>
-<a href="conditions.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">Conditions</a>
-<a href="securite.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">Sécurité</a>
-<a href="a-propos.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">À propos</a>
-<a href="contact.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">Contact</a>
-<a href="temoignages.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">Témoignages</a>
-<a href="eglises.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">Églises & communautés</a>
-<a href="signaler.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">Signaler un problème</a>
-<a href="tarifs.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">Tarifs</a>
-<a href="conseils-securite.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">Conseils & sécurité</a>
-<a href="communaute.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">Communauté</a>
-<a href="partenaires.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">Devenir partenaire</a>
-<a href="developpement.html" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cbd5e1'">Développement</a>
+    <!-- SECTION CTA -->
+    <section class="enhanced-cta" data-ac-animate>
 
-</div>
+        <h2 data-i18n="login.cta_title"><span data-i18n-text>Trouvez votre moitié</span> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg></h2>
 
-        <div class="footer-countries" style="border-top: 1px solid #ec4899; border-bottom: 1px solid #1e293b; width: 100%; padding: 1.5rem 0;">
-            <strong style="color: #ec4899; display: block; margin-bottom: 0.6rem; font-size: 0.95rem; font-weight: 600;">
-                🌍 Alliance Chrétienne dans le monde
-            </strong>
-    <p style="margin: 0; font-size: 0.95rem; color: #cbd5e1; letter-spacing: 0.5px; line-height: 2;">
-    🇨🇮 Côte d'Ivoire &bull;
-    🇨🇲 Cameroun &bull;
-    🇸🇳 Sénégal &bull;
-    🇲🇱 Mali &bull;
-    🇲🇦 Maroc &bull;
-    🇬🇳 Guinée &bull;
-    🇨🇩 RDC &bull;
-    🇧🇯 Bénin &bull;
-    🇬🇦 Gabon &bull;
-    🇬🇭 Ghana &bull;
+        <p class="lead" data-i18n="login.cta_description">
+            Des milliers de chrétiens célibataires partagent la même foi
+            et vous attendent déjà pour écrire une belle histoire.
+        </p>
 
-
-🇫🇷 France &bull;
-🇧🇪 Belgique &bull;
-🇨🇭 Suisse &bull;
-🇩🇪 Allemagne &bull;
-🇮🇹 Italie &bull;
-🇪🇸 Espagne &bull;
-🇬🇧 Royaume-Uni &bull;
-🇵🇹 Portugal &bull;
-🇳🇱 Pays-Bas &bull;
-
-🇺🇸 États-Unis &bull;
-🇨🇦 Canada &bull;
-🇧🇷 Brésil &bull;
-🇲🇽 Mexique &bull;
-🇦🇷 Argentine &bull;
-
-🇱🇧 Liban &bull;
-🇮🇱 Israël &bull;
-🇮🇳 Inde &bull;
-🇦🇺 Australie &bull;
-🇳🇿 Nouvelle-Zélande &bull;
-🇯🇵 Japon
-
-</p>
-
-</div>
-       
-
-        <div style="font-size: 0.85rem; color: #64748b;">
-            <p style="margin: 0;">&copy; 2026 Alliance Chrétienne. Tous droits réservés.</p>
+        <div class="cta-stats" data-ac-stagger>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p data-i18n="login.cta_community">Communauté chrétienne</p>
+            </div>
+            <div class="stat-item">
+                <h3>💍</h3>
+                <p data-i18n="login.cta_marriage">Projets de mariage bénis</p>
+            </div>
+            <div class="stat-item">
+                <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg></h3>
+                <p data-i18n="login.cta_moderated">Profils modérés &amp; respectueux</p>
+            </div>
         </div>
 
-    </div>
+        <a href="register.html" class="btn-cta-light ac-shimmer" data-i18n="login.cta_button">
+            Rejoignez notre communauté gratuitement
+        </a>
 
-</footer>
+    </section>
+
+    <footer class="ac-footer">
+        <div class="ac-footer-inner">
+            <div class="ac-footer-links">
+                <a href="aide.html">Aide</a>
+                <a href="blog.html">Blog</a>
+                <a href="faq.html">FAQ</a>
+                <a href="confidentialite.html">Confidentialité</a>
+                <a href="conditions.html">Conditions</a>
+                <a href="securite.html">Sécurité</a>
+                <a href="a-propos.html">À propos</a>
+                <a href="contact.html">Contact</a>
+                <a href="temoignages.html">Témoignages</a>
+                <a href="eglises.html">Églises &amp; communautés</a>
+                <a href="signaler.html">Signaler un problème</a>
+                <a href="tarifs.html">Tarifs</a>
+                <a href="conseils-securite.html">Conseils &amp; sécurité</a>
+                <a href="communaute.html">Communauté</a>
+                <a href="partenaires.html">Devenir partenaire</a>
+                <a href="developpement.html">Développement</a>
+            </div>
+
+            <div class="ac-footer-bottom">
+                <p>&copy; 2026 Alliance Chrétienne. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
 
 
     <!-- SCRIPTS -->
     <script>
-        // ===== DARK MODE =====
-const darkModeToggle = document.getElementById('darkModeToggle');
+        // ===== DARK MODE (bouton optionnel, peut être absent de cette page) =====
+        const darkModeToggle = document.getElementById('darkModeToggle');
 
-const isDarkMode =
-    localStorage.getItem('darkMode') === 'true';
+        const isDarkMode = localStorage.getItem('darkMode') === 'true';
 
-if (isDarkMode) {
-    document.body.classList.add('dark-mode');
-
-    if (darkModeToggle) {
-        darkModeToggle.textContent = '☀️';
-    }
-}
-
-if (darkModeToggle) {
-
-    darkModeToggle.addEventListener('click', (event) => {
-
-        const isCurrentlyDark =
-            document.body.classList.toggle('dark-mode');
-
-        localStorage.setItem(
-            'darkMode',
-            isCurrentlyDark
-        );
-
-        darkModeToggle.textContent =
-            isCurrentlyDark ? '☀️' : '🌙';
-
-        createParticles(event);
-    });
-
-}
-
-
-// ===== PARTICULES AU CLIC =====
-function createParticles(e) {
-
-    if (!e) return;
-
-    for (let i = 0; i < 5; i++) {
-
-        const particle =
-            document.createElement('div');
-
-        particle.className = 'particle';
-        particle.textContent = '✨';
-
-        particle.style.left =
-            e.pageX + 'px';
-
-        particle.style.top =
-            e.pageY + 'px';
-
-        particle.style.setProperty(
-            '--tx',
-            (Math.random() - 0.5) * 100 + 'px'
-        );
-
-        particle.style.setProperty(
-            '--ty',
-            (Math.random() - 0.5) * 100 + 'px'
-        );
-
-        document.body.appendChild(particle);
-
-        setTimeout(
-            () => particle.remove(),
-            3000
-        );
-    }
-}
-
-
-// ===== AFFICHAGE MOT DE PASSE =====
-const togglePasswordBtn =
-    document.getElementById('togglePasswordBtn');
-
-const loginPassword =
-    document.getElementById('loginPassword');
-
-if (togglePasswordBtn && loginPassword) {
-
-    togglePasswordBtn.addEventListener(
-        'click',
-        (e) => {
-
-            e.preventDefault();
-
-            if (loginPassword.type === 'password') {
-
-                loginPassword.type = 'text';
-
-                togglePasswordBtn.textContent =
-                    '🙈';
-
-                togglePasswordBtn.setAttribute(
-                    'aria-label',
-                    'Masquer le mot de passe'
-                );
-
-            } else {
-
-                loginPassword.type = 'password';
-
-                togglePasswordBtn.textContent =
-                    '👁️';
-
-                togglePasswordBtn.setAttribute(
-                    'aria-label',
-                    'Afficher le mot de passe'
-                );
-            }
+        if (isDarkMode) {
+            document.body.classList.add('dark-mode');
+            if (darkModeToggle) darkModeToggle.textContent = '☀️';
         }
-    );
-}
+
+        if (darkModeToggle) {
+            darkModeToggle.addEventListener('click', (event) => {
+                const isCurrentlyDark = document.body.classList.toggle('dark-mode');
+                localStorage.setItem('darkMode', isCurrentlyDark);
+                darkModeToggle.textContent = isCurrentlyDark ? '☀️' : '🌙';
+                createParticles(event);
+            });
+        }
 
 
-// ===== PARTICULES AU CLIC SUBMIT =====
-const loginForm =
-    document.getElementById('loginForm');
+        // ===== ICÔNES SVG DE LA CONNEXION =====
+        function createLoginSvgIcon(name) {
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.setAttribute('width', '21');
+            svg.setAttribute('height', '21');
+            svg.setAttribute('fill', 'none');
+            svg.setAttribute('stroke', 'currentColor');
+            svg.setAttribute('stroke-width', '1.8');
+            svg.setAttribute('stroke-linecap', 'round');
+            svg.setAttribute('stroke-linejoin', 'round');
+            svg.setAttribute('aria-hidden', 'true');
 
-if (loginForm) {
+            const shapes = {
+                eye: [
+                    ['path', 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z'],
+                    ['circle', '']
+                ],
+                eyeOff: [
+                    ['path', 'M3 3l18 18'],
+                    ['path', 'M10.6 10.6a2 2 0 0 0 2.8 2.8'],
+                    ['path', 'M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.9'],
+                    ['path', 'M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6']
+                ],
+                heart: [
+                    ['path', 'M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z']
+                ]
+            };
 
-    loginForm.addEventListener(
-        'submit',
-        (e) => {
+            (shapes[name] || []).forEach(([tag, d]) => {
+                const shape = document.createElementNS(ns, tag);
+                if (tag === 'circle') {
+                    shape.setAttribute('cx', '12');
+                    shape.setAttribute('cy', '12');
+                    shape.setAttribute('r', '3');
+                } else {
+                    shape.setAttribute('d', d);
+                }
+                svg.appendChild(shape);
+            });
 
-            const button =
-                e.target.querySelector('.btn-submit');
+            return svg;
+        }
 
-            if (!button) return;
-
-            const rect =
-                button.getBoundingClientRect();
-
-            for (let i = 0; i < 10; i++) {
-
-                const particle =
-                    document.createElement('div');
-
+        // ===== PARTICULES AU CLIC =====
+        function createParticles(e) {
+            if (!e) return;
+            for (let i = 0; i < 5; i++) {
+                const particle = document.createElement('div');
                 particle.className = 'particle';
-                particle.textContent = '💕';
-
-                particle.style.left =
-                    (rect.left + rect.width / 2) + 'px';
-
-                particle.style.top =
-                    (rect.top + rect.height / 2) + 'px';
-
-                particle.style.setProperty(
-                    '--tx',
-                    (Math.random() - 0.5) * 200 + 'px'
-                );
-
-                particle.style.setProperty(
-                    '--ty',
-                    (Math.random() - 0.5) * 200 + 'px'
-                );
-
+                particle.textContent = '✨';
+                particle.style.left = e.pageX + 'px';
+                particle.style.top = e.pageY + 'px';
+                particle.style.setProperty('--tx', (Math.random() - 0.5) * 100 + 'px');
+                particle.style.setProperty('--ty', (Math.random() - 0.5) * 100 + 'px');
                 document.body.appendChild(particle);
-
-                setTimeout(
-                    () => particle.remove(),
-                    3000
-                );
+                setTimeout(() => particle.remove(), 3000);
             }
         }
-    );
-}
+
+        // ===== AFFICHAGE MOT DE PASSE =====
+        const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+        const loginPassword = document.getElementById('loginPassword');
+
+        if (togglePasswordBtn && loginPassword) {
+            togglePasswordBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (loginPassword.type === 'password') {
+                    loginPassword.type = 'text';
+                    togglePasswordBtn.replaceChildren(createLoginSvgIcon('eyeOff'));
+                    togglePasswordBtn.setAttribute('aria-label', 'Masquer le mot de passe');
+                } else {
+                    loginPassword.type = 'password';
+                    togglePasswordBtn.replaceChildren(createLoginSvgIcon('eye'));
+                    togglePasswordBtn.setAttribute('aria-label', 'Afficher le mot de passe');
+                }
+            });
+        }
+
+        // ===== PARTICULES AU CLIC SUBMIT =====
+        const loginForm = document.getElementById('loginForm');
+
+        if (loginForm) {
+            loginForm.addEventListener('submit', (e) => {
+                const button = e.target.querySelector('.btn-submit');
+                if (!button) return;
+                const rect = button.getBoundingClientRect();
+                for (let i = 0; i < 10; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.appendChild(createLoginSvgIcon('heart'));
+                    particle.style.left = (rect.left + rect.width / 2) + 'px';
+                    particle.style.top = (rect.top + rect.height / 2) + 'px';
+                    particle.style.setProperty('--tx', (Math.random() - 0.5) * 200 + 'px');
+                    particle.style.setProperty('--ty', (Math.random() - 0.5) * 200 + 'px');
+                    document.body.appendChild(particle);
+                    setTimeout(() => particle.remove(), 3000);
+                }
+            });
+        }
     </script>
 
-   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/ac-animations.js"></script>
+
+<script id="visual-auto-rotation">
+(() => {
+    const visual = document.querySelector(".visual-content");
+    const description = visual?.querySelector(".visual-description");
+    if (!visual || !description || document.getElementById("visualAutoMessage")) return;
+
+    const messages = [
+        {
+            label: "NOTRE COMMUNAUTÉ",
+            title: "Une foi qui rassemble",
+            text: "Rencontrez des personnes qui partagent votre foi et votre désir de construire une belle histoire."
+        },
+        {
+            label: "DES VALEURS COMMUNES",
+            title: "L'amour avec un sens",
+            text: "La confiance, le respect et les valeurs chrétiennes sont au cœur de chaque rencontre."
+        },
+        {
+            label: "VOTRE BELLE HISTOIRE",
+            title: "Chaque rencontre compte",
+            text: "Prenez le temps de découvrir, d'échanger et de construire une relation sincère."
+        },
+        {
+            label: "UNE COMMUNAUTÉ SÉRIEUSE",
+            title: "Avancer avec confiance",
+            text: "Retrouvez un espace pensé pour des échanges respectueux et des projets de vie."
+        }
+    ];
+
+    const card = document.createElement("div");
+    card.className = "visual-auto-message is-entering";
+    card.id = "visualAutoMessage";
+    card.setAttribute("aria-live", "polite");
+    card.innerHTML = `
+        <span class="visual-auto-label"></span>
+        <h2 class="visual-auto-title"></h2>
+        <p class="visual-auto-text"></p>
+        <div class="visual-auto-progress"><span></span></div>
+    `;
+
+    description.insertAdjacentElement("afterend", card);
+
+    const label = card.querySelector(".visual-auto-label");
+    const title = card.querySelector(".visual-auto-title");
+    const text = card.querySelector(".visual-auto-text");
+
+    let index = 0;
+    let interval;
+
+    function showMessage(i) {
+        const message = messages[i];
+        label.textContent = message.label;
+        title.textContent = message.title;
+        text.textContent = message.text;
+
+        card.classList.remove("is-leaving", "is-entering");
+        void card.offsetWidth;
+        card.classList.add("is-entering");
+    }
+
+    function nextMessage() {
+        card.classList.add("is-leaving");
+
+        setTimeout(() => {
+            index = (index + 1) % messages.length;
+            showMessage(index);
+        }, 650);
+    }
+
+    function startRotation() {
+        clearInterval(interval);
+        interval = setInterval(nextMessage, 5500);
+    }
+
+    showMessage(index);
+    startRotation();
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            clearInterval(interval);
+        } else {
+            startRotation();
+        }
+    });
+})();
+</script>
+
 </body>
 </html>

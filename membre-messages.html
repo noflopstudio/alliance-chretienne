@@ -10,33 +10,36 @@
 </title>
 
     <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/alliance-theme.css">
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
    <style>
 
 :root {
-    --primary-color: #2563eb;
-    --primary-light: #eff6ff;
+    --primary-color: #001e5b;
+    --primary-light: #eaf0fc;
 
-    --accent-pink: #f43f5e;
-    --accent-pink-light: #fff1f2;
+    --accent-pink: #e9146c;
+    --accent-pink-light: #fde8f1;
 
-    --dark-color: #1e293b;
-    --text-color: #475569;
-    --muted-color: #94a3b8;
+    --brand-pink: #e9146c;
+
+    --dark-color: #16213e;
+    --text-color: #4b5670;
+    --muted-color: #7a8299;
 
     --white: #ffffff;
-    --border-color: #e2e8f0;
+    --border-color: #e1e6f2;
 
     --success-color: #10b981;
     --danger-color: #ef4444;
 
-    --dark-bg: #0f172a;
-    --dark-card: #1e293b;
-    --dark-text: #e2e8f0;
+    --dark-bg: #000c26;
+    --dark-card: #16213e;
+    --dark-text: #e1e6f2;
 
-    --shadow: 0 20px 40px rgba(244, 63, 94, 0.08);
+    --shadow: 0 20px 40px rgba(233, 20, 108, 0.08);
     --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
@@ -64,9 +67,9 @@ body {
     overflow-x: hidden;
 
     background:
-        radial-gradient(circle at 10% 10%, rgba(244, 63, 94, 0.05), transparent 30%),
-        radial-gradient(circle at 90% 80%, rgba(37, 99, 235, 0.06), transparent 30%),
-        #fff8f8;
+        radial-gradient(circle at 10% 10%, rgba(233, 20, 108, 0.05), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(0, 30, 91, 0.06), transparent 30%),
+        #f7f8fc;
 
     color: var(--text-color);
 
@@ -77,8 +80,8 @@ body {
 
 body.dark-mode {
     background:
-        radial-gradient(circle at 10% 10%, rgba(244, 63, 94, 0.10), transparent 30%),
-        radial-gradient(circle at 90% 80%, rgba(37, 99, 235, 0.10), transparent 30%),
+        radial-gradient(circle at 10% 10%, rgba(233, 20, 108, 0.10), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(0, 30, 91, 0.10), transparent 30%),
         var(--dark-bg);
 
     color: var(--dark-text);
@@ -98,7 +101,7 @@ body.dark-mode {
     position: absolute;
     bottom: -160px;
     border-radius: 50%;
-    background: linear-gradient(135deg, rgba(244, 63, 94, 0.08), rgba(37, 99, 235, 0.06));
+    background: linear-gradient(135deg, rgba(233, 20, 108, 0.08), rgba(0, 30, 91, 0.06));
     backdrop-filter: blur(5px);
     animation: floatUp 16s infinite linear;
 }
@@ -169,7 +172,7 @@ header {
 }
 
 body.dark-mode header {
-    background: rgba(30, 41, 59, 0.94);
+    background: rgba(22, 33, 62, 0.94);
     border-bottom: none;
     box-shadow: none;
 }
@@ -208,7 +211,7 @@ body.dark-mode header {
 }
 
 .profile-back-button:hover {
-    background: #f1f5f9;
+    background: #eef1fa;
 }
 
 body.dark-mode .profile-back-button {
@@ -251,7 +254,7 @@ body.dark-mode .profile-back-button {
 }
 
 body.dark-mode header {
-    background: rgba(30, 41, 59, 0.94);
+    background: rgba(22, 33, 62, 0.94);
     border-bottom: none;
     box-shadow: none;
 }
@@ -290,7 +293,7 @@ body.dark-mode header {
 }
 
 .profile-back-button:hover {
-    background: #f1f5f9;
+    background: #eef1fa;
 }
 
 body.dark-mode .profile-back-button {
@@ -333,8 +336,8 @@ body.dark-mode .profile-back-button {
 }
 
 body.dark-mode header {
-    background: rgba(30, 41, 59, 0.94);
-    border-bottom-color: rgba(148, 163, 184, 0.18);
+    background: rgba(22, 33, 62, 0.94);
+    border-bottom-color: rgba(120, 129, 143, 0.18);
 }
 
 .navbar {
@@ -393,7 +396,7 @@ body.dark-mode .logo h1 {
 }
 
 .profile-back-button:hover {
-    background: #f1f5f9;
+    background: #eef1fa;
     transform: translateX(-2px);
 }
 
@@ -426,7 +429,7 @@ body.dark-mode .profile-back-button {
 }
 
 body.dark-mode .dark-mode-toggle {
-    background: rgba(148, 163, 184, 0.15);
+    background: rgba(120, 129, 143, 0.15);
 }
 
 .dark-mode-toggle:hover {
@@ -446,7 +449,7 @@ body.dark-mode .dark-mode-toggle {
 
 .home-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(244, 63, 94, 0.15);
+    box-shadow: 0 6px 18px rgba(233, 20, 108, 0.15);
 }
 
 .messages-page {
@@ -455,13 +458,48 @@ body.dark-mode .dark-mode-toggle {
     min-height: calc(100vh - 150px);
 }
 
-.messages-title {
-    color: var(--dark-color);
-    margin: 0 0 1.5rem;
-    font-size: 2rem;
-    font-weight: 800;
-    letter-spacing: -0.7px;
+.messages-banner {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin: 0 0 1.6rem;
+    padding: 1.6rem 1.8rem;
+    border-radius: 26px;
+    background: linear-gradient(120deg, #001E5B 0%, #123B83 48%, #E9146C 100%);
+    box-shadow: 0 20px 45px rgba(0, 30, 91, .22);
     animation: slideDown 0.6s ease-out;
+}
+
+.messages-banner-glyph {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--accent-pink), var(--brand-pink));
+    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+}
+
+.messages-banner-glyph svg {
+    width: 26px;
+    height: 26px;
+    color: #fff;
+}
+
+.messages-banner-text h2 {
+    margin: 0 0 .2rem;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 850;
+    letter-spacing: -0.5px;
+}
+
+.messages-banner-text p {
+    margin: 0;
+    color: rgba(255,255,255,.72);
+    font-size: .88rem;
 }
 
 .messages-title {
@@ -508,7 +546,7 @@ body.dark-mode .messages-title {
 }
 
 .messages-title span {
-    background: linear-gradient(135deg, var(--accent-pink), #ec4899);
+    background: linear-gradient(135deg, var(--accent-pink), #e9146c);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -551,8 +589,8 @@ body.dark-mode .messages-title {
 }
 
 body.dark-mode .conversations-list {
-    background: rgba(30, 41, 59, 0.88);
-    border-color: rgba(148, 163, 184, 0.18);
+    background: rgba(22, 33, 62, 0.88);
+    border-color: rgba(120, 129, 143, 0.18);
 }
 
 @keyframes slideInLeft {
@@ -569,12 +607,12 @@ body.dark-mode .conversations-list {
 .conversations-header {
     padding: 1.25rem 1.4rem;
     border-bottom: 1px solid var(--border-color);
-    background: linear-gradient(135deg, #ffffff, #fff7f8);
+    background: linear-gradient(135deg, #ffffff, #f7f8fc);
 }
 
 body.dark-mode .conversations-header {
-    background: linear-gradient(135deg, rgba(30,41,59,0.95), rgba(15,23,42,0.95));
-    border-bottom-color: rgba(148,163,184,0.15);
+    background: linear-gradient(135deg, rgba(22, 33, 62,0.95), rgba(0, 12, 38,0.95));
+    border-bottom-color: rgba(120, 129, 143,0.15);
 }
 
 .conversations-header-top {
@@ -616,7 +654,7 @@ body.dark-mode .conversations-header h3 {
 
 .conversation-item {
     padding: 1rem 1.15rem;
-    border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+    border-bottom: 1px solid rgba(225, 230, 242, 0.75);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -626,16 +664,16 @@ body.dark-mode .conversations-header h3 {
 }
 
 body.dark-mode .conversation-item {
-    border-bottom-color: rgba(148,163,184,0.10);
+    border-bottom-color: rgba(120, 129, 143,0.10);
 }
 
 .conversation-item:hover {
-    background: linear-gradient(90deg, rgba(244,63,94,0.05), rgba(37,99,235,0.03));
+    background: linear-gradient(90deg, rgba(233, 20, 108,0.05), rgba(0, 30, 91,0.03));
     transform: translateX(3px);
 }
 
 .conversation-item.active {
-    background: linear-gradient(90deg, rgba(244,63,94,0.10), rgba(37,99,235,0.05));
+    background: linear-gradient(90deg, rgba(233, 20, 108,0.10), rgba(0, 30, 91,0.05));
 }
 
 .conversation-item.active::before {
@@ -646,7 +684,7 @@ body.dark-mode .conversation-item {
     bottom: 12px;
     width: 4px;
     border-radius: 0 8px 8px 0;
-    background: linear-gradient(180deg, var(--accent-pink), var(--primary-color));
+    background: linear-gradient(180deg, var(--primary-color), var(--brand-pink));
 }
 
 .conversation-avatar {
@@ -656,8 +694,8 @@ body.dark-mode .conversation-item {
     object-fit: cover;
     flex-shrink: 0;
     border: 3px solid white;
-    background: #f1f5f9;
-    box-shadow: 0 5px 15px rgba(15,23,42,0.12);
+    background: #eef1fa;
+    box-shadow: 0 5px 15px rgba(0, 12, 38,0.12);
     transition: transform 0.3s ease;
 }
 
@@ -732,8 +770,8 @@ body.dark-mode .conversation-name {
 }
 
 body.dark-mode .chat-area {
-    background: rgba(30,41,59,0.90);
-    border-color: rgba(148,163,184,0.18);
+    background: rgba(22, 33, 62,0.90);
+    border-color: rgba(120, 129, 143,0.18);
 }
 
 @keyframes slideInRight {
@@ -756,7 +794,7 @@ body.dark-mode .chat-area {
     justify-content: center;
     text-align: center;
     padding: 2rem;
-    background: radial-gradient(circle at center, rgba(244,63,94,0.06), transparent 45%);
+    background: radial-gradient(circle at center, rgba(233, 20, 108,0.06), transparent 45%);
 }
 
 .empty-state-icon {
@@ -825,8 +863,8 @@ body.dark-mode .empty-state h3 {
 }
 
 body.dark-mode .chat-header {
-    background: linear-gradient(135deg, rgba(30,41,59,0.98), rgba(15,23,42,0.98));
-    border-bottom-color: rgba(148,163,184,0.15);
+    background: linear-gradient(135deg, rgba(22, 33, 62,0.98), rgba(0, 12, 38,0.98));
+    border-bottom-color: rgba(120, 129, 143,0.15);
 }
 
 .chat-header-left {
@@ -870,11 +908,11 @@ body.dark-mode .chat-header h3 {
     margin-left: 16px;
     font-size: 0.72rem;
     font-weight: 600;
-    color: #64748b;
+    color: #5b6480;
 }
 
 body.dark-mode .chat-partner-status-text {
-    color: #94a3b8;
+    color: #7a8299;
 }
 
 .chat-header-actions {
@@ -889,8 +927,8 @@ body.dark-mode .chat-partner-status-text {
     height: 38px;
     border: none;
     border-radius: 50%;
-    background: #f8fafc;
-    color: #64748b;
+    background: #f7f8fc;
+    color: #5b6480;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -900,15 +938,15 @@ body.dark-mode .chat-partner-status-text {
 }
 
 body.dark-mode .chat-header-actions button {
-    background: rgba(148,163,184,0.12);
-    color: #cbd5e1;
+    background: rgba(120, 129, 143,0.12);
+    color: #c9d2e8;
 }
 
 .chat-header-actions button:hover {
     background: var(--accent-pink-light);
     color: var(--accent-pink);
     transform: translateY(-2px);
-    box-shadow: 0 5px 12px rgba(244,63,94,0.12);
+    box-shadow: 0 5px 12px rgba(233, 20, 108,0.12);
 }
 
 .chat-header-actions button:active {
@@ -923,12 +961,12 @@ body.dark-mode .chat-header-actions button {
     display: flex;
     flex-direction: column;
     gap: 0.7rem;
-    background: linear-gradient(180deg, #fffafb, #f8fafc);
+    background: linear-gradient(180deg, #fffafb, #f7f8fc);
     scrollbar-width: thin;
 }
 
 body.dark-mode .chat-messages {
-    background: linear-gradient(180deg, #172033, #0f172a);
+    background: linear-gradient(180deg, #001845, #000c26);
 }
 
 .message {
@@ -959,10 +997,10 @@ body.dark-mode .chat-messages {
 
 .message.sent .message-bubble {
     color: white;
-    background: linear-gradient(135deg, var(--accent-pink), #e11d48);
+    background: linear-gradient(135deg, var(--primary-color), var(--brand-pink));
     border-bottom-right-radius: 0.35rem;
     align-items: flex-end;
-    box-shadow: 0 7px 20px rgba(244,63,94,0.20);
+    box-shadow: 0 7px 20px rgba(0, 30, 91,0.25);
 }
 
 .message.received .message-bubble {
@@ -970,13 +1008,13 @@ body.dark-mode .chat-messages {
     background: white;
     border: 1px solid var(--border-color);
     border-bottom-left-radius: 0.35rem;
-    box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+    box-shadow: 0 4px 12px rgba(0, 12, 38,0.04);
 }
 
 body.dark-mode .message.received .message-bubble {
     color: var(--dark-text);
-    background: #1e293b;
-    border-color: rgba(148,163,184,0.15);
+    background: #16213e;
+    border-color: rgba(120, 129, 143,0.15);
 }
 
 .message-text {
@@ -998,7 +1036,7 @@ body.dark-mode .message.received .message-bubble {
 }
 
 .message.received .message-time {
-    color: #94a3b8;
+    color: #7a8299;
 }
 
 @keyframes messageIn {
@@ -1022,21 +1060,21 @@ body.dark-mode .message.received .message-bubble {
     background: var(--white);
     border: 1.5px solid var(--border-color);
     border-radius: 1.7rem;
-    box-shadow: 0 6px 20px rgba(15,23,42,0.05);
+    box-shadow: 0 6px 20px rgba(0, 12, 38,0.05);
     transition: all 0.25s ease;
     flex-shrink: 0;
 }
 
 body.dark-mode .chat-input-area {
-    background: #1e293b;
-    border-color: rgba(148,163,184,0.18);
+    background: #16213e;
+    border-color: rgba(120, 129, 143,0.18);
 }
 
 .chat-input-area:focus-within {
     border-color: var(--accent-pink);
     box-shadow:
-        0 0 0 4px rgba(244,63,94,0.10),
-        0 8px 24px rgba(15,23,42,0.06);
+        0 0 0 4px rgba(233, 20, 108,0.10),
+        0 8px 24px rgba(0, 12, 38,0.06);
 }
 
 .chat-input-area textarea {
@@ -1062,7 +1100,7 @@ body.dark-mode .chat-input-area textarea {
 }
 
 .chat-input-area textarea::placeholder {
-    color: #94a3b8;
+    color: #7a8299;
 }
 
 .send-message-btn {
@@ -1072,7 +1110,7 @@ body.dark-mode .chat-input-area textarea {
     flex-shrink: 0;
     border: none;
     border-radius: 50%;
-    background: #eef2f7;
+    background: #eef1fa;
     color: transparent;
     cursor: default;
     display: flex;
@@ -1082,10 +1120,10 @@ body.dark-mode .chat-input-area textarea {
 }
 
 .send-message-btn.active {
-    background: linear-gradient(135deg, var(--accent-pink), #e11d48);
+    background: linear-gradient(135deg, var(--primary-color), var(--brand-pink));
     color: white;
     cursor: pointer;
-    box-shadow: 0 6px 16px rgba(244,63,94,0.28);
+    box-shadow: 0 6px 16px rgba(0, 30, 91,0.30);
 }
 
 .send-message-btn.active::after {
@@ -1097,7 +1135,7 @@ body.dark-mode .chat-input-area textarea {
 
 .send-message-btn.active:hover {
     transform: scale(1.08);
-    box-shadow: 0 9px 22px rgba(244,63,94,0.38);
+    box-shadow: 0 9px 22px rgba(233, 20, 108,0.38);
 }
 
 .send-message-btn.active:active {
@@ -1111,7 +1149,7 @@ body.dark-mode .chat-input-area textarea {
 
 .chat-messages::-webkit-scrollbar-thumb,
 #conversationsList::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
+    background: #c9d2e8;
     border-radius: 10px;
 }
 
@@ -1123,13 +1161,13 @@ body.dark-mode .chat-input-area textarea {
 }
 
 body.dark-mode .site-footer {
-    background: rgba(15,23,42,0.8);
-    border-top-color: rgba(148,163,184,0.15);
+    background: rgba(0, 12, 38,0.8);
+    border-top-color: rgba(120, 129, 143,0.15);
 }
 
 .site-footer p {
     margin: 0;
-    color: #94a3b8;
+    color: #7a8299;
     font-size: 0.85rem;
 }
 
@@ -1285,10 +1323,7 @@ body.dark-mode .site-footer {
     }
 }
 
-/* Bouton retour — descendre légèrement */
-.profile-back-button {
-    transform: translateY(20px) !important;
-}
+
 
 .simple-header {
     background: transparent !important;
@@ -1332,6 +1367,72 @@ body.dark-mode .site-footer {
 
 
 </style>
+
+<style id="uniform-profile-back-button">
+.profile-back-button,
+.matches-back {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    margin-right: 8px !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    color: var(--dark-color, #001E5B) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    font-size: 2rem !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    transform: none !important;
+    transition: background .2s ease, transform .2s ease !important;
+}
+
+.profile-back-button:hover,
+.matches-back:hover {
+    background: #f5f0fa !important;
+    transform: translateX(-2px) !important;
+}
+
+.profile-back-button:active,
+.matches-back:active {
+    transform: scale(.92) !important;
+}
+
+body.dark-mode .profile-back-button {
+    color: var(--white, #fff) !important;
+}
+
+body.dark-mode .profile-back-button:hover {
+    background: rgba(255,255,255,.08) !important;
+}
+
+@media (max-width: 480px) {
+    .profile-back-button,
+    .matches-back {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        font-size: 24px !important;
+        transform: none !important;
+    }
+
+    .profile-back-button:hover,
+    .matches-back:hover {
+        transform: translateX(-2px) !important;
+    }
+
+    .profile-back-button:active,
+    .matches-back:active {
+        transform: scale(.92) !important;
+    }
+}
+</style>
+
 </head>
 
 <body>
@@ -1346,21 +1447,24 @@ body.dark-mode .site-footer {
 
     </div>
 <header class="simple-header">
-    <a href="javascript:history.back()" class="profile-back-button" aria-label="Retour">
-        ‹
-    </a>
+    <a href="javascript:history.back()" class="profile-back-button" aria-label="Retour">‹</a>
 </header>
 
 
     <section class="messages-page">
         <div class="container">
-           <h2 class="messages-title">
-    <svg class="messages-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/>
-        <path d="M8 12h8M8 9h5"/>
-    </svg>
-    <span data-i18n="messages.title">Vos messages</span>
-</h2>
+           <div class="messages-banner" data-ac-animate="scale">
+    <div class="messages-banner-glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/>
+            <path d="M8 12h8M8 9h5"/>
+        </svg>
+    </div>
+    <div class="messages-banner-text">
+        <h2 class="messages-title"><span data-i18n="messages.title">Vos messages</span></h2>
+        <p data-i18n="messages.banner_subtitle">Poursuivez vos conversations dans un cadre respectueux et chrétien.</p>
+    </div>
+</div>
             <div id="alertContainer"></div>
             <div class="messages-layout">
                 <div class="conversations-list">
@@ -1380,13 +1484,13 @@ body.dark-mode .site-footer {
                             </span>
                         </div>
                     </div>
-                    <div id="conversationsList">
+                    <div id="conversationsList" data-ac-stagger>
 
                         <p
     style="
         padding: 2rem;
         text-align: center;
-        color: #94a3b8;
+        color: #7a8299;
         font-size: 0.9rem;
     "
     data-i18n="messages.loading_conversations"
@@ -1539,6 +1643,7 @@ body.dark-mode .site-footer {
             );
         }
     </script>
+<script src="js/ac-animations.js"></script>
 </body>
 </html>
 

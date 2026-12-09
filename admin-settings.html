@@ -7,28 +7,29 @@
     <title>Paramètres - Alliance Chrétienne</title>
 
     <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/alliance-theme.css">
 
     <style>
         :root {
-            --primary-color: #2563eb;
-            --primary-light: #eff6ff;
+            --primary-color: #001E5B;
+            --primary-light: #EEF3FF;
 
-            --accent-pink: #f43f5e;
-            --accent-pink-light: #fff1f2;
+            --accent-pink: #E9146C;
+            --accent-pink-light: #FFF0F6;
 
-            --dark-color: #1e293b;
-            --text-color: #475569;
+            --dark-color: #001E5B;
+            --text-color: #52688F;
             --white: #ffffff;
 
-            --border-color: #e2e8f0;
+            --border-color: #DCE6F7;
             --success-color: #10b981;
 
-            --shadow: 0 20px 40px rgba(244, 63, 94, 0.08);
+            --shadow: 0 20px 40px rgba(233, 20, 108, 0.08);
             --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03);
 
-            --dark-bg: #0f172a;
-            --dark-card: #1e293b;
-            --dark-text: #e2e8f0;
+            --dark-bg: #00123D;
+            --dark-card: #001E5B;
+            --dark-text: #DCE6F7;
         }
 
         * {
@@ -52,7 +53,7 @@
                 Arial,
                 sans-serif;
 
-            background: #fff8f8;
+            background: #F8FAFF;
             color: var(--text-color);
 
             transition:
@@ -90,8 +91,8 @@
             background:
                 linear-gradient(
                     135deg,
-                    rgba(244, 63, 94, 0.08),
-                    rgba(37, 99, 235, 0.06)
+                    rgba(233, 20, 108, 0.08),
+                    rgba(0, 30, 91, 0.06)
                 );
 
             backdrop-filter: blur(5px);
@@ -134,8 +135,8 @@
             background:
                 linear-gradient(
                     135deg,
-                    rgba(244, 63, 94, 0.13),
-                    rgba(37, 99, 235, 0.10)
+                    rgba(233, 20, 108, 0.13),
+                    rgba(0, 30, 91, 0.10)
                 );
         }
 
@@ -219,7 +220,7 @@
         }
 
         body.dark-mode .site-header {
-            background: rgba(30, 41, 59, 0.95);
+            background: rgba(0, 18, 61, 0.95);
         }
 
         .navbar {
@@ -293,7 +294,7 @@
 
         body.dark-mode .dark-mode-toggle {
             background: var(--dark-card);
-            border-color: #334155;
+            border-color: #001E5B;
         }
 
         .btn-back {
@@ -320,7 +321,7 @@
             font-weight: 600;
 
             box-shadow:
-                0 6px 15px rgba(244, 63, 94, 0.18);
+                0 6px 15px rgba(233, 20, 108, 0.18);
 
             transition:
                 transform 0.3s ease,
@@ -331,7 +332,7 @@
             transform: translateY(-2px);
 
             box-shadow:
-                0 10px 20px rgba(244, 63, 94, 0.25);
+                0 10px 20px rgba(233, 20, 108, 0.25);
         }
 
         /* =========================================================
@@ -349,17 +350,36 @@
         }
 
         .page-title {
+            position: relative;
+            overflow: hidden;
             text-align: center;
 
             margin-bottom: 2.5rem;
+            padding: 2.3rem 2rem;
+            border-radius: 1.6rem;
+            background: linear-gradient(135deg, var(--primary-color, #001E5B) 0%, #00123D 60%, #00123D 100%);
+            box-shadow: 0 25px 55px rgba(0, 30, 91, .28);
         }
+
+        .page-title::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 12% 15%, rgba(233, 20, 108, .22), transparent 42%),
+                radial-gradient(circle at 92% 90%, rgba(233, 20, 108, .14), transparent 40%);
+            pointer-events: none;
+        }
+
+        .page-title h2,
+        .page-title p { position: relative; z-index: 1; }
 
         .page-title h2 {
             margin: 0 0 0.75rem;
 
-            color: var(--dark-color);
+            color: #fff;
 
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             line-height: 1.2;
             font-weight: 800;
         }
@@ -369,17 +389,7 @@
         }
 
         .page-title h2 span {
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--accent-pink),
-                    var(--primary-color)
-                );
-
-            -webkit-background-clip: text;
-            background-clip: text;
-
-            color: transparent;
+            color: var(--accent-pink, #E9146C);
         }
 
         .page-title p {
@@ -388,6 +398,7 @@
             font-size: 1.05rem;
 
             line-height: 1.6;
+            color: rgba(255,255,255,0.75);
         }
 
         /* =========================================================
@@ -408,7 +419,7 @@
                 rgba(255, 255, 255, 0.95);
 
             border:
-                1px solid rgba(244, 63, 94, 0.12);
+                1px solid rgba(233, 20, 108, 0.12);
 
             border-radius: 1.5rem;
 
@@ -427,15 +438,15 @@
             transform: translateY(-4px);
 
             box-shadow:
-                0 25px 45px rgba(244, 63, 94, 0.12);
+                0 25px 45px rgba(233, 20, 108, 0.12);
         }
 
         body.dark-mode .settings-card {
             background:
-                rgba(30, 41, 59, 0.95);
+                rgba(0, 18, 61, 0.95);
 
             border-color:
-                rgba(148, 163, 184, 0.15);
+                rgba(113, 131, 165, 0.15);
         }
 
         .settings-card-header {
@@ -473,8 +484,8 @@
             background:
                 linear-gradient(
                     135deg,
-                    rgba(244, 63, 94, 0.15),
-                    rgba(37, 99, 235, 0.15)
+                    rgba(233, 20, 108, 0.15),
+                    rgba(0, 30, 91, 0.15)
                 );
         }
 
@@ -547,7 +558,7 @@
 
             color: var(--text-color);
 
-            background: #fafbfc;
+            background: #F8FAFF;
 
             outline: none;
 
@@ -568,17 +579,17 @@
 
             box-shadow:
                 0 0 0 4px
-                rgba(244, 63, 94, 0.08);
+                rgba(233, 20, 108, 0.08);
         }
 
         body.dark-mode .setting-field input,
         body.dark-mode .setting-field textarea,
         body.dark-mode .setting-field select {
-            background: #0f172a;
+            background: #00123D;
 
             color: var(--dark-text);
 
-            border-color: #334155;
+            border-color: #001E5B;
         }
 
         /* =========================================================
@@ -651,7 +662,7 @@
 
             cursor: pointer;
 
-            background: #cbd5e1;
+            background: #DCE6F7;
 
             border-radius: 30px;
 
@@ -718,8 +729,8 @@
             background:
                 linear-gradient(
                     135deg,
-                    rgba(244, 63, 94, 0.10),
-                    rgba(37, 99, 235, 0.10)
+                    rgba(233, 20, 108, 0.10),
+                    rgba(0, 30, 91, 0.10)
                 );
         }
 
@@ -768,7 +779,7 @@
                 );
 
             box-shadow:
-                0 10px 25px rgba(244, 63, 94, 0.20);
+                0 10px 25px rgba(233, 20, 108, 0.20);
 
             transition:
                 transform 0.3s ease,
@@ -779,7 +790,7 @@
             transform: translateY(-2px);
 
             box-shadow:
-                0 14px 30px rgba(244, 63, 94, 0.28);
+                0 14px 30px rgba(233, 20, 108, 0.28);
         }
 
         /* =========================================================
@@ -789,9 +800,9 @@
         .site-footer {
             margin-top: auto;
 
-            background: #0f172a;
+            background: #00123D;
 
-            color: #94a3b8;
+            color: #7183A5;
 
             text-align: center;
 
@@ -899,7 +910,7 @@
 }
 
 .profile-back-button:hover {
-    background: #f1f5f9;
+    background: #EEF3FF;
     transform: translateX(-2px);
 }
 
@@ -942,7 +953,7 @@
                     id="darkModeToggle"
                     title="Changer le thème"
                 >
-                    🌙
+                    ' + ADMIN_SETTINGS_ICONS.moon + '
                 </button>
 
                 <a
@@ -965,10 +976,10 @@
 
     <main class="settings-container">
 
-        <div class="page-title">
+        <div class="page-title" data-ac-animate="scale">
 
             <h2>
-                ⚙️ <span>Paramètres</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4.1-.1a1.7 1.7 0 0 0 0-2l-.1-.1-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.4 1.1a1.7 1.7 0 0 0 0 2Z"/></svg> <span>Paramètres</span>
             </h2>
 
             <p>
@@ -979,7 +990,7 @@
         </div>
 
 
-        <div class="settings-grid">
+        <div class="settings-grid" data-ac-stagger>
 
 
             <!-- =================================================
@@ -991,7 +1002,7 @@
                 <div class="settings-card-header">
 
                     <div class="settings-icon">
-                        ⚙️
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4.1-.1a1.7 1.7 0 0 0 0-2l-.1-.1-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.4 1.1a1.7 1.7 0 0 0 0 2Z"/></svg>
                     </div>
 
                     <div>
@@ -1043,7 +1054,7 @@
                 <div class="settings-card-header">
 
                     <div class="settings-icon">
-                        📧
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                     </div>
 
                     <div>
@@ -1097,7 +1108,7 @@
                 <div class="settings-card-header">
 
                     <div class="settings-icon">
-                        👥
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     </div>
 
                     <div>
@@ -1181,7 +1192,7 @@
                 <div class="settings-card-header">
 
                     <div class="settings-icon">
-                        🛡️
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
                     </div>
 
                     <div>
@@ -1265,7 +1276,7 @@
                 <div class="settings-card-header">
 
                     <div class="settings-icon">
-                        🔔
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
                     </div>
 
                     <div>
@@ -1349,7 +1360,7 @@
                 <div class="settings-card-header">
 
                     <div class="settings-icon">
-                        🔐
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
                     </div>
 
                     <div>
@@ -1402,7 +1413,7 @@
             <div class="info-box">
 
                 <strong>
-                    🔐 À propos des paramètres
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg> À propos des paramètres
                 </strong>
 
                 <p style="margin:0.5rem 0 0; line-height:1.6;">
@@ -1430,7 +1441,7 @@
                 class="btn-save"
                 id="saveSettings"
             >
-                💾 Enregistrer les paramètres
+                ' + ADMIN_SETTINGS_ICONS.save + ' Enregistrer les paramètres
             </button>
 
         </div>
@@ -1445,7 +1456,7 @@
     <footer class="site-footer">
 
         <p>
-            ✝️ <strong>Alliance Chrétienne</strong>
+            ' + ADMIN_SETTINGS_ICONS.cross + ' <strong>Alliance Chrétienne</strong>
             — Administration
         </p>
 
@@ -1466,18 +1477,28 @@
            MODE SOMBRE
            ======================================================== */
 
-        const darkModeToggle =
+
+const ADMIN_SETTINGS_ICONS = {
+    moon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>',
+    sun: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>',
+    save: '<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>',
+    cross: '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M5 9h14"/></svg>',
+    sparkle: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 14 1 2.5 2 1-2 1-1 2.5-1-2.5-2-1 2-1 1-2.5Z"/></svg>',
+    heart: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>'
+};
+
+const darkModeToggle =
             document.getElementById('darkModeToggle');
 
         function updateThemeIcon() {
 
             if (document.body.classList.contains('dark-mode')) {
 
-                darkModeToggle.textContent = '☀️';
+                darkModeToggle.innerHTML = ADMIN_SETTINGS_ICONS.sun;
 
             } else {
 
-                darkModeToggle.textContent = '🌙';
+                darkModeToggle.innerHTML = ADMIN_SETTINGS_ICONS.moon;
 
             }
         }
@@ -1516,7 +1537,7 @@
 
         function createParticles() {
 
-            const symbols = ['✨', '💕'];
+            const symbols = [ADMIN_SETTINGS_ICONS.sparkle, ADMIN_SETTINGS_ICONS.heart];
 
             for (let i = 0; i < 8; i++) {
 
@@ -1525,7 +1546,7 @@
 
                 particle.className = 'particle';
 
-                particle.textContent =
+                particle.innerHTML =
                     symbols[
                         Math.floor(
                             Math.random() * symbols.length
@@ -1631,7 +1652,7 @@
                 createParticles();
 
                 alert(
-                    '✅ Les paramètres ont été enregistrés sur cet appareil.'
+                    'Les paramètres ont été enregistrés sur cet appareil.'
                 );
 
             });
@@ -1704,5 +1725,6 @@
 
     </script>
 
+<script src="js/ac-animations.js"></script>
 </body>
 </html>

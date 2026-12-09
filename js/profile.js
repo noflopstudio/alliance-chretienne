@@ -12,13 +12,21 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
     }
 
-    // Charger le profil
+    // Détecter immédiatement l'onglet demandé
+    const requestedTab = new URLSearchParams(
+        window.location.search
+    ).get('tab');
+
+    // Afficher et charger les matchs sans attendre
+    // le chargement du profil, des photos ou de la certification
+    if (requestedTab === 'matches') {
+        switchTab('matches');
+        await loadMatches();
+    }
+
+    // Charger les autres informations du profil
     await loadProfile();
-
-    // Charger les photos du profil
     await loadProfilePhotos();
-
-    // Charger le statut de certification
     await loadCertificationStatus();
 
     // ===== ÉVÉNEMENTS =====
@@ -2125,10 +2133,10 @@ async function loadMatches() {
                // ... (début de ta boucle de chargement des matchs)
 
 matchCard.innerHTML = `
-    <img 
-        src="${match.photo_url || getDefaultAvatar()}" 
+    <img
+        src="${match.photo_url || 'images/logo.png'}"
         alt="${match.first_name}"
-        onerror="this.src=getDefaultAvatar()">
+        onerror="this.onerror=null; this.src='images/logo.png';">
     <div class="match-card-info">
         <div class="match-card-name" style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
             <span>${match.first_name}, ${age}</span>

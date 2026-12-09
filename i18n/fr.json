@@ -23,7 +23,7 @@
         "create_account": "Créer un compte",
         "verse": "\"L’amour est patient, l’amour est plein de bonté ; l’amour n’est point envieux ; l’amour ne se vante point, il ne s’enfle point d’orgueil.\"",
         "verse_reference": "— 1 Corinthiens 13:4",
-        "cta_title": "Trouvez votre moitié 💕",
+        "cta_title": "Trouvez votre moitié",
         "cta_description": "Des milliers de chrétiens célibataires partagent la même foi et vous attendent déjà pour écrire une belle histoire.",
         "cta_community": "Communauté chrétienne",
         "cta_marriage": "Projets de mariage bénis",
@@ -431,7 +431,7 @@
         "hero_highlight": "sécurité",
         "hero_description": "Votre sécurité et votre tranquillité sont importantes pour nous. Découvrez les bonnes pratiques pour faire des rencontres en ligne en toute prudence.",
         "intro": {
-            "title": "❤️ Prenez soin de vous",
+            "title": "Prenez soin de vous",
             "description": "Les rencontres en ligne peuvent permettre de créer de belles relations. Cependant, prenez toujours le temps de connaître une personne avant de lui faire confiance. Si une situation vous semble étrange ou vous met mal à l'aise, écoutez votre instinct."
         },
         "money": {
@@ -487,7 +487,7 @@
             "title": "Quelque chose vous semble suspect ?",
             "description": "Si une personne vous demande de l'argent, vous menace, vous harcèle ou adopte un comportement qui vous met mal à l'aise, ne restez pas silencieux. Utilisez les outils de signalement disponibles sur Alliance Chrétienne."
         },
-        "footer": "🛡️ Votre sécurité compte pour Alliance Chrétienne"
+        "footer": "Votre sécurité compte pour Alliance Chrétienne"
     },
     "report": {
         "page_title": "Signaler un problème - Alliance Chrétienne",

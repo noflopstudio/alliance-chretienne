@@ -10,23 +10,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <style>
+    <link rel="stylesheet" href="css/alliance-theme.css">
+<style>
         :root {
-            --bg: #fff8f8;
+            --bg: #F8FAFF;
             --surface: rgba(255,255,255,.94);
             --surface-solid: #ffffff;
 
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --primary-light: #eff6ff;
+            --primary: #001E5B;
+            --primary-hover: #00123D;
+            --primary-light: #EEF3FF;
 
-            --pink: #f43f5e;
-            --pink-light: #fff1f2;
+            --pink: #E9146C;
+            --pink-light: #FFF0F6;
 
-            --text: #1e293b;
-            --muted: #64748b;
+            --text: #001E5B;
+            --muted: #52688F;
 
-            --border: #e2e8f0;
+            --border: #DCE6F7;
 
             --danger: #dc2626;
             --danger-light: #fef2f2;
@@ -37,8 +38,8 @@
             --success: #10b981;
             --success-light: #ecfdf5;
 
-            --shadow: 0 8px 30px rgba(15, 23, 42, .06);
-            --shadow-hover: 0 18px 40px rgba(37, 99, 235, .10);
+            --shadow: 0 8px 30px rgba(0, 18, 61, .06);
+            --shadow-hover: 0 18px 40px rgba(0, 30, 91, .10);
         }
 
         * {
@@ -76,7 +77,7 @@
         .shape-1 {
             width: 420px;
             height: 420px;
-            background: rgba(244, 63, 94, .10);
+            background: rgba(233, 20, 108, .10);
             top: -180px;
             right: -100px;
         }
@@ -84,7 +85,7 @@
         .shape-2 {
             width: 360px;
             height: 360px;
-            background: rgba(37, 99, 235, .08);
+            background: rgba(0, 30, 91, .08);
             bottom: -160px;
             left: -120px;
         }
@@ -92,7 +93,7 @@
         .shape-3 {
             width: 220px;
             height: 220px;
-            background: rgba(244, 63, 94, .06);
+            background: rgba(233, 20, 108, .06);
             top: 45%;
             left: 35%;
         }
@@ -118,7 +119,7 @@
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
 
-            border-bottom: 1px solid rgba(226,232,240,.8);
+            border-bottom: 1px solid rgba(227, 217, 239,.8);
         }
 
         .brand {
@@ -140,13 +141,13 @@
             background: linear-gradient(
                 135deg,
                 var(--primary),
-                #60a5fa
+                #E9146C
             );
 
             color: white;
             font-size: 20px;
 
-            box-shadow: 0 8px 20px rgba(37,99,235,.20);
+            box-shadow: 0 8px 20px rgba(0, 30, 91,.20);
         }
 
         .brand-text {
@@ -184,8 +185,26 @@
         }
 
         .page-header {
+            position: relative;
+            overflow: hidden;
             margin-bottom: 28px;
+            padding: 2rem 2.2rem;
+            border-radius: 1.6rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover, #00123D) 60%, #00123D 100%);
+            box-shadow: 0 25px 55px rgba(0, 30, 91, .28);
         }
+
+        .page-header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 12% 15%, rgba(233, 20, 108, .22), transparent 42%),
+                radial-gradient(circle at 92% 90%, rgba(233, 20, 108, .14), transparent 40%);
+            pointer-events: none;
+        }
+
+        .page-header > * { position: relative; z-index: 1; }
 
         .page-kicker {
             display: inline-flex;
@@ -194,8 +213,9 @@
 
             padding: 7px 12px;
 
-            background: var(--primary-light);
-            color: var(--primary);
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: var(--pink, #E9146C);
 
             border-radius: 999px;
 
@@ -216,6 +236,7 @@
 
             font-weight: 800;
             letter-spacing: -.03em;
+            color: #fff;
         }
 
         .page-description {
@@ -223,7 +244,7 @@
 
             max-width: 700px;
 
-            color: var(--muted);
+            color: rgba(255,255,255,0.72);
             font-size: 14px;
             line-height: 1.7;
         }
@@ -274,7 +295,7 @@
 
             border-radius: 50%;
 
-            background: rgba(37,99,235,.06);
+            background: rgba(0, 30, 91,.06);
         }
 
         .stat-card-icon {
@@ -396,7 +417,7 @@
         .user-box {
             padding: 15px;
 
-            background: #f8fafc;
+            background: #F8FAFF;
 
             border: 1px solid var(--border);
             border-radius: 14px;
@@ -459,7 +480,7 @@
 
             border-radius: 10px;
 
-            color: #475569;
+            color: #52688F;
 
             font-size: 13px;
             line-height: 1.6;
@@ -586,7 +607,7 @@
             position: fixed;
             inset: 0;
 
-            background: rgba(15,23,42,.58);
+            background: rgba(0, 18, 61,.58);
 
             display: none;
 
@@ -682,7 +703,7 @@
 
         .warning-level:hover {
             background: var(--primary-light);
-            border-color: #93c5fd;
+            border-color: #FF8AB8;
         }
 
         .warning-level.selected {
@@ -728,8 +749,8 @@
         }
 
         .warning-cancel {
-            background: #f1f5f9;
-            color: #334155;
+            background: #EEF3FF;
+            color: #001E5B;
         }
 
         .warning-confirm {
@@ -852,7 +873,7 @@
 }
 
 .profile-back-button:hover {
-    background: #f1f5f9;
+    background: #EEF3FF;
     transform: translateX(-2px);
 }
 
@@ -888,10 +909,10 @@
 </header>
 <main class="page-wrapper">
 
-    <div class="page-header">
+    <div class="page-header" data-ac-animate="scale">
 
         <div class="page-kicker">
-            🚨 Modération
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg> Modération
         </div>
 
         <h1>
@@ -915,7 +936,7 @@
         <div class="stat-card">
 
             <div class="stat-card-icon">
-                🚨
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg>
             </div>
 
             <strong id="totalReports">
@@ -932,7 +953,7 @@
         <div class="stat-card">
 
             <div class="stat-card-icon">
-                🟡
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             </div>
 
             <strong id="pendingReports">
@@ -949,7 +970,7 @@
         <div class="stat-card">
 
             <div class="stat-card-icon">
-                🔵
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#001E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
             </div>
 
             <strong id="processedReports">
@@ -970,14 +991,14 @@
     ================================================= -->
 
     <div
-        id="reportsContainer"
+        id="reportsContainer" data-ac-stagger
         class="reports-container"
     >
 
         <div class="empty-state">
 
             <div class="empty-icon">
-                ⏳
+                <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#001E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             </div>
 
             <h3>
@@ -1016,7 +1037,7 @@
     >
 
         <h2>
-            ⚠️ Avertissement de modération
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg> Avertissement de modération
         </h2>
 
         <div
@@ -1037,7 +1058,7 @@
                 class="warning-level"
                 data-level="premier_avertissement"
             >
-                🟡 Premier avertissement
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Premier avertissement
 
                 <small>
                     Rappel des règles de la communauté.
@@ -1050,7 +1071,7 @@
                 class="warning-level"
                 data-level="deuxieme_avertissement"
             >
-                🟠 Deuxième avertissement
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><path d="M12 3 21 19H3L12 3Z"/><path d="M12 9v4m0 3h.01"/></svg> Deuxième avertissement
 
                 <small>
                     Nouvelle infraction après un premier avertissement.
@@ -1063,7 +1084,7 @@
                 class="warning-level"
                 data-level="infraction_grave"
             >
-                🔴 Infraction grave
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5m0 4h.01"/></svg> Infraction grave
 
                 <small>
                     Infraction importante nécessitant une mesure de modération.
@@ -1089,7 +1110,7 @@
                 class="warning-modal-button warning-confirm"
                 disabled
             >
-                ⚠️ Envoyer l'avertissement
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg> Envoyer l'avertissement
             </button>
 
         </div>
@@ -1115,6 +1136,21 @@
    🚨 SIGNALEMENTS - ADMINISTRATION
    Table : problem_reports
 ===================================================== */
+
+const ADMIN_ICONS = {
+    alert: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg>',
+    pending: '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    processed: '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#001E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
+    loading: '<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#001E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    warning: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg>',
+    first: '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    second: '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><path d="M12 3 21 19H3L12 3Z"/><path d="M12 9v4m0 3h.01"/></svg>',
+    serious: '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5m0 4h.01"/></svg>',
+    new: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#001E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 8v8m-4-4h8"/></svg>',
+    progress: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#001E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><path d="M20 7v5h-5"/><path d="M19 12a7 7 0 1 1-2-5"/></svg>',
+    resolved: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#001E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
+    date: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#52688F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>'
+};
 
 let signalements = [];
 
@@ -1188,7 +1224,7 @@ async function chargerSignalements() {
         <div class="empty-state">
 
             <div class="empty-icon">
-                ⏳
+                <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#001E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             </div>
 
             <h3>
@@ -1544,7 +1580,7 @@ function creerCarteSignalement(report) {
     ================================================= */
 
     let statusText =
-        '🆕 Nouveau';
+        `${ADMIN_ICONS.new} Nouveau`;
 
 
     let statusClass =
@@ -1557,7 +1593,7 @@ function creerCarteSignalement(report) {
     ) {
 
         statusText =
-            '🔄 En cours';
+            `${ADMIN_ICONS.progress} En cours`;
 
         statusClass =
             'status-reviewed';
@@ -1570,7 +1606,7 @@ function creerCarteSignalement(report) {
     ) {
 
         statusText =
-            '✅ Résolu';
+            `${ADMIN_ICONS.resolved} Résolu`;
 
         statusClass =
             'status-reviewed';
@@ -1607,8 +1643,8 @@ function creerCarteSignalement(report) {
                         width:42px;
                         height:42px;
                         border-radius:50%;
-                        background:#eff6ff;
-                        color:#2563eb;
+                        background:#EEF3FF;
+                        color:#001E5B;
                         display:flex;
                         align-items:center;
                         justify-content:center;
@@ -1645,7 +1681,7 @@ function creerCarteSignalement(report) {
                     'en_cours'
                 )"
             >
-                🔄 Prendre en charge
+                ${ADMIN_ICONS.progress} Prendre en charge
             </button>
 
         `;
@@ -1667,7 +1703,7 @@ function creerCarteSignalement(report) {
                     'resolu'
                 )"
             >
-                ✅ Marquer comme résolu
+                ${ADMIN_ICONS.resolved} Marquer comme résolu
             </button>
 
         `;
@@ -1685,15 +1721,15 @@ function creerCarteSignalement(report) {
                 type="button"
                 class="report-button"
                 style="
-                    background:#f1f5f9;
-                    color:#475569;
+                    background:#EEF3FF;
+                    color:#52688F;
                 "
                 onclick="changerStatut(
                     '${report.id}',
                     'nouveau'
                 )"
             >
-                🆕 Remettre en nouveau
+                ${ADMIN_ICONS.new} Remettre en nouveau
             </button>
 
         `;
@@ -1725,7 +1761,7 @@ function creerCarteSignalement(report) {
 
                         <div class="report-title">
 
-                            🚨
+                            ${ADMIN_ICONS.alert}
                             ${escapeHtml(
                                 typeInfo.label
                             )}
@@ -1748,7 +1784,7 @@ function creerCarteSignalement(report) {
 
                         <div class="report-date">
 
-                            📅 ${date}
+                            ${ADMIN_ICONS.date} ${date}
 
                         </div>
 
@@ -1773,7 +1809,7 @@ function creerCarteSignalement(report) {
             <div
                 class="message-box"
                 style="
-                    background:#eff6ff;
+                    background:#EEF3FF;
                 "
             >
 
@@ -1823,7 +1859,7 @@ function creerCarteSignalement(report) {
             <div
                 style="
                     margin-top:12px;
-                    color:#94a3b8;
+                    color:#7183A5;
                     font-size:10px;
                     word-break:break-all;
                 "
@@ -2087,5 +2123,6 @@ document.addEventListener(
 
 </script>
 
+<script src="js/ac-animations.js"></script>
 </body>
 </html>

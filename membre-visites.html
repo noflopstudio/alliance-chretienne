@@ -7,7 +7,7 @@
           content="width=device-width, initial-scale=1.0">
 
     <meta name="theme-color"
-          content="#2563eb">
+          content="#32145f">
 
     <title>Qui a consulté mon profil ? - Alliance Chrétienne</title>
 
@@ -15,6 +15,7 @@
 
     <script src="supabase-config.js"></script>
     <script src="auth.js"></script>
+<link rel="stylesheet" href="css/alliance-theme.css">
 <style>
 
     * {
@@ -42,13 +43,7 @@
 
         color: #1f2937;
 
-        background:
-            linear-gradient(
-                135deg,
-                #eff6ff 0%,
-                #ffffff 50%,
-                #fff1f2 100%
-            );
+        background: #ffffff;
     }
 
     .page-header {
@@ -64,17 +59,11 @@
 
         padding: 0 18px;
 
-        background:
-            rgba(255, 255, 255, 0.92);
-
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-
-        border-bottom:
-            1px solid rgba(37, 99, 235, 0.10);
-
-        box-shadow:
-            0 4px 20px rgba(15, 23, 42, 0.06);
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        box-shadow: none !important;
     }
 
     .header-inner {
@@ -98,11 +87,13 @@
 
         border-radius: 50%;
 
-        text-decoration: none;
-
-        color: #2563eb;
-
-        background: #eff6ff;
+        text-decoration: none !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        color: #001E5B;
+        background: transparent !important;
+        -webkit-tap-highlight-color: transparent;
 
         transition:
             transform 0.25s ease,
@@ -112,7 +103,7 @@
     .back-button:hover {
         transform: translateX(-3px);
 
-        background: #dbeafe;
+        background: rgba(233, 20, 108, 0.10);
     }
 
     .back-button svg {
@@ -129,7 +120,7 @@
         font-size: 18px;
         font-weight: 800;
 
-        color: #111827;
+        color: #241b33;
 
         white-space: nowrap;
         overflow: hidden;
@@ -141,7 +132,7 @@
 
         font-size: 12px;
 
-        color: #6b7280;
+        color: #6b5f7d;
 
         white-space: nowrap;
         overflow: hidden;
@@ -172,10 +163,10 @@
 
         background:
             linear-gradient(
-                135deg,
-                #2563eb,
-                #7c3aed,
-                #f43f5e
+                120deg,
+                #001E5B 0%,
+                #123B83 48%,
+                #E9146C 100%
             );
 
         color: white;
@@ -184,7 +175,7 @@
 
         box-shadow:
             0 12px 30px
-            rgba(37, 99, 235, 0.20);
+            rgba(233, 20, 108, 0.20);
     }
 
     .intro-card::after {
@@ -205,9 +196,24 @@
     }
 
     .intro-icon {
-        font-size: 28px;
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        margin-bottom: 10px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.14);
+        border: 1px solid rgba(255,255,255,0.22);
+        font-size: 24px;
+        animation: visitIconFloat 3.2s ease-in-out infinite;
+    }
 
-        margin-bottom: 8px;
+    @keyframes visitIconFloat {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-5px) rotate(-4deg); }
     }
 
     .intro-card h2 {
@@ -247,7 +253,7 @@
     .views-summary strong {
         font-size: 15px;
 
-        color: #111827;
+        color: #241b33;
     }
 
     .views-count {
@@ -268,8 +274,8 @@
         background:
             linear-gradient(
                 135deg,
-                #2563eb,
-                #f43f5e
+                #001E5B,
+                #E9146C
             );
 
         font-size: 12px;
@@ -277,7 +283,7 @@
 
         box-shadow:
             0 5px 15px
-            rgba(37, 99, 235, 0.20);
+            rgba(233, 20, 108, 0.20);
     }
 
     #visitorsList {
@@ -311,11 +317,11 @@
 
         border:
             1px solid
-            rgba(37, 99, 235, 0.08);
+            rgba(50, 20, 95, 0.08);
 
         box-shadow:
             0 5px 18px
-            rgba(15, 23, 42, 0.06);
+            rgba(21, 10, 46, 0.06);
 
         transition:
             transform 0.25s ease,
@@ -327,11 +333,11 @@
         transform: translateY(-2px);
 
         border-color:
-            rgba(37, 99, 235, 0.20);
+            rgba(233, 20, 108, 0.20);
 
         box-shadow:
             0 10px 25px
-            rgba(37, 99, 235, 0.10);
+            rgba(50, 20, 95, 0.10);
     }
 
     .visitor-avatar {
@@ -349,8 +355,8 @@
         background:
             linear-gradient(
                 135deg,
-                #2563eb,
-                #f43f5e
+                #001E5B,
+                #E9146C
             );
     }
 
@@ -367,7 +373,7 @@
         border:
             2px solid white;
 
-        background: #e5e7eb;
+        background: #e3d9ef;
     }
 
     .online-dot {
@@ -392,7 +398,7 @@
     }
 
     .online-dot.offline {
-        background: #9ca3af;
+        background: #938aa0;
 
         box-shadow: none;
     }
@@ -416,7 +422,7 @@
 
         font-weight: 800;
 
-        color: #111827;
+        color: #241b33;
     }
 
     .verified-badge {
@@ -430,7 +436,7 @@
 
         border-radius: 50%;
 
-        background: #2563eb;
+        background: #32145f;
 
         color: white;
 
@@ -442,7 +448,7 @@
     .visitor-details {
         font-size: 12px;
 
-        color: #6b7280;
+        color: #6b5f7d;
 
         white-space: nowrap;
 
@@ -456,7 +462,7 @@
 
         font-size: 10px;
 
-        color: #9ca3af;
+        color: #938aa0;
     }
 
     .visitor-arrow {
@@ -472,9 +478,9 @@
 
         border-radius: 50%;
 
-        color: #2563eb;
+        color: #32145f;
 
-        background: #eff6ff;
+        background: #f3eefa;
     }
 
     .loading-state,
@@ -493,7 +499,7 @@
 
         border:
             1px solid
-            rgba(37, 99, 235, 0.07);
+            rgba(50, 20, 95, 0.07);
     }
 
     .loading-spinner {
@@ -505,10 +511,10 @@
         border-radius: 50%;
 
         border:
-            3px solid #dbeafe;
+            3px solid #ede3f7;
 
         border-top-color:
-            #2563eb;
+            #32145f;
 
         animation:
             spin 0.8s linear infinite;
@@ -532,7 +538,7 @@
     .error-state h3 {
         font-size: 16px;
 
-        color: #111827;
+        color: #241b33;
 
         margin-bottom: 6px;
     }
@@ -543,7 +549,7 @@
 
         line-height: 1.5;
 
-        color: #6b7280;
+        color: #6b5f7d;
     }
 
     .back-home {
@@ -560,7 +566,7 @@
 
         color: white;
 
-        background: #2563eb;
+        background: #32145f;
 
         text-decoration: none;
 
@@ -641,15 +647,15 @@
             background:
                 linear-gradient(
                     135deg,
-                    #0f172a,
-                    #111827,
+                    #150a2e,
+                    #241b33,
                     #1f1720
                 );
         }
 
         .page-header {
             background:
-                rgba(17, 24, 39, 0.92);
+                rgba(36, 27, 51, 0.92);
 
             border-bottom-color:
                 rgba(255, 255, 255, 0.06);
@@ -660,12 +666,12 @@
         }
 
         .header-title p {
-            color: #9ca3af;
+            color: #938aa0;
         }
 
         .back-button {
             background:
-                rgba(37, 99, 235, 0.15);
+                rgba(50, 20, 95, 0.15);
         }
 
         .visitor-card,
@@ -673,7 +679,7 @@
         .empty-state,
         .error-state {
             background:
-                rgba(17, 24, 39, 0.88);
+                rgba(36, 27, 51, 0.88);
 
             border-color:
                 rgba(255, 255, 255, 0.06);
@@ -687,16 +693,94 @@
         }
 
         .visitor-details {
-            color: #9ca3af;
+            color: #938aa0;
         }
 
         .visitor-time {
-            color: #6b7280;
+            color: #6b5f7d;
         }
 
     }
 
+
+    .page-header .profile-back-button,
+    .page-header .profile-back-button::before,
+    .page-header .profile-back-button::after {
+        text-decoration: none !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background-image: none !important;
+        content: none !important;
+    }
+
+    .page-header .header-inner {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
 </style>
+
+<!-- BOUTON RETOUR UNIFORME — MODÈLE CERTIFICATION -->
+<style id="uniform-profile-back-button">
+.profile-back-button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    margin-right: 8px !important;
+    border: none !important;
+    border-radius: 50% !important;
+    color: var(--dark-color, #001E5B) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    font-size: 2rem !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    transform: none !important;
+    transition: background .2s ease, transform .2s ease !important;
+}
+
+.profile-back-button:hover {
+    background: #f5f0fa !important;
+    transform: translateX(-2px) !important;
+}
+
+.profile-back-button:active {
+    transform: scale(.92) !important;
+}
+
+body.dark-mode .profile-back-button {
+    color: var(--white, #ffffff) !important;
+}
+
+body.dark-mode .profile-back-button:hover {
+    background: rgba(255, 255, 255, .08) !important;
+}
+
+@media (max-width: 480px) {
+    .profile-back-button {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        font-size: 24px !important;
+        transform: none !important;
+    }
+
+    .profile-back-button:hover {
+        transform: translateX(-2px) !important;
+    }
+
+    .profile-back-button:active {
+        transform: scale(.92) !important;
+    }
+}
+</style>
+
 </head>
 
 <body>
@@ -705,13 +789,7 @@
 
     <div class="header-inner">
 
-        <a
-            href="javascript:history.back()"
-            class="profile-back-button"
-            aria-label="Retour"
-        >
-            ‹
-        </a>
+        <a href="javascript:history.back()" class="profile-back-button" aria-label="Retour">‹</a>
 
     </div>
 
@@ -720,10 +798,20 @@
 
         <!-- INTRO -->
 
-        <section class="intro-card">
+        <section class="intro-card" data-ac-animate>
 
-            <div class="intro-icon">
-                👀
+            <div class="intro-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     width="29" height="29"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
             </div>
 
             <h2>
@@ -758,7 +846,7 @@
 
         <!-- LISTE -->
 
-        <div id="visitorsList">
+        <div id="visitorsList" data-ac-stagger>
 
             <div class="loading-state">
 
@@ -788,21 +876,21 @@
                     <rect
                         width="100"
                         height="100"
-                        fill="#e5e7eb"
+                        fill="#e3d9ef"
                     />
 
                     <circle
                         cx="50"
                         cy="38"
                         r="18"
-                        fill="#9ca3af"
+                        fill="#938aa0"
                     />
 
                     <path
                         d="M20 88
                            C20 67 34 56 50 56
                            C66 56 80 67 80 88Z"
-                        fill="#9ca3af"
+                        fill="#938aa0"
                     />
                 </svg>
             `;
@@ -1381,5 +1469,6 @@
 
     </script>
 
+<script src="js/ac-animations.js"></script>
 </body>
 </html>

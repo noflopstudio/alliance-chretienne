@@ -6,24 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Communauté - Alliance Chrétienne</title>
 
+<link rel="stylesheet" href="css/alliance-theme.css">
 <style>
     :root {
-        --primary: #2563eb;
-        --primary-light: #eff6ff;
-        --pink: #f43f5e;
-        --pink-light: #fff1f2;
-        --purple: #7c3aed;
-        --dark: #172033;
-        --text: #475569;
-        --muted: #94a3b8;
+        --primary: #001E5B;
+        --primary-light: #EEF3FF;
+        --pink: #E9146C;
+        --pink-light: #FFF0F6;
+        --purple: #123B83;
+        --dark: #00123D;
+        --text: #334155;
+        --muted: #64748B;
         --white: #ffffff;
-        --border: #e2e8f0;
+        --border: #DCE5F2;
         --success: #10b981;
-        --bg: #fff8f8;
-        --dark-bg: #0f172a;
-        --dark-card: #1e293b;
-        --dark-text: #e2e8f0;
-        --shadow: 0 10px 30px rgba(15, 23, 42, .07);
+        --bg: #fbf9ff;
+        --dark-bg: #00123D;
+        --dark-card: #102D5C;
+        --dark-text: #DCE5F2;
+        --shadow: 0 10px 30px rgba(21, 10, 46, .07);
     }
 
     * {
@@ -59,8 +60,8 @@
     }
 
     body.dark-mode header {
-        background: rgba(30,41,59,.95);
-        border-bottom-color: rgba(148,163,184,.15);
+        background: rgba(48, 38, 65,.95);
+        border-bottom-color: rgba(130, 120, 143,.15);
     }
 
     .navbar {
@@ -85,7 +86,7 @@
     }
 
     body.dark-mode .logo h1 {
-        color: #f8fafc;
+        color: #fbf9ff;
     }
 
     .nav-actions {
@@ -106,7 +107,7 @@
     }
 
     body.dark-mode .dark-toggle {
-        background: rgba(148,163,184,.12);
+        background: rgba(130, 120, 143,.12);
     }
 
     .dark-toggle:hover {
@@ -121,7 +122,7 @@
         border-radius: 12px;
         font-size: .85rem;
         font-weight: 750;
-        box-shadow: 0 6px 18px rgba(244,63,94,.2);
+        box-shadow: 0 6px 18px rgba(213, 173, 88,.2);
         transition: .25s ease;
     }
 
@@ -159,7 +160,7 @@
         font-size: 2rem;
         color: white;
         background: linear-gradient(135deg, var(--pink), var(--purple), var(--primary));
-        box-shadow: 0 12px 30px rgba(244,63,94,.2);
+        box-shadow: 0 12px 30px rgba(213, 173, 88,.2);
     }
 
     .hero h1 {
@@ -170,7 +171,7 @@
     }
 
     body.dark-mode .hero h1 {
-        color: #f8fafc;
+        color: #fbf9ff;
     }
 
     .hero h1 span {
@@ -189,7 +190,7 @@
     }
 
     body.dark-mode .hero p {
-        color: #cbd5e1;
+        color: #DCE7FF;
     }
 
     /* =========================
@@ -208,12 +209,12 @@
 
     body.dark-mode .card {
         background: var(--dark-card);
-        border-color: rgba(148,163,184,.15);
+        border-color: rgba(130, 120, 143,.15);
     }
 
     .card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 18px 45px rgba(244,63,94,.09);
+        box-shadow: 0 18px 45px rgba(213, 173, 88,.09);
     }
 
     .card-header {
@@ -222,11 +223,11 @@
         gap: .9rem;
         margin-bottom: 1.25rem;
         padding-bottom: 1rem;
-        border-bottom: 1px solid #eef2f7;
+        border-bottom: 1px solid #FFF0F6;
     }
 
     body.dark-mode .card-header {
-        border-bottom-color: rgba(148,163,184,.12);
+        border-bottom-color: rgba(130, 120, 143,.12);
     }
 
     .card-icon {
@@ -240,7 +241,7 @@
         color: white;
         font-size: 1.3rem;
         background: linear-gradient(135deg, var(--pink), var(--purple));
-        box-shadow: 0 7px 18px rgba(244,63,94,.18);
+        box-shadow: 0 7px 18px rgba(213, 173, 88,.18);
     }
 
     .card-header h2 {
@@ -251,7 +252,7 @@
     }
 
     body.dark-mode .card-header h2 {
-        color: #f8fafc;
+        color: #fbf9ff;
     }
 
     .card-header p {
@@ -273,17 +274,17 @@
         padding: 1.25rem;
         border-radius: 18px;
         background: linear-gradient(135deg, var(--pink-light), var(--primary-light));
-        border: 1px solid rgba(244,63,94,.1);
+        border: 1px solid rgba(213, 173, 88,.1);
         transition: .25s ease;
     }
 
     body.dark-mode .value-card {
         background: linear-gradient(
             135deg,
-            rgba(244,63,94,.1),
-            rgba(37,99,235,.1)
+            rgba(213, 173, 88,.1),
+            rgba(50, 20, 95,.1)
         );
-        border-color: rgba(244,63,94,.15);
+        border-color: rgba(213, 173, 88,.15);
     }
 
     .value-card:hover {
@@ -303,7 +304,7 @@
     }
 
     body.dark-mode .value-card h3 {
-        color: #f8fafc;
+        color: #fbf9ff;
     }
 
     .value-card p {
@@ -313,7 +314,7 @@
     }
 
     body.dark-mode .value-card p {
-        color: #cbd5e1;
+        color: #DCE7FF;
     }
 
     /* =========================
@@ -331,11 +332,11 @@
         gap: .8rem;
         padding: .9rem;
         border-radius: 14px;
-        background: #f8fafc;
+        background: #fbf9ff;
     }
 
     body.dark-mode .rule {
-        background: rgba(148,163,184,.07);
+        background: rgba(130, 120, 143,.07);
     }
 
     .rule-number {
@@ -360,7 +361,7 @@
     }
 
     body.dark-mode .rule strong {
-        color: #f8fafc;
+        color: #fbf9ff;
     }
 
     .rule p {
@@ -370,7 +371,7 @@
     }
 
     body.dark-mode .rule p {
-        color: #cbd5e1;
+        color: #DCE7FF;
     }
 
     /* =========================
@@ -388,22 +389,22 @@
         gap: 1rem;
         align-items: center;
         padding: 1rem;
-        border: 1px solid #eef2f7;
+        border: 1px solid #FFF0F6;
         border-radius: 16px;
         transition: .25s ease;
     }
 
     body.dark-mode .community-item {
-        border-color: rgba(148,163,184,.12);
+        border-color: rgba(130, 120, 143,.12);
     }
 
     .community-item:hover {
-        background: #fff8f8;
+        background: #fbf9ff;
         transform: translateX(3px);
     }
 
     body.dark-mode .community-item:hover {
-        background: #253247;
+        background: #102D5C;
     }
 
     .community-item-icon {
@@ -425,7 +426,7 @@
     }
 
     body.dark-mode .community-item h3 {
-        color: #f8fafc;
+        color: #fbf9ff;
     }
 
     .community-item p {
@@ -435,7 +436,7 @@
     }
 
     body.dark-mode .community-item p {
-        color: #cbd5e1;
+        color: #DCE7FF;
     }
 
     /* =========================
@@ -451,7 +452,7 @@
         background: linear-gradient(
             135deg,
             #ecfdf5,
-            #eff6ff
+            #EEF3FF
         );
         border: 1px solid rgba(16,185,129,.15);
     }
@@ -460,7 +461,7 @@
         background: linear-gradient(
             135deg,
             rgba(16,185,129,.08),
-            rgba(37,99,235,.08)
+            rgba(50, 20, 95,.08)
         );
         border-color: rgba(16,185,129,.15);
     }
@@ -473,7 +474,7 @@
         align-items: center;
         justify-content: center;
         border-radius: 15px;
-        background: linear-gradient(135deg, #10b981, #2563eb);
+        background: linear-gradient(135deg, #10b981, #001E5B);
         color: white;
         font-size: 1.4rem;
     }
@@ -485,7 +486,7 @@
     }
 
     body.dark-mode .security-box h3 {
-        color: #f8fafc;
+        color: #fbf9ff;
     }
 
     .security-box p {
@@ -495,7 +496,7 @@
     }
 
     body.dark-mode .security-box p {
-        color: #cbd5e1;
+        color: #DCE7FF;
     }
 
     /* =========================
@@ -507,9 +508,9 @@
         padding: 2.5rem 1.5rem;
         border-radius: 24px;
         color: white;
-        background: linear-gradient(135deg, #1e293b, #0f172a);
+        background: linear-gradient(135deg, #102D5C, #00123D);
         border-top: 4px solid var(--pink);
-        box-shadow: 0 15px 40px rgba(15,23,42,.15);
+        box-shadow: 0 15px 40px rgba(21, 10, 46,.15);
     }
 
     .community-cta h2 {
@@ -520,7 +521,7 @@
     .community-cta p {
         max-width: 650px;
         margin: 0 auto 1.5rem;
-        color: #cbd5e1;
+        color: #DCE7FF;
         line-height: 1.6;
         font-size: .9rem;
     }
@@ -545,11 +546,11 @@
     .cta-primary {
         color: white;
         background: linear-gradient(135deg, var(--pink), var(--purple));
-        box-shadow: 0 8px 20px rgba(244,63,94,.3);
+        box-shadow: 0 8px 20px rgba(213, 173, 88,.3);
     }
 
     .cta-secondary {
-        color: #e2e8f0;
+        color: #DCE5F2;
         border: 1px solid rgba(255,255,255,.2);
         background: rgba(255,255,255,.06);
     }
@@ -566,8 +567,8 @@
         margin-top: 2rem;
         padding: 2rem 1.5rem;
         text-align: center;
-        background: #0f172a;
-        color: #94a3b8;
+        background: #00123D;
+        color: #64748B;
     }
 
     footer p {
@@ -584,7 +585,7 @@
     }
 
     .footer-links a {
-        color: #cbd5e1;
+        color: #DCE7FF;
         text-decoration: none;
         font-size: .8rem;
         transition: .2s ease;
@@ -662,6 +663,50 @@
     display: block;
 }
     
+
+
+/* ===== AC HERO UPGRADE (redesign pass) ===== */
+.hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.6rem;
+    padding: 3rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary, #001E5B) 0%, var(--dark, #00123D) 60%, #00123D 100%);
+    box-shadow: 0 25px 55px rgba(50, 20, 95, .28);
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(213, 173, 88, .22), transparent 42%),
+        radial-gradient(circle at 85% 90%, rgba(213, 173, 88, .14), transparent 40%);
+    pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-icon {
+    background: linear-gradient(135deg, var(--pink, #E9146C), var(--primary, #001E5B)) !important;
+    box-shadow: 0 12px 30px rgba(213,173,88,.25) !important;
+    color: #fff !important;
+    animation: acHeroIconFloat 3.2s ease-in-out infinite;
+}
+@keyframes acHeroIconFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(-3deg); }
+}
+.hero h1 { color: #fff !important; }
+.hero h1 span {
+    background: none !important;
+    -webkit-text-fill-color: unset !important;
+    color: var(--pink, #E9146C) !important;
+}
+.hero p { color: rgba(255,255,255,0.75) !important; }
+body.dark-mode .hero {
+    background: linear-gradient(135deg, var(--primary, #001E5B) 0%, var(--dark, #00123D) 60%, #00123D 100%) !important;
+}
+body.dark-mode .hero h1 { color: #fff !important; }
+body.dark-mode .hero p { color: rgba(255,255,255,0.72) !important; }
+
 </style>
 
 
@@ -680,8 +725,9 @@
     </div>
 
     <div class="nav-actions">
-        <button id="darkModeToggle" class="dark-toggle" title="Mode sombre">
-            🌙
+        <button id="darkModeToggle" class="dark-toggle"
+                type="button" title="Mode sombre"
+                aria-label="Changer le thème">
         </button>
 
         <a href="index.html" class="btn-login">
@@ -701,10 +747,10 @@
 
 <!-- HERO -->
 
-<section class="hero">
+<section class="hero" data-ac-animate>
 
     <div class="hero-icon">
-        🤝
+        <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="m8 12 3 3a2 2 0 0 0 3 0l5-5"/><path d="m3 11 5-5 4 2 3-1 6 5-5 6"/><path d="m3 11 5 7 2-2"/><path d="m14 8 2-2 5 5"/></svg>
     </div>
 
     <h1>
@@ -727,7 +773,7 @@
 
     <div class="card-header">
 
-        <div class="card-icon">❤️</div>
+        <div class="card-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></div>
 
         <div>
             <h2>Notre esprit communautaire</h2>
@@ -736,10 +782,10 @@
 
     </div>
 
-    <div class="values-grid">
+    <div class="values-grid" data-ac-stagger>
 
         <div class="value-card">
-            <div class="value-icon">🙏</div>
+            <div class="value-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M8 12V5a1.5 1.5 0 0 1 3 0v6"/><path d="M11 11V4a1.5 1.5 0 0 1 3 0v8"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v8"/><path d="M8 10 6 8a1.5 1.5 0 0 0-2 2l5 9a4 4 0 0 0 3 2h3a5 5 0 0 0 5-5v-2a1.5 1.5 0 0 0-3 0"/></svg></div>
             <h3>Foi</h3>
             <p>
                 Mettre la foi chrétienne au cœur de nos échanges
@@ -748,7 +794,15 @@
         </div>
 
         <div class="value-card">
-            <div class="value-icon">🤍</div>
+            <div class="value-icon">
+                <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24" width="1em" height="1em"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                    <path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/>
+                </svg>
+            </div>
             <h3>Respect</h3>
             <p>
                 Accueillir chaque personne avec dignité,
@@ -757,7 +811,7 @@
         </div>
 
         <div class="value-card">
-            <div class="value-icon">🤝</div>
+            <div class="value-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="m8 12 3 3a2 2 0 0 0 3 0l5-5"/><path d="m3 11 5-5 4 2 3-1 6 5-5 6"/><path d="m3 11 5 7 2-2"/><path d="m14 8 2-2 5 5"/></svg></div>
             <h3>Sincérité</h3>
             <p>
                 Encourager des profils authentiques et des
@@ -776,7 +830,16 @@
 
     <div class="card-header">
 
-        <div class="card-icon">🌍</div>
+        <div class="card-icon">
+            <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24" width="1em" height="1em"
+                 fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+            </svg>
+        </div>
 
         <div>
             <h2>Une communauté internationale</h2>
@@ -788,7 +851,7 @@
     <div class="community-grid">
 
         <div class="community-item">
-            <div class="community-item-icon">💬</div>
+            <div class="community-item-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
             <div>
                 <h3>Échanger</h3>
                 <p>
@@ -799,7 +862,7 @@
         </div>
 
         <div class="community-item">
-            <div class="community-item-icon">🙏</div>
+            <div class="community-item-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M8 12V5a1.5 1.5 0 0 1 3 0v6"/><path d="M11 11V4a1.5 1.5 0 0 1 3 0v8"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v8"/><path d="M8 10 6 8a1.5 1.5 0 0 0-2 2l5 9a4 4 0 0 0 3 2h3a5 5 0 0 0 5-5v-2a1.5 1.5 0 0 0-3 0"/></svg></div>
             <div>
                 <h3>S'encourager</h3>
                 <p>
@@ -810,7 +873,7 @@
         </div>
 
         <div class="community-item">
-            <div class="community-item-icon">📖</div>
+            <div class="community-item-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M12 7v14"/><path d="M3 18V5a2 2 0 0 1 2-2h2a5 5 0 0 1 5 5 5 5 0 0 1 5-5h2a2 2 0 0 1 2 2v13h-4a5 5 0 0 0-5 3 5 5 0 0 0-5-3Z"/></svg></div>
             <div>
                 <h3>Partager la foi</h3>
                 <p>
@@ -821,7 +884,7 @@
         </div>
 
         <div class="community-item">
-            <div class="community-item-icon">💍</div>
+            <div class="community-item-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;"><circle cx="12" cy="14" r="7"/><path d="m9 7 1-4h4l1 4"/></svg></div>
             <div>
                 <h3>Créer des relations</h3>
                 <p>
@@ -842,7 +905,16 @@
 
     <div class="card-header">
 
-        <div class="card-icon">📜</div>
+        <div class="card-icon">
+            <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24" width="1em" height="1em"
+                 fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true" focusable="false">
+                <path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
+                <path d="M14 3v5h5M8 12h8M8 16h8"/>
+            </svg>
+        </div>
 
         <div>
             <h2>Nos règles communautaires</h2>
@@ -930,7 +1002,7 @@
 
     <div class="card-header">
 
-        <div class="card-icon">🛡️</div>
+        <div class="card-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
 
         <div>
             <h2>Une communauté qui veille sur ses membres</h2>
@@ -942,7 +1014,7 @@
     <div class="security-box">
 
         <div class="security-icon">
-            🔒
+            <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/><path d="M12 14v3"/></svg>
         </div>
 
         <div>
@@ -967,7 +1039,16 @@
 
 <section class="community-cta">
 
-    <h2>Construisons une belle communauté ensemble 🤍</h2>
+    <h2>Construisons une belle communauté ensemble
+        <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 24 24" width="1em" height="1em"
+             fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true" focusable="false"
+             style="vertical-align:-0.15em;">
+            <path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/>
+        </svg>
+    </h2>
 
     <p>
         Chaque membre contribue à faire d'Alliance Chrétienne
@@ -1024,7 +1105,7 @@
 </div>
 
 <p>
-    Fait avec ❤️ pour la communauté chrétienne
+    Fait avec <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg> pour la communauté chrétienne
 </p>
 
 
@@ -1042,24 +1123,58 @@
     const isDark =
         localStorage.getItem("darkMode") === "true";
 
-    if (isDark) {
-        document.body.classList.add("dark-mode");
-        darkModeToggle.textContent = "☀️";
+    function setCommunityThemeIcon(isDark) {
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("width", "20");
+        svg.setAttribute("height", "20");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.8");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+
+        if (isDark) {
+            const circle = document.createElementNS(ns, "circle");
+            circle.setAttribute("cx", "12");
+            circle.setAttribute("cy", "12");
+            circle.setAttribute("r", "4");
+            svg.appendChild(circle);
+
+            [
+                "M12 2v2", "M12 20v2", "M4.93 4.93l1.42 1.42",
+                "M17.65 17.65l1.42 1.42", "M2 12h2", "M20 12h2",
+                "M4.93 19.07l1.42-1.42", "M17.65 6.35l1.42-1.42"
+            ].forEach(d => {
+                const line = document.createElementNS(ns, "path");
+                line.setAttribute("d", d);
+                svg.appendChild(line);
+            });
+        } else {
+            const path = document.createElementNS(ns, "path");
+            path.setAttribute("d", "M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z");
+            svg.appendChild(path);
+        }
+
+        darkModeToggle.replaceChildren(svg);
     }
 
+    if (isDark) {
+        document.body.classList.add("dark-mode");
+    }
+
+    setCommunityThemeIcon(isDark);
+
     darkModeToggle.addEventListener("click", function () {
-
-        const active =
-            document.body.classList.toggle("dark-mode");
-
+        const active = document.body.classList.toggle("dark-mode");
         localStorage.setItem("darkMode", active);
-
-        darkModeToggle.textContent =
-            active ? "☀️" : "🌙";
-
+        setCommunityThemeIcon(active);
     });
 
 </script>
 
+<script src="js/ac-animations.js"></script>
 </body>
 </html>

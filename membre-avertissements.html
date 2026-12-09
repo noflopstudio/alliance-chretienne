@@ -11,21 +11,22 @@
 <script src="js/supabase-config.js"></script>
 <script src="js/i18n.js"></script>
 
+<link rel="stylesheet" href="css/alliance-theme.css">
 <style>
     :root {
-        --primary-color: #2563eb;
-        --primary-light: #eff6ff;
+        --primary-color: #001E5B;
+        --primary-light: #EAF0FC;
 
-        --accent-pink: #f43f5e;
-        --accent-pink-light: #fff1f2;
+        --accent-pink: #E9146C;
+        --accent-pink-light: #FDE8F1;
 
-        --dark-color: #1e293b;
-        --text-color: #475569;
-        --muted-color: #94a3b8;
+        --dark-color: #001E5B;
+        --text-color: #26324F;
+        --muted-color: #5B6480;
 
         --white: #ffffff;
-        --bg-color: #fff8f8;
-        --border-color: #e2e8f0;
+        --bg-color: #F7F8FC;
+        --border-color: #E1E6F2;
 
         --success-color: #10b981;
         --warning-color: #f59e0b;
@@ -33,15 +34,15 @@
         --danger-color: #dc2626;
 
         --shadow:
-            0 20px 40px rgba(244, 63, 94, 0.08);
+            0 20px 40px rgba(233, 20, 108, 0.08);
 
         --shadow-sm:
             0 4px 12px rgba(0, 0, 0, 0.04);
 
-        --dark-bg: #0f172a;
-        --dark-card: #1e293b;
-        --dark-border: rgba(148, 163, 184, 0.18);
-        --dark-text: #e2e8f0;
+        --dark-bg: #000C26;
+        --dark-card: #001845;
+        --dark-border: rgba(255, 255, 255, 0.14);
+        --dark-text: #EAF0FC;
     }
 
     * {
@@ -101,8 +102,8 @@
         background:
             linear-gradient(
                 135deg,
-                rgba(244, 63, 94, 0.08),
-                rgba(37, 99, 235, 0.06)
+                rgba(233, 20, 108, 0.08),
+                rgba(0, 30, 91, 0.06)
             );
 
         backdrop-filter: blur(5px);
@@ -154,8 +155,8 @@
         background:
             linear-gradient(
                 135deg,
-                rgba(244, 63, 94, 0.12),
-                rgba(37, 99, 235, 0.10)
+                rgba(233, 20, 108, 0.12),
+                rgba(0, 30, 91, 0.10)
             );
     }
 
@@ -206,7 +207,7 @@
 
     body.dark-mode header {
         background:
-            rgba(15, 23, 42, 0.94);
+            rgba(21, 10, 46, 0.94);
 
         border-bottom-color:
             var(--dark-border);
@@ -266,7 +267,7 @@
         border: none;
         border-radius: 50%;
 
-        background: #f1f5f9;
+        background: #EAF0FC;
 
         cursor: pointer;
 
@@ -281,7 +282,7 @@
 
     body.dark-mode .dark-mode-toggle {
         background:
-            rgba(148, 163, 184, 0.15);
+            rgba(255, 255, 255, 0.15);
     }
 
     .dark-mode-toggle:hover {
@@ -308,7 +309,7 @@
             var(--accent-pink-light);
 
         border:
-            1px solid rgba(244, 63, 94, 0.12);
+            1px solid rgba(233, 20, 108, 0.12);
 
         transition: all 0.3s ease;
     }
@@ -323,7 +324,7 @@
 
         box-shadow:
             0 6px 18px
-            rgba(244, 63, 94, 0.25);
+            rgba(233, 20, 108, 0.25);
     }
 
     .warnings-page {
@@ -335,16 +336,36 @@
     }
 
     .page-intro {
+        position: relative;
         margin-bottom: 2rem;
-
-        animation:
-            fadeUp 0.7s ease-out;
+        padding: 2.1rem 2.2rem;
+        border-radius: 1.6rem;
+        overflow: hidden;
+        background: linear-gradient(135deg, #E9146C 0%, #C20F5A 55%, #001E5B 100%);
+        box-shadow: 0 25px 55px rgba(0, 30, 91, .30);
+        animation: fadeUp 0.7s ease-out;
     }
 
-    .page-intro h2 {
-        color: var(--dark-color);
+    .page-intro::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 12% 15%, rgba(233, 20, 108, .22), transparent 42%),
+            radial-gradient(circle at 92% 90%, rgba(233, 20, 108, .14), transparent 40%);
+        pointer-events: none;
+    }
 
-        font-size: 2.3rem;
+    .page-intro h2,
+    .page-intro p { position: relative; z-index: 1; }
+
+    .page-intro h2 {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        color: #fff;
+
+        font-size: 2.1rem;
 
         font-weight: 800;
 
@@ -358,20 +379,40 @@
     }
 
     .page-intro h2 span {
-        background:
-            linear-gradient(
-                135deg,
-                var(--accent-pink),
-                #ec4899
-            );
-
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+        color: #fff;
     }
 
+    .page-title-ring {
+        position: relative;
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: conic-gradient(from 0deg, var(--accent-pink), #FF5FA0, var(--accent-pink));
+        animation: warnRingSpin 9s linear infinite;
+    }
+
+    .page-title-ring::after {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #001845, var(--primary-color));
+    }
+
+    .page-title-ring .page-title-icon {
+        position: relative;
+        z-index: 1;
+        color: var(--accent-pink);
+    }
+
+    @keyframes warnRingSpin { to { transform: rotate(360deg); } }
+
     .page-intro p {
-        color: var(--text-color);
+        color: rgba(255,255,255,0.75);
 
         font-size: 1rem;
 
@@ -381,7 +422,7 @@
     }
 
     body.dark-mode .page-intro p {
-        color: #cbd5e1;
+        color: rgba(255,255,255,0.72);
     }
 
     .warning-stats {
@@ -422,19 +463,32 @@
 
     body.dark-mode .stat-card {
         background:
-            rgba(30, 41, 59, 0.75);
+            rgba(0, 24, 69, 0.75);
 
         border-color:
             var(--dark-border);
     }
 
     .stat-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-6px);
 
         box-shadow:
-            0 12px 28px
-            rgba(244, 63, 94, 0.12);
+            0 16px 32px
+            rgba(233, 20, 108, 0.16);
     }
+
+    .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-pink), var(--primary-color));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .35s ease;
+    }
+
+    .stat-card:hover::before { transform: scaleX(1); }
 
     .stat-card::after {
         content: "";
@@ -450,7 +504,7 @@
         border-radius: 50%;
 
         background:
-            rgba(244, 63, 94, 0.06);
+            rgba(233, 20, 108, 0.06);
     }
 
     .stat-icon {
@@ -524,7 +578,7 @@
 
         border:
             1px solid
-            rgba(244, 63, 94, 0.14);
+            rgba(233, 20, 108, 0.14);
 
         border-radius:
             1rem;
@@ -537,12 +591,12 @@
         background:
             linear-gradient(
                 135deg,
-                rgba(244, 63, 94, 0.10),
-                rgba(37, 99, 235, 0.10)
+                rgba(233, 20, 108, 0.10),
+                rgba(0, 30, 91, 0.10)
             );
 
         border-color:
-            rgba(244, 63, 94, 0.2);
+            rgba(233, 20, 108, 0.2);
     }
 
     .moderation-icon {
@@ -561,7 +615,7 @@
             linear-gradient(
                 135deg,
                 var(--accent-pink),
-                #ec4899
+                #E9146C
             );
 
         color: white;
@@ -570,7 +624,7 @@
 
         box-shadow:
             0 6px 15px
-            rgba(244, 63, 94, 0.25);
+            rgba(233, 20, 108, 0.25);
     }
 
     .moderation-info h3 {
@@ -594,7 +648,7 @@
     }
 
     body.dark-mode .moderation-info p {
-        color: #cbd5e1;
+        color: #EAF0FC;
     }
 
     .warnings-card {
@@ -621,7 +675,7 @@
 
     body.dark-mode .warnings-card {
         background:
-            rgba(30, 41, 59, 0.82);
+            rgba(0, 24, 69, 0.82);
 
         border-color:
             var(--dark-border);
@@ -710,7 +764,7 @@
 
     body.dark-mode .warning-card {
         background:
-            rgba(15, 23, 42, 0.45);
+            rgba(21, 10, 46, 0.45);
 
         border-color:
             var(--dark-border);
@@ -725,7 +779,7 @@
             rgba(0, 0, 0, 0.06);
 
         border-color:
-            rgba(244, 63, 94, 0.25);
+            rgba(233, 20, 108, 0.25);
     }
 
     .warning-card::before {
@@ -743,7 +797,7 @@
             linear-gradient(
                 180deg,
                 var(--accent-pink),
-                #ec4899
+                #E9146C
             );
     }
 
@@ -887,11 +941,11 @@
 
     .warning-message {
         background:
-            #f8fafc;
+            #F7F8FC;
 
         border:
             1px solid
-            #f1f5f9;
+            #EAF0FC;
 
         border-radius:
             0.75rem;
@@ -917,13 +971,13 @@
 
     body.dark-mode .warning-message {
         background:
-            rgba(148, 163, 184, 0.06);
+            rgba(255, 255, 255, 0.06);
 
         border-color:
-            rgba(148, 163, 184, 0.1);
+            rgba(255, 255, 255, 0.1);
 
         color:
-            #cbd5e1;
+            #EAF0FC;
     }
 
     .warning-status {
@@ -1042,7 +1096,7 @@
 
         border:
             3px solid
-            rgba(244, 63, 94, 0.15);
+            rgba(233, 20, 108, 0.15);
 
         border-top-color:
             var(--accent-pink);
@@ -1111,7 +1165,7 @@
 
     body.dark-mode footer {
         background:
-            rgba(15, 23, 42, 0.8);
+            rgba(21, 10, 46, 0.8);
 
         border-top-color:
             var(--dark-border);
@@ -1232,7 +1286,7 @@
 }
 
 .profile-back-button:hover {
-    background: #f1f5f9;
+    background: #EAF0FC;
     transform: translateX(-2px);
 }
 
@@ -1387,8 +1441,69 @@
     height: 0.9rem;
 }
 
+/* ALLIANCE-WARNINGS-OFFICIAL-THEME */
 </style>
 
+
+
+<!-- BOUTON RETOUR UNIFORME — MODÈLE CERTIFICATION -->
+<style id="uniform-profile-back-button">
+.profile-back-button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    margin-right: 8px !important;
+    border: none !important;
+    border-radius: 50% !important;
+    color: var(--dark-color, #001E5B) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    font-size: 2rem !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    transform: none !important;
+    transition: background .2s ease, transform .2s ease !important;
+}
+
+.profile-back-button:hover {
+    background: #f5f0fa !important;
+    transform: translateX(-2px) !important;
+}
+
+.profile-back-button:active {
+    transform: scale(.92) !important;
+}
+
+body.dark-mode .profile-back-button {
+    color: var(--white, #ffffff) !important;
+}
+
+body.dark-mode .profile-back-button:hover {
+    background: rgba(255, 255, 255, .08) !important;
+}
+
+@media (max-width: 480px) {
+    .profile-back-button {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        font-size: 24px !important;
+        transform: none !important;
+    }
+
+    .profile-back-button:hover {
+        transform: translateX(-2px) !important;
+    }
+
+    .profile-back-button:active {
+        transform: scale(.92) !important;
+    }
+}
+</style>
 
 </head>
 
@@ -1405,15 +1520,13 @@
 </div>
 
 <header class="simple-header">
-    <a href="javascript:history.back()" class="profile-back-button" aria-label="Retour">
-        ‹
-    </a>
+    <a href="javascript:history.back()" class="profile-back-button" aria-label="Retour">‹</a>
 </header>
 <main class="warnings-page">
 
     <section class="page-intro">
 <h2>
-    <svg class="page-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+    <span class="page-title-ring"><svg class="page-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
     <span data-i18n="warnings.title">
         Mes avertissements
     </span>
@@ -1429,7 +1542,7 @@
 
  <section class="warning-stats">
 
-    <div class="stat-card">
+    <div class="stat-card" data-ac-animate>
         <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
 
         <div class="stat-label" data-i18n="warnings.stats.total">
@@ -1439,7 +1552,7 @@
         <div class="stat-value" id="totalWarnings">—</div>
     </div>
 
-    <div class="stat-card">
+    <div class="stat-card" data-ac-animate>
         <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
 
         <div class="stat-label" data-i18n="warnings.stats.current_level">
@@ -1449,7 +1562,7 @@
         <div class="stat-value" id="currentLevel">—</div>
     </div>
 
-    <div class="stat-card">
+    <div class="stat-card" data-ac-animate>
         <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18V5a1 1 0 0 1 1-1h4a4 4 0 0 1 4 4 4 4 0 0 1 4-4h4a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-4a4 4 0 0 0-4 2 4 4 0 0 0-4-2H4a1 1 0 0 1-1-1Z"/></svg></div>
 
         <div class="stat-label" data-i18n="warnings.stats.status">
@@ -1482,7 +1595,7 @@
 </div>
 
   
-   <section class="warnings-card">
+   <section class="warnings-card" data-ac-animate>
 
     <div class="warnings-card-header">
 
@@ -1765,7 +1878,7 @@ async function chargerAvertissements() {
 
                     return `
 
-                        <article class="warning-card">
+                        <article class="warning-card" data-ac-animate>
 
                             <div class="warning-header">
 
@@ -1975,5 +2088,6 @@ window.addEventListener(
 
 </script>
 
+<script src="js/ac-animations.js"></script>
 </body>
 </html>

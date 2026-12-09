@@ -11,2044 +11,826 @@
     <title data-i18n="settings.page_title">Paramètres - Alliance Chrétienne</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/alliance-theme.css">
 
     <script src="js/i18n.js"></script>
 
     <style>
 
-        /* =========================================================
-           ALLIANCE CHRÉTIENNE — PARAMÈTRES
-           ========================================================= */
-
-        .settings-page {
-
-            min-height: calc(100vh - 150px);
-
-            padding: 2.5rem 0;
-
-            background:
-
-                radial-gradient(
-
-                    circle at 10% 10%,
-
-                    rgba(244, 63, 94, .05),
-
-                    transparent 30%
-
-                ),
-
-                radial-gradient(
-
-                    circle at 90% 20%,
-
-                    rgba(37, 99, 235, .05),
-
-                    transparent 30%
-
-                );
-
-        }
-
-        .settings-header {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 1rem;
-
-            margin-bottom: 1.5rem;
-
-            padding: 1.5rem;
-
-            background: rgba(255,255,255,.95);
-
-            border: 1px solid #e2e8f0;
-
-            border-radius: 22px;
-
-            box-shadow: 0 10px 30px rgba(15,23,42,.07);
-
-            animation: settingsFade .5s ease-out;
-
-        }
-
-        .settings-header-icon {
-
-            width: 58px;
-
-            height: 58px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            flex-shrink: 0;
-
-            border-radius: 17px;
-
-            font-size: 1.6rem;
-
-            color: white;
-
-            background: linear-gradient(
-
-                135deg,
-
-                #f43f5e,
-
-                #7c3aed
-
-            );
-
-            box-shadow: 0 8px 20px rgba(244,63,94,.20);
-
-        }
-
-        .settings-header h1 {
-
-            margin: 0 0 .3rem;
-
-            font-size: 1.8rem;
-
-            font-weight: 850;
-
-            background: linear-gradient(
-
-                135deg,
-
-                #172033,
-
-                #f43f5e
-
-            );
-
-            -webkit-background-clip: text;
-
-            background-clip: text;
-
-            color: transparent;
-
-        }
-
-        .settings-header p {
-
-            margin: 0;
-
-            color: #64748b;
-
-            font-size: .9rem;
-
-        }
-
-        .settings-card {
-
-            margin-bottom: 1.25rem;
-
-            padding: 1.5rem;
-
-            background: rgba(255,255,255,.96);
-
-            border: 1px solid #e5e7eb;
-
-            border-radius: 22px;
-
-            box-shadow: 0 10px 30px rgba(15,23,42,.07);
-
-            transition:
-
-                transform .25s ease,
-
-                box-shadow .25s ease;
-
-        }
-
-        .settings-card:hover {
-
-            box-shadow: 0 18px 45px rgba(244,63,94,.10);
-
-        }
-
-        .settings-card-header {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: .9rem;
-
-            padding-bottom: 1.1rem;
-
-            margin-bottom: .5rem;
-
-            border-bottom: 1px solid #eef2f7;
-
-        }
-
-        .settings-card-icon {
-
-            width: 44px;
-
-            height: 44px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            border-radius: 13px;
-
-            background: #fff1f2;
-
-            font-size: 1.25rem;
-
-        }
-
-        .settings-card-header h2 {
-
-            margin: 0 0 .25rem;
-
-            color: #172033;
-
-            font-size: 1.05rem;
-
-            font-weight: 850;
-
-        }
-
-        .settings-card-header p {
-
-            margin: 0;
-
-            color: #94a3b8;
-
-            font-size: .82rem;
-
-        }
-
-        .settings-option {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 1rem;
-
-            padding: 1rem;
-
-            border-bottom: 1px solid #eef2f7;
-
-            transition:
-
-                background .2s ease,
-
-                transform .2s ease;
-
-        }
-
-        .settings-option:last-child {
-
-            border-bottom: none;
-
-        }
-
-        .settings-option:hover {
-
-            background: #fff8f8;
-
-            transform: translateX(3px);
-
-        }
-
-        .settings-option-icon {
-
-            width: 42px;
-
-            height: 42px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            flex-shrink: 0;
-
-            border-radius: 12px;
-
-            background: #f8fafc;
-
-            font-size: 1.15rem;
-
-        }
-
-        .settings-option-content {
-
-            flex: 1;
-
-        }
-
-        .settings-option-content h3 {
-
-            margin: 0 0 .25rem;
-
-            color: #172033;
-
-            font-size: .92rem;
-
-            font-weight: 800;
-
-        }
-
-        .settings-option-content p {
-
-            margin: 0;
-
-            color: #64748b;
-
-            font-size: .82rem;
-
-            line-height: 1.5;
-
-        }
-
-        .settings-status {
-
-            padding: .35rem .7rem;
-
-            border-radius: 999px;
-
-            background: #eff6ff;
-
-            color: #2563eb;
-
-            font-size: .7rem;
-
-            font-weight: 800;
-
-            white-space: nowrap;
-
-        }
-
-        .settings-info {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 1rem;
-
-            padding: 1rem;
-
-            border-bottom: 1px solid #eef2f7;
-
-        }
-
-        .settings-info:last-child {
-
-            border-bottom: none;
-
-        }
-
-        .settings-info > span {
-
-            width: 42px;
-
-            height: 42px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            border-radius: 12px;
-
-            background: #f8fafc;
-
-            font-size: 1.1rem;
-
-        }
-
-        .settings-info strong {
-
-            display: block;
-
-            margin-bottom: .2rem;
-
-            color: #172033;
-
-            font-size: .88rem;
-
-        }
-
-        .settings-info p {
-
-            margin: 0;
-
-            color: #94a3b8;
-
-            font-size: .8rem;
-
-        }
-
-        .online-status {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: .4rem;
-
-            color: #059669 !important;
-
-            font-weight: 700;
-
-        }
-
-        .online-status span {
-
-            width: 8px;
-
-            height: 8px;
-
-            border-radius: 50%;
-
-            background: #10b981;
-
-            box-shadow: 0 0 0 4px rgba(16,185,129,.10);
-
-        }
-
-        @keyframes settingsFade {
-
-            from {
-
-                opacity: 0;
-
-                transform: translateY(-10px);
-
-            }
-
-            to {
-
-                opacity: 1;
-
-                transform: translateY(0);
-
-            }
-
-        }
-
-        @media (max-width: 600px) {
-
-            .settings-page {
-
-                padding: 1.25rem 0;
-
-            }
-
-            .settings-header {
-
-                padding: 1.2rem;
-
-                border-radius: 18px;
-
-            }
-
-            .settings-header-icon {
-
-                width: 48px;
-
-                height: 48px;
-
-                font-size: 1.3rem;
-
-            }
-
-            .settings-header h1 {
-
-                font-size: 1.45rem;
-
-            }
-
-            .settings-card {
-
-                padding: 1rem;
-
-                border-radius: 18px;
-
-            }
-
-            .settings-option {
-
-                align-items: flex-start;
-
-            }
-
-            .settings-status {
-
-                font-size: .65rem;
-
-            }
-
-        }
-
-        /* MODE SOMBRE */
-
-        body.dark-mode .settings-page {
-
-            background:
-
-                radial-gradient(
-
-                    circle at 10% 10%,
-
-                    rgba(244,63,94,.10),
-
-                    transparent 30%
-
-                ),
-
-                #0f172a;
-
-        }
-
-        body.dark-mode .settings-header,
-
-        body.dark-mode .settings-card {
-
-            background: #1e293b;
-
-            border-color: rgba(148,163,184,.15);
-
-        }
-
-        body.dark-mode .settings-header h1 {
-
-            background: linear-gradient(
-
-                135deg,
-
-                #f8fafc,
-
-                #fb7185
-
-            );
-
-            -webkit-background-clip: text;
-
-            background-clip: text;
-
-        }
-
-        body.dark-mode .settings-header p,
-
-        body.dark-mode .settings-card-header p,
-
-        body.dark-mode .settings-option-content p,
-
-        body.dark-mode .settings-info p {
-
-            color: #94a3b8;
-
-        }
-
-        body.dark-mode .settings-card-header h2,
-
-        body.dark-mode .settings-option-content h3,
-
-        body.dark-mode .settings-info strong {
-
-            color: #f8fafc;
-
-        }
-
-        body.dark-mode .settings-card-header,
-
-        body.dark-mode .settings-option,
-
-        body.dark-mode .settings-info {
-
-            border-color: rgba(148,163,184,.12);
-
-        }
-
-        body.dark-mode .settings-option:hover {
-
-            background: #253247;
-
-        }
-
-        body.dark-mode .settings-option-icon,
-
-        body.dark-mode .settings-info > span {
-
-            background: rgba(148,163,184,.10);
-
-        }
-
-        body.dark-mode .settings-status {
-
-            background: rgba(37,99,235,.15);
-
-            color: #93c5fd;
-
-        }
-
-        .register-logo img {
-
-            width: 50px;
-
-            height: auto;
-
-            display: block;
-
-        }
-
-        .profile-back-button {
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            width: 42px;
-
-            height: 42px;
-
-            margin-right: 8px;
-
-            border-radius: 50%;
-
-            color: var(--dark);
-
-            background: transparent;
-
-            text-decoration: none;
-
-            font-size: 2rem;
-
-            font-weight: 400;
-
-            line-height: 1;
-
-            transition: background .2s ease, transform .2s ease;
-
-        }
-
-        .profile-back-button:hover {
-
-            background: #f1f5f9;
-
-            transform: translateX(-2px);
-
-        }
-
-        .profile-back-button:active {
-
-            transform: scale(.92);
-
-        }
-
-
-/* 📱 SEARCH — largeur maximale sur téléphone */
-@media (max-width: 600px) {
-
-  .main-content {
-    width: 100% !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+:root {
+    --primary-color: #001E5B;
+    --primary-light: #EEF3FF;
+    --accent-pink: #E9146C;
+    --accent-pink-light: #FCEAF2;
+    --dark-color: #102D5C;
+    --text-color: #475569;
+    --muted-color: #64748B;
+    --white: #ffffff;
+    --border-color: #DCE5F5;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --light-color: #F7F9FF;
+
+    --shadow: 0 20px 40px rgba(233, 20, 108, 0.08);
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+    --shadow-hover: 0 20px 45px rgba(233, 20, 108, 0.16);
 }
 
-    .main-content > .container {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-    }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-    .ads-section,
-    .discover-section,
-    .search-header,
-    #profilesContainer,
-    #loadingContainer,
-    #noResultsContainer {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-    }
-
-    .discover-section {
-        padding-left: 8px !important;
-        padding-right: 8px !important;
-    }
-
-    .search-header {
-        padding-left: 10px !important;
-        padding-right: 10px !important;
-    }
-
-    .profile-grid {
-        width: 100% !important;
-        max-width: 100% !important;
-        grid-template-columns: 1fr !important;
-    }
-
-    .profile-card {
-        width: 100% !important;
-        max-width: 100% !important;
-    }
-}
-
-/* 📱 PROFIL — LARGEUR MAXIMALE SUR MOBILE */
-@media (max-width: 480px) {
-
-    .container,
-    .profile-container,
-    .profile-header,
-    .profile-tabs,
-    .tab-content,
-    .profile-section,
-    .edit-form,
-    #certificationSection {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        box-sizing: border-box;
-    }
-
-    .profile-header,
-    .profile-section,
-    .edit-form {
-        border-radius: 0 !important;
-    }
-}
-
-
-
-/* =========================================================
-   PLEIN ÉCRAN MOBILE (100% LARGEUR)
-   ========================================================= */
-
-@media (max-width: 600px) {
-    /* Supprime les marges de l'élément html et body */
-    html, body {
-        width: 100% !important;
-        overflow-x: hidden !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-   /* PLEINE LARGEUR ABSOLUE SUR TOUS LES ÉCRANS */
-.container,
-.settings-page,
-.profile-container,
-.warnings-page,
-.certification-container,
-.report-grid {
-    max-width: 100vw !important;
-    width: 100vw !important;
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
-}
-
-    /* Cartes et sections étirées bord à bord avec un léger arrondi */
-    .settings-card,
-    .certification-card,
-    .settings-header {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        box-sizing: border-box !important;
-        border-radius: 12px !important;
-    }
-}
-/* =========================================================
-   FORCER PLEINE LARGEUR SUR TOUS LES ÉCRANS
-========================================================= */
-
-* {
-    box-sizing: border-box;
-}
-
-html, body {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
-}
+html { scroll-behavior: smooth; width: 100%; overflow-x: hidden; }
 
 body {
+    width: 100%;
     min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 8% 0%, rgba(233, 20, 108, 0.08), transparent 32%),
+        radial-gradient(circle at 92% 18%, rgba(0, 30, 91, 0.07), transparent 34%),
+        #F7F9FF;
+    color: var(--text-color);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .3s ease, color .3s ease;
 }
 
-/* Containers principaux en pleine largeur */
-.container,
-.main-content,
-.settings-page,
-.profile-container,
-.warnings-page,
-.certification-container,
-.report-grid {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
+body.dark-mode {
+    background:
+        radial-gradient(circle at 10% 10%, rgba(233, 20, 108,0.12), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(0, 30, 91,0.10), transparent 30%),
+        #00123D;
+    color: #DCE5F5;
 }
 
-/* Header en pleine largeur */
-header,
-.navbar {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
+.container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 16px; }
+
+/* ===== FOND DECORATIF ===== */
+
+.animated-bg { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: -1; }
+
+.floating-shape {
+    position: absolute;
+    bottom: -160px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(233, 20, 108, 0.10), rgba(0, 30, 91, 0.08));
+    backdrop-filter: blur(5px);
+    animation: paramFloatUp 18s infinite linear;
 }
 
-/* Cartes et sections en pleine largeur */
-.settings-card,
-.settings-header,
-.profile-card,
-.warning-card,
-.certification-card,
-.form-card {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+.floating-shape:nth-child(1) { width: 70px; height: 70px; left: 6%; animation-duration: 14s; }
+.floating-shape:nth-child(2) { width: 120px; height: 120px; left: 24%; animation-duration: 20s; animation-delay: 2s; }
+.floating-shape:nth-child(3) { width: 48px; height: 48px; left: 48%; animation-duration: 12s; animation-delay: 4s; }
+.floating-shape:nth-child(4) { width: 95px; height: 95px; left: 70%; animation-duration: 22s; animation-delay: 1s; }
+.floating-shape:nth-child(5) { width: 55px; height: 55px; left: 88%; animation-duration: 16s; animation-delay: 3s; }
+
+@keyframes paramFloatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-115vh) rotate(260deg); opacity: 0; }
 }
 
-/* =========================================================
-   MOBILE : ZÉRO PADDING SUR LES CÔTÉS
-========================================================= */
+/* ===== HEADER ===== */
 
-@media (max-width: 768px) {
-    
-    body {
-        padding: 0 !important;
-    }
+header { position: sticky; top: 0; z-index: 100; }
 
-    .container,
-    .main-content,
-    .settings-page,
-    .profile-container,
-    .warnings-page,
-    .certification-container,
-    .report-grid,
-    .navbar {
-        padding-left: 0.5rem !important;
-        padding-right: 0.5rem !important;
-    }
+.simple-header { background: transparent !important; border: none !important; box-shadow: none !important; backdrop-filter: none !important; }
 
-    .settings-card,
-    .settings-header,
-    .profile-card,
-    .warning-card,
-    .certification-card,
-    .form-card {
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        border-radius: 16px !important;
-    }
-}
+.simple-header .container { display: flex; align-items: center; gap: 0.75rem; min-height: 72px; }
 
-@media (max-width: 480px) {
-    
-    .container,
-    .main-content,
-    .settings-page,
-    .profile-container,
-    .warnings-page,
-    .certification-container,
-    .report-grid,
-    .navbar {
-        padding-left: 0.25rem !important;
-        padding-right: 0.25rem !important;
-    }
-
-    .settings-card,
-    .settings-header,
-    .profile-card,
-    .warning-card,
-    .certification-card,
-    .form-card {
-        border-radius: 12px !important;
-    }
-}
-
-/* =========================================================
-   GRILLES EN PLEINE LARGEUR
-========================================================= */
-
-@media (max-width: 900px) {
-    
-    .report-grid,
-    .profile-grid {
-        grid-template-columns: 1fr !important;
-        gap: 1rem !important;
-    }
-}
-
-@media (max-width: 600px) {
-    
-    .profile-grid {
-        grid-template-columns: 1fr !important;
-        padding: 0 !important;
-    }
-
-    .profile-card {
-        width: 100% !important;
-    }
-}
-
-/* =========================================================
-   SUPPRIMER LES CONTRAINTES DE LARGEUR MAXIMALE
-========================================================= */
-
-@media (min-width: 1201px) {
-    
-    /* Sur grand écran, garder une largeur raisonnable */
-    .container,
-    .settings-page,
-    .profile-container,
-    .warnings-page,
-    .certification-container {
-        max-width: 1400px !important;
-        margin: 0 auto !important;
-    }
-}
-
-@media (max-width: 480px) {
-
-    header {
-        height: 52px !important;
-        min-height: 52px !important;
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    .navbar {
-        height: 52px !important;
-        min-height: 52px !important;
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    .navbar .container {
-        height: 52px !important;
-        min-height: 52px !important;
-        padding: 0 0.75rem !important;
-        border: none !important;
-    }
-
-    .register-logo img {
-        width: 38px !important;
-    }
-
-    .profile-back-button {
-        width: 32px !important;
-        height: 32px !important;
-        font-size: 24px !important;
-    }
-}
-
-
-@media (max-width: 480px) {
-    .profile-back-button,
-    .logo {
-        transform: translateY(-16px);
-    }
-}
-
-
-/* =========================================================
-   HEADER MOBILE — MÊME RÉGLAGE QUE MESSAGES
-   ========================================================= */
-
-@media (max-width: 480px) {
-
-    header {
-        height: 52px !important;
-        min-height: 52px !important;
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    .navbar {
-        height: 52px !important;
-        min-height: 52px !important;
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    .navbar .container {
-        height: 52px !important;
-        min-height: 52px !important;
-        padding: 0 0.75rem !important;
-        border: none !important;
-    }
-
-    .register-logo img {
-        width: 38px !important;
-    }
-
-    .profile-back-button {
-        width: 32px !important;
-        height: 32px !important;
-        font-size: 24px !important;
-    }
-}
-
-
-@media (max-width: 480px) {
-    .profile-back-button,
-    .logo {
-        transform: translateY(-1px);
-    }
-}
-
-/* Bouton retour — descendre légèrement */
 .profile-back-button {
-    transform: translateY(20px) !important;
-}
-
-.simple-header {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-}
-
-
-        /* =========================================================
-           SUPPRESSION DU COMPTE — ALLIANCE CHRÉTIENNE
-           ========================================================= */
-
-        .account-deletion-card {
-            border: 1px solid #fecaca;
-            background: linear-gradient(145deg, #ffffff 0%, #fffafa 100%);
-            overflow: hidden;
-        }
-
-        .account-deletion-header {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            padding-bottom: 1.15rem;
-            border-bottom: 1px solid #f1e5e5;
-        }
-
-        .account-deletion-icon {
-            width: 48px;
-            height: 48px;
-            flex: 0 0 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 15px;
-            color: #b91c1c;
-            background: #fee2e2;
-        }
-
-        .account-deletion-icon svg {
-            width: 24px;
-            height: 24px;
-        }
-
-        .account-deletion-heading {
-            flex: 1;
-            min-width: 180px;
-        }
-
-        .account-deletion-heading h2 {
-            margin: 0 0 .3rem;
-            color: #172033;
-            font-size: 1.08rem;
-            font-weight: 800;
-        }
-
-        .account-deletion-heading p {
-            margin: 0;
-            color: #64748b;
-            font-size: .85rem;
-        }
-
-        .account-deletion-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: .45rem;
-            padding: .42rem .7rem;
-            border: 1px solid #fecaca;
-            border-radius: 999px;
-            background: #fff1f2;
-            color: #b91c1c;
-            font-size: .75rem;
-            font-weight: 750;
-            white-space: nowrap;
-        }
-
-        .account-deletion-badge span {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #dc2626;
-        }
-
-        .account-deletion-description {
-            margin: 1.2rem 0;
-            color: #475569;
-            font-size: .94rem;
-            line-height: 1.75;
-        }
-
-        .account-deletion-information {
-            padding: 1rem 1.1rem;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            background: #f8fafc;
-        }
-
-        .account-deletion-information-title {
-            display: flex;
-            align-items: center;
-            gap: .55rem;
-            margin-bottom: .55rem;
-            color: #334155;
-            font-size: .9rem;
-        }
-
-        .account-deletion-information-title svg {
-            width: 19px;
-            height: 19px;
-            flex: 0 0 19px;
-            color: #64748b;
-        }
-
-        .account-deletion-information p {
-            margin: 0;
-            color: #64748b;
-            font-size: .86rem;
-            line-height: 1.7;
-        }
-
-        .account-deletion-warning {
-            display: flex;
-            align-items: center;
-            gap: .6rem;
-            margin: 1rem 0 1.15rem;
-            color: #b91c1c;
-            font-size: .88rem;
-            font-weight: 700;
-        }
-
-        .account-deletion-warning svg {
-            width: 19px;
-            height: 19px;
-            flex: 0 0 19px;
-        }
-
-        .account-deletion-button {
-            width: 100%;
-            min-height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: .65rem;
-            padding: .85rem 1.2rem;
-            border: 1px solid #b91c1c;
-            border-radius: 12px;
-            background: #b91c1c;
-            color: #ffffff;
-            font: inherit;
-            font-size: .9rem;
-            font-weight: 750;
-            cursor: pointer;
-            transition: background .2s ease, box-shadow .2s ease,
-                        transform .2s ease, opacity .2s ease;
-        }
-
-        .account-deletion-button svg {
-            width: 18px;
-            height: 18px;
-            flex: 0 0 18px;
-        }
-
-        .account-deletion-button:hover:not(:disabled) {
-            background: #991b1b;
-            box-shadow: 0 7px 18px rgba(185, 28, 28, .2);
-            transform: translateY(-1px);
-        }
-
-        .account-deletion-button:focus-visible {
-            outline: 3px solid rgba(220, 38, 38, .25);
-            outline-offset: 3px;
-        }
-
-        .account-deletion-button:disabled {
-            cursor: not-allowed;
-            opacity: .6;
-        }
-
-        .account-deletion-message {
-            margin: .85rem 0 0;
-            color: #64748b;
-            font-size: .85rem;
-            line-height: 1.6;
-        }
-
-        body.dark-mode .account-deletion-card {
-            border-color: rgba(248, 113, 113, .3);
-            background: linear-gradient(145deg, #1e293b, #241f2b);
-        }
-
-        body.dark-mode .account-deletion-header {
-            border-color: rgba(248, 113, 113, .16);
-        }
-
-        body.dark-mode .account-deletion-heading h2 {
-            color: #f8fafc;
-        }
-
-        body.dark-mode .account-deletion-heading p,
-        body.dark-mode .account-deletion-description {
-            color: #cbd5e1;
-        }
-
-        body.dark-mode .account-deletion-information {
-            border-color: rgba(148, 163, 184, .2);
-            background: #253247;
-        }
-
-        body.dark-mode .account-deletion-information-title {
-            color: #e2e8f0;
-        }
-
-        body.dark-mode .account-deletion-information p {
-            color: #cbd5e1;
-        }
-
-        body.dark-mode .account-deletion-message {
-            color: #cbd5e1;
-        }
-
-        @media (max-width: 600px) {
-            .account-deletion-card {
-                padding: 1rem;
-            }
-
-            .account-deletion-header {
-                gap: .75rem;
-            }
-
-            .account-deletion-badge {
-                margin-left: 3.7rem;
-            }
-
-            .account-deletion-description {
-                font-size: .9rem;
-            }
-
-            .account-deletion-button {
-                padding: .8rem;
-                font-size: .84rem;
-            }
-        }
-
-
-/* ALLIANCE SETTINGS PREMIUM V2 */
-
-/* Fond et présentation générale */
-.settings-page {
-    padding-top: 28px;
-    padding-bottom: 50px;
-}
-
-.settings-page > .container {
-    max-width: 1000px;
-}
-
-.settings-header {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    margin-bottom: 28px;
-    padding: 26px;
-    border: 1px solid #f3dce3;
-    border-radius: 22px;
-    background: linear-gradient(135deg, #ffffff, #fff5f7);
-    box-shadow: 0 8px 28px rgba(136, 19, 55, .06);
-}
-
-.settings-header h1 {
-    margin: 0 0 7px;
-    color: #881337;
-    font-size: 28px;
-    font-weight: 850;
-    letter-spacing: -.6px;
-}
-
-.settings-header p {
-    margin: 0;
-    color: #64748b;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-/* Toutes les icônes : fond transparent */
-.settings-header-icon,
-.settings-card-icon,
-.settings-option-icon,
-.settings-info > span,
-.account-deletion-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: auto !important;
-    height: auto !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    padding: 0 !important;
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    color: #be123c !important;
-    font-size: 23px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--dark-color);
+    background: rgba(255,255,255,0.85);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
 }
 
-/* Cartes principales */
-.settings-card {
-    margin-bottom: 22px;
-    padding: 24px;
-    border: 1px solid #f1dce3;
-    border-radius: 20px;
-    background: linear-gradient(145deg, #ffffff, #fffafb);
-    box-shadow: 0 7px 25px rgba(136, 19, 55, .055);
-    transition: box-shadow .25s ease, border-color .25s ease;
-}
+.profile-back-button:hover { background: #fff; transform: translateX(-3px); box-shadow: var(--shadow-hover); }
+.profile-back-button:active { transform: scale(.92); }
 
-.settings-card:hover {
-    border-color: #ecc4d1;
-    box-shadow: 0 10px 30px rgba(136, 19, 55, .085);
-}
+body.dark-mode .profile-back-button { background: rgba(0,30,91,0.85); border-color: rgba(130,120,143,0.2); color: #DCE5F5; }
 
-.settings-card-header {
+.header-crumb {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 18px;
-    padding-bottom: 17px;
-    border-bottom: 1px solid #f5e5ea;
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem 0.45rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.85);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    color: var(--dark-color);
+    font-weight: 700;
+    font-size: 0.85rem;
 }
 
-.settings-card-header h2 {
-    margin: 0 0 5px;
-    color: #881337;
-    font-size: 18px;
-    font-weight: 850;
-}
+body.dark-mode .header-crumb { background: rgba(0,30,91,0.85); border-color: rgba(130,120,143,0.2); color: #DCE5F5; }
 
-.settings-card-header p {
-    margin: 0;
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.6;
-}
+main { min-height: calc(100vh - 145px); }
 
-/* Options */
-.settings-option {
+.settings-page { padding: 1rem 0 3rem; }
+
+/* ===== HERO ===== */
+
+.settings-header {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 15px;
-    padding: 17px 10px;
-    border-bottom: 1px solid #f5e9ed;
-    transition: background .2s ease;
+    gap: 1.5rem;
+    margin: 0.5rem 0 1.6rem;
+    padding: 1.9rem 2rem;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    background: linear-gradient(120deg, #001E5B 0%, #123B83 48%, #E9146C 100%);
+    box-shadow: 0 18px 40px rgba(0, 30, 91, 0.20);
+    color: #fff;
 }
 
-.settings-option:last-child {
-    border-bottom: none;
+.settings-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(233, 20, 108, 0.22), transparent 42%),
+        radial-gradient(circle at 90% 85%, rgba(233, 20, 108, 0.14), transparent 40%);
+    pointer-events: none;
 }
 
-.settings-option:hover {
-    border-radius: 13px;
-    background: #fff5f7;
+.settings-header-icon {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--accent-pink), #FF8AB8, var(--accent-pink));
+    animation: paramRingSpin 9s linear infinite;
 }
 
-.settings-option-icon {
-    flex: 0 0 30px;
-    font-size: 21px;
+.settings-header-icon::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #102D72, var(--primary-color));
 }
 
-.settings-option-content {
-    flex: 1;
-    min-width: 0;
+.settings-header-icon svg {
+    position: relative;
+    z-index: 1;
+    width: 32px;
+    height: 32px;
+    fill: none;
+    stroke: var(--accent-pink);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.settings-option-content h3 {
-    margin: 0 0 5px;
-    color: #334155;
-    font-size: 14px;
-    font-weight: 800;
-}
+@keyframes paramRingSpin { to { transform: rotate(360deg); } }
 
-.settings-option-content p {
-    margin: 0;
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.65;
-}
+.settings-header h1 { position: relative; z-index: 1; font-size: 1.8rem; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 0.3rem; }
 
-/* Badges Bientôt conservés */
-.settings-status {
+.settings-header p { position: relative; z-index: 1; color: rgba(255,255,255,0.72); font-size: 0.92rem; max-width: 420px; }
+
+
+.ac-nav-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    padding: 6px 12px;
-    border: 1px solid #f3d2dc;
-    border-radius: 30px;
-    background: #fff1f5;
-    color: #be123c;
-    font-size: 11px;
-    font-weight: 800;
+    line-height: 1;
+}
+.ac-nav-icon svg {
+    display: block;
+    width: 17px;
+    height: 17px;
 }
 
-/* Informations plateforme */
+/* ===== NAV RAPIDE ===== */
+
+.settings-quicknav {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.6rem;
+}
+
+.settings-quicknav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: rgba(255,255,255,0.9);
+    color: var(--muted-color);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all .22s ease;
+}
+
+.settings-quicknav a:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    color: var(--dark-color);
+    border-color: rgba(233,20,108,0.3);
+}
+
+body.dark-mode .settings-quicknav a { background: rgba(0,30,91,0.8); border-color: rgba(130,120,143,0.2); color: #DCE5F5; }
+
+/* ===== CARDS ===== */
+
+.settings-card {
+    position: relative;
+    background: rgba(255,255,255,0.96);
+    border: 1px solid var(--border-color);
+    border-radius: 1.4rem;
+    box-shadow: var(--shadow);
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.4rem;
+    overflow: hidden;
+    transition: box-shadow .3s ease, transform .3s ease;
+}
+
+.settings-card:hover { box-shadow: var(--shadow-hover); }
+
+body.dark-mode .settings-card { background: #102D5C; border-color: rgba(130,120,143,0.15); }
+
+.settings-card-header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.3rem; }
+
+.settings-card-icon {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 0.9rem;
+    background: var(--primary-light);
+    color: var(--primary-color);
+}
+
+.settings-card-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+body.dark-mode .settings-card-icon { background: rgba(0,30,91,0.25); color: #FF8AB8; }
+
+.settings-card-header h2 { font-size: 1.15rem; font-weight: 800; color: var(--dark-color); margin-bottom: 0.25rem; }
+
+body.dark-mode .settings-card-header h2 { color: #F7F9FF; }
+
+.settings-card-header p { color: var(--muted-color); font-size: 0.88rem; }
+
+.settings-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0.2rem;
+    border-top: 1px solid var(--border-color);
+    transition: transform .22s ease;
+}
+
+body.dark-mode .settings-option { border-color: rgba(130,120,143,0.15); }
+
+.settings-option:hover { transform: translateX(4px); }
+
+.settings-option-icon {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 0.8rem;
+    background: var(--accent-pink-light);
+    color: #E9146C;
+}
+
+.settings-option-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+body.dark-mode .settings-option-icon { background: rgba(233,20,108,0.15); color: #FF8AB8; }
+
+.settings-option-content { flex: 1; min-width: 0; }
+
+.settings-option-content h3 { font-size: 0.95rem; font-weight: 750; color: var(--dark-color); margin-bottom: 0.15rem; }
+
+body.dark-mode .settings-option-content h3 { color: #F7F9FF; }
+
+.settings-option-content p { font-size: 0.82rem; color: var(--muted-color); line-height: 1.5; }
+
+.settings-status {
+    flex: 0 0 auto;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary-color);
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+body.dark-mode .settings-status { background: rgba(0,30,91,0.25); color: #FF8AB8; }
+
 .settings-info {
     display: flex;
     align-items: center;
-    gap: 15px;
-    padding: 16px 8px;
-    border-bottom: 1px solid #f5e9ed;
+    gap: 1rem;
+    padding: 0.9rem 0.2rem;
+    border-top: 1px solid var(--border-color);
 }
 
-.settings-info:last-child {
-    border-bottom: none;
-}
+body.dark-mode .settings-info { border-color: rgba(130,120,143,0.15); }
 
 .settings-info > span {
-    flex: 0 0 30px;
-    font-size: 22px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 0.8rem;
+    background: var(--primary-light);
+    color: var(--primary-color);
 }
 
-.settings-info strong {
-    display: block;
-    margin-bottom: 5px;
-    color: #881337;
-    font-size: 14px;
-    font-weight: 800;
+.settings-info > span svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+body.dark-mode .settings-info > span { background: rgba(0,30,91,0.25); color: #FF8AB8; }
+
+.settings-info strong { display: block; font-size: 0.95rem; color: var(--dark-color); margin-bottom: 0.1rem; }
+
+body.dark-mode .settings-info strong { color: #F7F9FF; }
+
+.settings-info p { font-size: 0.82rem; color: var(--muted-color); }
+
+.online-status { display: flex; align-items: center; gap: 0.4rem; }
+
+.online-status span:first-child {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success-color);
+    box-shadow: 0 0 0 4px rgba(16,185,129,0.18);
+    animation: notifPulseDot 2s infinite;
 }
 
-.settings-info p {
-    margin: 0;
-    color: #64748b;
-    font-size: 13px;
+@keyframes notifPulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.7; }
 }
 
-/* Suppression du compte : zone sensible */
+/* ===== ZONE DANGER : SUPPRESSION DE COMPTE ===== */
+
 .account-deletion-card {
-    border: 1px solid #f1c6d1 !important;
-    background: linear-gradient(145deg, #ffffff, #fff7f8) !important;
-    box-shadow: 0 8px 28px rgba(190, 18, 60, .065);
+    border: 1px solid rgba(239,68,68,0.18);
+    background: linear-gradient(145deg, #fff, #fff6f6);
 }
 
-.account-deletion-header {
-    border-bottom-color: #f4dce3;
-}
+body.dark-mode .account-deletion-card { background: linear-gradient(145deg, #102D5C, #2a1b22); border-color: rgba(239,68,68,0.25); }
+
+.account-deletion-header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
 
 .account-deletion-icon {
     flex: 0 0 auto;
-    color: #be123c !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 0.9rem;
+    background: rgba(239,68,68,0.12);
+    color: var(--danger-color);
 }
 
-.account-deletion-icon svg {
-    width: 25px;
-    height: 25px;
-}
+.account-deletion-icon svg { width: 22px; height: 22px; }
 
-.account-deletion-heading h2 {
-    color: #881337;
-    font-size: 18px;
-}
+.account-deletion-heading { flex: 1 1 auto; min-width: 0; }
 
-.account-deletion-heading p {
-    color: #64748b;
-}
+.account-deletion-heading h2 { font-size: 1.1rem; font-weight: 800; color: var(--dark-color); margin-bottom: 0.2rem; }
+
+body.dark-mode .account-deletion-heading h2 { color: #F7F9FF; }
+
+.account-deletion-heading p { font-size: 0.85rem; color: var(--muted-color); }
 
 .account-deletion-badge {
-    border-color: #fecdd3;
-    background: #fff1f2;
-    color: #be123c;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(239,68,68,0.1);
+    color: var(--danger-color);
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
+
+.account-deletion-badge span:first-child {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--danger-color);
+    animation: notifPulseDot 2s infinite;
+}
+
+.account-deletion-description { font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.1rem; }
 
 .account-deletion-information {
-    border-color: #f1dce3;
-    border-radius: 15px;
-    background: #fffafb;
+    background: rgba(233,20,108,0.08);
+    border: 1px solid rgba(233,20,108,0.18);
+    border-radius: 1rem;
+    padding: 1rem 1.1rem;
+    margin-bottom: 1.1rem;
 }
 
-.account-deletion-information-title {
-    color: #9f1239;
-}
+.account-deletion-information-title { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; color: #E9146C; }
 
-.account-deletion-information-title svg {
-    color: #be123c;
-}
+.account-deletion-information-title svg { width: 18px; height: 18px; }
 
-.account-deletion-information p {
-    color: #64748b;
-}
+.account-deletion-information p { font-size: 0.85rem; line-height: 1.6; color: var(--text-color); }
+
+body.dark-mode .account-deletion-information p { color: #DCE5F5; }
 
 .account-deletion-warning {
-    color: #be123c;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
+    border-radius: 0.9rem;
+    background: rgba(239,68,68,0.08);
+    border: 1px solid rgba(239,68,68,0.18);
+    color: #991b1b;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 1.2rem;
 }
+
+.account-deletion-warning svg { width: 20px; height: 20px; flex: 0 0 auto; }
 
 .account-deletion-button {
-    min-height: 50px;
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.5rem;
     border: none;
-    border-radius: 13px;
-    background: linear-gradient(135deg, #e11d48, #9f1239);
-    box-shadow: 0 6px 17px rgba(190, 18, 60, .17);
+    border-radius: 0.9rem;
+    background: linear-gradient(135deg, var(--danger-color), #991b1b);
+    color: #fff;
+    font-weight: 750;
+    font-size: 0.88rem;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(239,68,68,0.28);
+    transition: transform .25s ease, box-shadow .25s ease;
 }
 
-.account-deletion-button:hover:not(:disabled) {
-    background: linear-gradient(135deg, #be123c, #881337);
-    box-shadow: 0 9px 22px rgba(190, 18, 60, .23);
+.account-deletion-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.3) 50%, transparent 80%);
+    transform: translateX(-120%);
+    transition: transform .6s ease;
 }
 
-/* Mode sombre */
-body.dark-mode .settings-header,
-body.dark-mode .settings-card {
-    border-color: #3f3440;
-    background: linear-gradient(145deg, #1e293b, #211c2b);
-}
+.account-deletion-button:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(239,68,68,0.35); }
+.account-deletion-button:hover::after { transform: translateX(120%); }
 
-body.dark-mode .settings-header h1,
-body.dark-mode .settings-card-header h2,
-body.dark-mode .settings-info strong {
-    color: #fda4af;
-}
+.account-deletion-button svg { width: 19px; height: 19px; }
 
-body.dark-mode .settings-header p,
-body.dark-mode .settings-card-header p,
-body.dark-mode .settings-option-content p,
-body.dark-mode .settings-info p {
-    color: #cbd5e1;
-}
+.account-deletion-message { margin-top: 0.9rem; font-size: 0.85rem; font-weight: 650; min-height: 1.2em; }
 
-body.dark-mode .settings-option,
-body.dark-mode .settings-info,
-body.dark-mode .settings-card-header {
-    border-color: #39465a;
-}
+footer { padding: 1.5rem 0; background: transparent; text-align: center; }
+footer p { margin: 0; color: var(--muted-color); font-size: 0.82rem; }
 
-body.dark-mode .settings-option:hover {
-    background: #302333;
-}
-
-body.dark-mode .settings-option-content h3 {
-    color: #f1f5f9;
-}
-
-body.dark-mode .settings-status {
-    border-color: #713047;
-    background: #3b1726;
-    color: #fda4af;
-}
-
-body.dark-mode .settings-header-icon,
-body.dark-mode .settings-card-icon,
-body.dark-mode .settings-option-icon,
-body.dark-mode .settings-info > span,
-body.dark-mode .account-deletion-icon {
-    color: #fda4af !important;
-    background: transparent !important;
-}
-
-body.dark-mode .account-deletion-card {
-    border-color: #713047 !important;
-    background: linear-gradient(145deg, #1e293b, #2b1c2a) !important;
-}
-
-body.dark-mode .account-deletion-heading h2 {
-    color: #fda4af;
-}
-
-body.dark-mode .account-deletion-information {
-    border-color: #475569;
-    background: #253247;
-}
-
-body.dark-mode .account-deletion-information-title {
-    color: #fda4af;
-}
-
-/* Mobile */
 @media (max-width: 600px) {
-    .settings-page {
-        padding-top: 16px;
-    }
+    .container { padding: 0 10px; }
 
-    .settings-header {
-        gap: 12px;
-        padding: 19px;
-        border-radius: 18px;
-    }
+    .settings-header { padding: 1.4rem 1.3rem; gap: 1rem; border-radius: 1.3rem; flex-wrap: wrap; }
+    .settings-header-icon { width: 58px; height: 58px; }
+    .settings-header-icon svg { width: 24px; height: 24px; }
+    .settings-header h1 { font-size: 1.35rem; }
+    .settings-header p { font-size: 0.85rem; }
 
-    .settings-header h1 {
-        font-size: 23px;
-    }
+    .settings-card { padding: 1.3rem 1.2rem; }
 
-    .settings-card {
-        padding: 17px;
-        border-radius: 17px;
-    }
-
-    .settings-card-header {
-        gap: 11px;
-    }
-
-    .settings-option {
-        gap: 11px;
-        padding: 15px 5px;
-    }
-
-    .settings-option-content p {
-        font-size: 12px;
-    }
-
-    .settings-status {
-        padding: 5px 9px;
-        font-size: 10px;
-    }
-
-    .account-deletion-card {
-        padding: 17px;
-    }
-}
-
-
-
-/* Icônes SVG transparentes - Alliance Chrétienne */
-.settings-header-icon svg,
-.settings-card-icon svg,
-.settings-option-icon svg,
-.settings-info > span svg {
-    display: block;
-    width: 24px;
-    height: 24px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.65;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    background: transparent !important;
-}
-
-.settings-header-icon svg {
-    width: 29px;
-    height: 29px;
-}
-
-.settings-card-icon svg {
-    width: 25px;
-    height: 25px;
-}
-
-.settings-option-icon svg,
-.settings-info > span svg {
-    width: 22px;
-    height: 22px;
-}
-
-.settings-header-icon,
-.settings-card-icon,
-.settings-option-icon,
-.settings-info > span {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    color: #be123c !important;
-}
-
-body.dark-mode .settings-header-icon,
-body.dark-mode .settings-card-icon,
-body.dark-mode .settings-option-icon,
-body.dark-mode .settings-info > span {
-    background: transparent !important;
-    color: #fda4af !important;
+    .account-deletion-header { flex-direction: column; }
 }
 
 </style>
 
 
+<!-- BOUTON RETOUR UNIFORME — MODÈLE CERTIFICATION -->
+<style id="uniform-profile-back-button">
+.profile-back-button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    margin-right: 8px !important;
+    border: none !important;
+    border-radius: 50% !important;
+    color: var(--dark-color, #001E5B) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    font-size: 2rem !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    transform: none !important;
+    transition: background .2s ease, transform .2s ease !important;
+}
+
+.profile-back-button:hover {
+    background: #f5f0fa !important;
+    transform: translateX(-2px) !important;
+}
+
+.profile-back-button:active {
+    transform: scale(.92) !important;
+}
+
+body.dark-mode .profile-back-button {
+    color: var(--white, #ffffff) !important;
+}
+
+body.dark-mode .profile-back-button:hover {
+    background: rgba(255, 255, 255, .08) !important;
+}
+
+@media (max-width: 480px) {
+    .profile-back-button {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        font-size: 24px !important;
+        transform: none !important;
+    }
+
+    .profile-back-button:hover {
+        transform: translateX(-2px) !important;
+    }
+
+    .profile-back-button:active {
+        transform: scale(.92) !important;
+    }
+}
+</style>
 
 </head>
 
-<div class="animated-bg">
-
-    <div class="floating-shape"></div>
-
-    <div class="floating-shape"></div>
-
-    <div class="floating-shape"></div>
-
-    <div class="floating-shape"></div>
-
-    <div class="floating-shape"></div>
-
-</div>
-
 <body>
 
+<div class="animated-bg">
+    <div class="floating-shape"></div>
+    <div class="floating-shape"></div>
+    <div class="floating-shape"></div>
+    <div class="floating-shape"></div>
+    <div class="floating-shape"></div>
+</div>
+
 <header class="simple-header">
-    <a href="javascript:history.back()" class="profile-back-button" aria-label="Retour">
-        ‹
-    </a>
+    <div class="container">
+        <a href="javascript:history.back()" class="profile-back-button" aria-label="Retour">‹</a>
+
+    </div>
 </header>
 
-    <main>
+<main>
 
-        <section class="settings-page">
+    <section class="settings-page">
 
-            <div class="container">
+        <div class="container">
 
-                <!-- EN-TÊTE -->
+            <!-- EN-TÊTE -->
 
-                <div class="settings-header">
+            <div class="settings-header" data-ac-animate="scale">
 
-                    <div class="settings-header-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 1.2 2.9 1.7 1.7 0 0 1-2.4 2.4 1.7 1.7 0 0 0-2.9 1.2 1.7 1.7 0 0 1-3.4 0 1.7 1.7 0 0 0-2.9-1.2 1.7 1.7 0 0 1-2.4-2.4A1.7 1.7 0 0 0 5.4 15 1.7 1.7 0 0 1 4.2 12a1.7 1.7 0 0 0-1.2-2.9 1.7 1.7 0 0 1 2.4-2.4 1.7 1.7 0 0 0 2.9-1.2 1.7 1.7 0 0 1 3.4 0 1.7 1.7 0 0 0 2.9 1.2 1.7 1.7 0 0 1 2.4 2.4 1.7 1.7 0 0 0 1.2 2.9 1.7 1.7 0 0 1 1.2 3Z"/></svg></div>
+                <div class="settings-header-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 1.2 2.9 1.7 1.7 0 0 1-2.4 2.4 1.7 1.7 0 0 0-2.9 1.2 1.7 1.7 0 0 1-3.4 0 1.7 1.7 0 0 0-2.9-1.2 1.7 1.7 0 0 1-2.4-2.4A1.7 1.7 0 0 0 5.4 15 1.7 1.7 0 0 1 4.2 12a1.7 1.7 0 0 0-1.2-2.9 1.7 1.7 0 0 1 2.4-2.4 1.7 1.7 0 0 0 2.9-1.2 1.7 1.7 0 0 1 3.4 0 1.7 1.7 0 0 0 2.9 1.2 1.7 1.7 0 0 1 2.4 2.4 1.7 1.7 0 0 0 1.2 2.9 1.7 1.7 0 0 1 1.2 3Z"/></svg></div>
 
-                    <div>
-
-                        <h1 data-i18n="settings.title">
-
-                            Paramètres
-
-                        </h1>
-
-                        <p data-i18n="settings.description">
-
-                            Gérez les réglages de votre espace Alliance Chrétienne.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <!-- PARAMÈTRES GÉNÉRAUX -->
-
-                <div class="settings-card">
-
-                    <div class="settings-card-header">
-
-                        <div class="settings-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 1.2 2.9 1.7 1.7 0 0 1-2.4 2.4 1.7 1.7 0 0 0-2.9 1.2 1.7 1.7 0 0 1-3.4 0 1.7 1.7 0 0 0-2.9-1.2 1.7 1.7 0 0 1-2.4-2.4A1.7 1.7 0 0 0 5.4 15 1.7 1.7 0 0 1 4.2 12a1.7 1.7 0 0 0-1.2-2.9 1.7 1.7 0 0 1 2.4-2.4 1.7 1.7 0 0 0 2.9-1.2 1.7 1.7 0 0 1 3.4 0 1.7 1.7 0 0 0 2.9 1.2 1.7 1.7 0 0 1 2.4 2.4 1.7 1.7 0 0 0 1.2 2.9 1.7 1.7 0 0 1 1.2 3Z"/></svg></div>
-
-                        <div>
-
-                            <h2 data-i18n="settings.general_title">
-
-                                Paramètres généraux
-
-                            </h2>
-
-                            <p data-i18n="settings.general_description">
-
-                                Les réglages principaux de votre plateforme.
-
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="settings-option">
-
-                        <div class="settings-option-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
-
-                        <div class="settings-option-content">
-
-                            <h3 data-i18n="settings.platform_title">
-
-                                Plateforme
-
-                            </h3>
-
-                            <p data-i18n="settings.platform_description">
-
-                                Les réglages généraux de la plateforme seront disponibles ici.
-
-                            </p>
-
-                        </div>
-
-                        <span class="settings-status" data-i18n="settings.coming_soon">
-
-                            Bientôt
-
-                        </span>
-
-                    </div>
-
-                    <div class="settings-option">
-
-                        <div class="settings-option-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></div>
-
-                        <div class="settings-option-content">
-
-                            <h3 data-i18n="settings.notifications_title">
-
-                                Notifications
-
-                            </h3>
-
-                            <p data-i18n="settings.notifications_description">
-
-                                Gérez les préférences liées aux notifications.
-
-                            </p>
-
-                        </div>
-
-                        <span class="settings-status" data-i18n="settings.coming_soon">
-
-                            Bientôt
-
-                        </span>
-
-                    </div>
-
-                    <div class="settings-option">
-
-                        <div class="settings-option-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
-
-                        <div class="settings-option-content">
-
-                            <h3 data-i18n="settings.security_title">
-
-                                Sécurité
-
-                            </h3>
-
-                            <p data-i18n="settings.security_description">
-
-                                Les paramètres de sécurité et de confidentialité seront disponibles ici.
-
-                            </p>
-
-                        </div>
-
-                        <span class="settings-status" data-i18n="settings.coming_soon">
-
-                            Bientôt
-
-                        </span>
-
-                    </div>
-
-                </div>
-
-
-                <!-- SUPPRESSION DU COMPTE -->
-                <section class="settings-card account-deletion-card"
-                         id="accountDeletionSection"
-                         aria-labelledby="accountDeletionTitle">
-
-                    <div class="account-deletion-header">
-                        <div class="account-deletion-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none"
-                                 stroke="currentColor" stroke-width="1.8"
-                                 stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                                <circle cx="10" cy="7" r="4"/>
-                                <path d="m17 8 5 5m0-5-5 5"/>
-                            </svg>
-                        </div>
-
-                        <div class="account-deletion-heading">
-                            <h2 id="accountDeletionTitle">Suppression du compte</h2>
-                            <p>Gestion de votre compte et de vos données</p>
-                        </div>
-
-                        <span class="account-deletion-badge">
-                            <span></span>
-                            Zone sensible
-                        </span>
-                    </div>
-
-                    <p class="account-deletion-description">
-                        Vous souhaitez quitter Alliance Chrétienne ?
-                        Vous pouvez demander la suppression de votre compte
-                        et de vos données personnelles.
-                    </p>
-
-                    <div class="account-deletion-information">
-                        <div class="account-deletion-information-title">
-                            <svg viewBox="0 0 24 24" fill="none"
-                                 stroke="currentColor" stroke-width="1.8"
-                                 stroke-linecap="round" stroke-linejoin="round"
-                                 aria-hidden="true">
-                                <circle cx="12" cy="12" r="9"/>
-                                <path d="M12 11v5m0-8h.01"/>
-                            </svg>
-                            <strong>Ce qu'il faut savoir</strong>
-                        </div>
-
-                        <p>
-                            Vos informations personnelles et vos messages seront
-                            concernés. Certains historiques pourront être conservés
-                            sous forme anonymisée lorsque la loi ou les obligations
-                            applicables l'exigent.
-                        </p>
-                    </div>
-
-                    <div class="account-deletion-warning">
-                        <svg viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="1.8"
-                             stroke-linecap="round" stroke-linejoin="round"
-                             aria-hidden="true">
-                            <path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.6L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
-                            <path d="M12 9v4m0 3h.01"/>
-                        </svg>
-                        <span>Cette opération est irréversible.</span>
-                    </div>
-
-                    <button type="button" id="requestAccountDeletion"
-                            class="account-deletion-button">
-                        <svg viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="1.8"
-                             stroke-linecap="round" stroke-linejoin="round"
-                             aria-hidden="true">
-                            <path d="M3 6h18m-2 0-.9 14H5.9L5 6m4 0V4h6v2m-5 4v6m4-6v6"/>
-                        </svg>
-                        <span>Demander la suppression de mon compte</span>
-                    </button>
-
-                    <p id="accountDeletionMessage"
-                       class="account-deletion-message"
-                       role="status" aria-live="polite"></p>
-                </section>
-
-                <!-- INFORMATIONS -->
-
-                <div class="settings-card">
-
-                    <div class="settings-card-header">
-
-                        <div class="settings-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div>
-
-                        <div>
-
-                            <h2 data-i18n="settings.information_title">
-
-                                Informations
-
-                            </h2>
-
-                            <p data-i18n="settings.information_description">
-
-                                Informations concernant la plateforme.
-
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="settings-info">
-
-                        <span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M6 9h12"/></svg></span>
-
-                        <div>
-
-                            <strong data-i18n="settings.platform_name">
-
-                                Alliance Chrétienne
-
-                            </strong>
-
-                            <p data-i18n="settings.platform_type">
-
-                                Plateforme de rencontres chrétiennes
-
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="settings-info">
-
-                        <span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18a2.1 2.1 0 0 0 3 3l5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3 3.7-3.7Z"/><path d="m14 4 2-2 6 6-2 2"/></svg></span>
-
-                        <div>
-
-                            <strong data-i18n="settings.platform_status">
-
-                                État de la plateforme
-
-                            </strong>
-
-                            <p class="online-status">
-
-                                <span></span>
-
-                                <span data-i18n="settings.system_operational">
-
-                                    Système opérationnel
-
-                                </span>
-
-                            </p>
-
-                        </div>
-
-                    </div>
-
+                <div>
+                    <h1 data-i18n="settings.title">Paramètres</h1>
+                    <p data-i18n="settings.description">Gérez les réglages de votre espace Alliance Chrétienne.</p>
                 </div>
 
             </div>
 
-        </section>
+            <!-- NAV RAPIDE -->
 
-    </main>
+            <nav class="settings-quicknav" data-ac-animate>
+                <a href="#settings-general">
+                    <span class="ac-nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></span>
+                    <span data-i18n="settings.general_title">Paramètres généraux</span>
+                </a>
+                <a href="#settings-account">
+                    <span class="ac-nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/><path d="M9 6V4h6v2"/></svg></span>
+                    <span>Suppression du compte</span>
+                </a>
+                <a href="#settings-info">
+                    <span class="ac-nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.5" r="0.7" fill="currentColor" stroke="none"/></svg></span>
+                    <span data-i18n="settings.information_title">Informations</span>
+                </a>
+            </nav>
 
-    <footer>
+            <!-- PARAMÈTRES GÉNÉRAUX -->
 
-        <div class="container">
+            <div class="settings-card" id="settings-general" data-ac-animate>
 
-            <p>
+                <div class="settings-card-header">
 
-                © 2026 Alliance Chrétienne.
+                    <div class="settings-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 1.2 2.9 1.7 1.7 0 0 1-2.4 2.4 1.7 1.7 0 0 0-2.9 1.2 1.7 1.7 0 0 1-3.4 0 1.7 1.7 0 0 0-2.9-1.2 1.7 1.7 0 0 1-2.4-2.4A1.7 1.7 0 0 0 5.4 15 1.7 1.7 0 0 1 4.2 12a1.7 1.7 0 0 0-1.2-2.9 1.7 1.7 0 0 1 2.4-2.4 1.7 1.7 0 0 0 2.9-1.2 1.7 1.7 0 0 1 3.4 0 1.7 1.7 0 0 0 2.9 1.2 1.7 1.7 0 0 1 2.4 2.4 1.7 1.7 0 0 0 1.2 2.9 1.7 1.7 0 0 1 1.2 3Z"/></svg></div>
 
-                <span data-i18n="settings.all_rights_reserved">
+                    <div>
+                        <h2 data-i18n="settings.general_title">Paramètres généraux</h2>
+                        <p data-i18n="settings.general_description">Les réglages principaux de votre plateforme.</p>
+                    </div>
 
-                    Tous droits réservés.
+                </div>
 
-                </span>
+                <div class="settings-option">
+                    <div class="settings-option-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+                    <div class="settings-option-content">
+                        <h3 data-i18n="settings.platform_title">Plateforme</h3>
+                        <p data-i18n="settings.platform_description">Les réglages généraux de la plateforme seront disponibles ici.</p>
+                    </div>
+                    <span class="settings-status" data-i18n="settings.coming_soon">Bientôt</span>
+                </div>
 
-            </p>
+                <div class="settings-option">
+                    <div class="settings-option-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></div>
+                    <div class="settings-option-content">
+                        <h3 data-i18n="settings.notifications_title">Notifications</h3>
+                        <p data-i18n="settings.notifications_description">Gérez les préférences liées aux notifications.</p>
+                    </div>
+                    <span class="settings-status" data-i18n="settings.coming_soon">Bientôt</span>
+                </div>
+
+                <div class="settings-option">
+                    <div class="settings-option-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
+                    <div class="settings-option-content">
+                        <h3 data-i18n="settings.security_title">Sécurité</h3>
+                        <p data-i18n="settings.security_description">Les paramètres de sécurité et de confidentialité seront disponibles ici.</p>
+                    </div>
+                    <span class="settings-status" data-i18n="settings.coming_soon">Bientôt</span>
+                </div>
+
+            </div>
+
+
+            <!-- SUPPRESSION DU COMPTE -->
+            <section class="settings-card account-deletion-card"
+                     id="settings-account"
+                     aria-labelledby="accountDeletionTitle"
+                     data-ac-animate>
+
+                <div class="account-deletion-header">
+                    <div class="account-deletion-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="10" cy="7" r="4"/>
+                            <path d="m17 8 5 5m0-5-5 5"/>
+                        </svg>
+                    </div>
+
+                    <div class="account-deletion-heading">
+                        <h2 id="accountDeletionTitle">Suppression du compte</h2>
+                        <p>Gestion de votre compte et de vos données</p>
+                    </div>
+
+                    <span class="account-deletion-badge">
+                        <span></span>
+                        Zone sensible
+                    </span>
+                </div>
+
+                <p class="account-deletion-description">
+                    Vous souhaitez quitter Alliance Chrétienne ?
+                    Vous pouvez demander la suppression de votre compte
+                    et de vos données personnelles.
+                </p>
+
+                <div class="account-deletion-information">
+                    <div class="account-deletion-information-title">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 11v5m0-8h.01"/>
+                        </svg>
+                        <strong>Ce qu'il faut savoir</strong>
+                    </div>
+
+                    <p>
+                        Vos informations personnelles et vos messages seront
+                        concernés. Certains historiques pourront être conservés
+                        sous forme anonymisée lorsque la loi ou les obligations
+                        applicables l'exigent.
+                    </p>
+                </div>
+
+                <div class="account-deletion-warning">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.6L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+                        <path d="M12 9v4m0 3h.01"/>
+                    </svg>
+                    <span>Cette opération est irréversible.</span>
+                </div>
+
+                <button type="button" id="requestAccountDeletion"
+                        class="account-deletion-button">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M3 6h18m-2 0-.9 14H5.9L5 6m4 0V4h6v2m-5 4v6m4-6v6"/>
+                    </svg>
+                    <span>Demander la suppression de mon compte</span>
+                </button>
+
+                <p id="accountDeletionMessage"
+                   class="account-deletion-message"
+                   role="status" aria-live="polite"></p>
+            </section>
+
+            <!-- INFORMATIONS -->
+
+            <div class="settings-card" id="settings-info" data-ac-animate>
+
+                <div class="settings-card-header">
+
+                    <div class="settings-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div>
+
+                    <div>
+                        <h2 data-i18n="settings.information_title">Informations</h2>
+                        <p data-i18n="settings.information_description">Informations concernant la plateforme.</p>
+                    </div>
+
+                </div>
+
+                <div class="settings-info">
+                    <span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M6 9h12"/></svg></span>
+                    <div>
+                        <strong data-i18n="settings.platform_name">Alliance Chrétienne</strong>
+                        <p data-i18n="settings.platform_type">Plateforme de rencontres chrétiennes</p>
+                    </div>
+                </div>
+
+                <div class="settings-info">
+                    <span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18a2.1 2.1 0 0 0 3 3l5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3 3.7-3.7Z"/><path d="m14 4 2-2 6 6-2 2"/></svg></span>
+                    <div>
+                        <strong data-i18n="settings.platform_status">État de la plateforme</strong>
+                        <p class="online-status">
+                            <span></span>
+                            <span data-i18n="settings.system_operational">Système opérationnel</span>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
 
         </div>
 
-    </footer>
+    </section>
+
+</main>
+
+<footer>
+
+    <div class="container">
+        <p>
+            © 2026 Alliance Chrétienne.
+            <span data-i18n="settings.all_rights_reserved">Tous droits réservés.</span>
+        </p>
+    </div>
+
+</footer>
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/account-deletion.js"></script>
-\n</body>
-
+<script src="js/ac-animations.js"></script>
+</body>
 </html>

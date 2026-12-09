@@ -7,22 +7,23 @@
 
 <title>Aide - Alliance Chrétienne</title>
 
+<link rel="stylesheet" href="css/alliance-theme.css">
 <style>
     :root {
-        --primary: #2563eb;
-        --pink: #f43f5e;
-        --pink-light: #fff1f2;
-        --blue-light: #eff6ff;
-        --dark: #172033;
-        --text: #475569;
-        --muted: #94a3b8;
+        --primary: #001E5B;
+        --pink: #E9146C;
+        --pink-light: #FFF0F6;
+        --blue-light: #EEF3FF;
+        --dark: #00123D;
+        --text: #334155;
+        --muted: #64748B;
         --white: #ffffff;
-        --border: #e2e8f0;
-        --bg: #fff8f8;
+        --border: #DCE5F2;
+        --bg: #fbf9ff;
         --success: #10b981;
 
         --shadow:
-            0 15px 40px rgba(15, 23, 42, .08);
+            0 15px 40px rgba(21, 10, 46, .08);
     }
 
     * {
@@ -43,12 +44,12 @@
         background:
             radial-gradient(
                 circle at 10% 10%,
-                rgba(244, 63, 94, .07),
+                rgba(213, 173, 88, .07),
                 transparent 30%
             ),
             radial-gradient(
                 circle at 90% 20%,
-                rgba(37, 99, 235, .07),
+                rgba(50, 20, 95, .07),
                 transparent 30%
             ),
             var(--bg);
@@ -124,7 +125,7 @@
 
     .home-btn:hover {
         transform: translateY(-2px);
-        background: #dbeafe;
+        background: #EEF3FF;
     }
 
     .dark-toggle {
@@ -137,7 +138,7 @@
         align-items: center;
         justify-content: center;
 
-        background: #f8fafc;
+        background: #fbf9ff;
         font-size: 1.15rem;
     }
 
@@ -151,13 +152,31 @@
     ===================================================== */
 
     .help-hero {
+        position: relative;
+        overflow: hidden;
         max-width: 900px;
         margin: auto;
 
         padding: 4rem 1.5rem 2.5rem;
+        border-radius: 24px;
+
+        background: linear-gradient(135deg, var(--primary, #001E5B) 0%, #00123D 60%, #00123D 100%);
+        box-shadow: 0 25px 55px rgba(50, 20, 95, .28);
 
         text-align: center;
     }
+
+    .help-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 15% 20%, rgba(213, 173, 88, .22), transparent 42%),
+            radial-gradient(circle at 85% 90%, rgba(213, 173, 88, .14), transparent 40%);
+        pointer-events: none;
+    }
+
+    .help-hero > * { position: relative; z-index: 1; }
 
     .help-icon {
         width: 70px;
@@ -179,11 +198,17 @@
             linear-gradient(
                 135deg,
                 var(--pink),
-                #7c3aed
+                #123B83
             );
 
         box-shadow:
-            0 12px 30px rgba(244,63,94,.25);
+            0 12px 30px rgba(213, 173, 88,.25);
+        animation: aideIconFloat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes aideIconFloat {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-6px) rotate(-3deg); }
     }
 
     .help-hero h1 {
@@ -195,7 +220,7 @@
         background:
             linear-gradient(
                 135deg,
-                var(--dark),
+                #ffffff,
                 var(--pink)
             );
 
@@ -211,7 +236,7 @@
         line-height: 1.7;
         font-size: 1rem;
 
-        color: var(--text);
+        color: rgba(255,255,255,0.75);
     }
 
 
@@ -251,7 +276,7 @@
         border-color: var(--pink);
 
         box-shadow:
-            0 0 0 4px rgba(244,63,94,.12),
+            0 0 0 4px rgba(213, 173, 88,.12),
             var(--shadow);
     }
 
@@ -321,7 +346,7 @@
         transform: translateY(-4px);
 
         box-shadow:
-            0 20px 45px rgba(244,63,94,.12);
+            0 20px 45px rgba(213, 173, 88,.12);
     }
 
     .help-card-icon {
@@ -381,7 +406,7 @@
 
         overflow: hidden;
 
-        box-shadow: 0 5px 20px rgba(15,23,42,.04);
+        box-shadow: 0 5px 20px rgba(21, 10, 46,.04);
     }
 
     .faq-question {
@@ -453,8 +478,8 @@
         background:
             linear-gradient(
                 135deg,
-                #1e293b,
-                #0f172a
+                #102D5C,
+                #00123D
             );
 
         text-align: center;
@@ -469,7 +494,7 @@
     }
 
     .contact-card p {
-        color: #cbd5e1;
+        color: #DCE7FF;
 
         line-height: 1.6;
 
@@ -489,7 +514,7 @@
             linear-gradient(
                 135deg,
                 var(--pink),
-                #e11d48
+                #C20F5A
             );
 
         color: white;
@@ -505,7 +530,7 @@
         transform: translateY(-2px);
 
         box-shadow:
-            0 8px 25px rgba(244,63,94,.35);
+            0 8px 25px rgba(213, 173, 88,.35);
     }
 
 
@@ -520,9 +545,9 @@
 
         text-align: center;
 
-        background: #0f172a;
+        background: #00123D;
 
-        color: #94a3b8;
+        color: #64748B;
     }
 
     footer p {
@@ -542,7 +567,7 @@
     }
 
     .footer-links a {
-        color: #cbd5e1;
+        color: #DCE7FF;
 
         text-decoration: none;
 
@@ -561,23 +586,23 @@
     ===================================================== */
 
     body.dark-mode {
-        --dark: #f8fafc;
-        --text: #cbd5e1;
-        --muted: #94a3b8;
-        --border: rgba(148,163,184,.15);
-        --bg: #0f172a;
+        --dark: #fbf9ff;
+        --text: #DCE7FF;
+        --muted: #64748B;
+        --border: rgba(130, 120, 143,.15);
+        --bg: #00123D;
 
         background:
             radial-gradient(
                 circle at 10% 10%,
-                rgba(244,63,94,.10),
+                rgba(213, 173, 88,.10),
                 transparent 30%
             ),
-            #0f172a;
+            #00123D;
     }
 
     body.dark-mode header {
-        background: rgba(30,41,59,.95);
+        background: rgba(48, 38, 65,.95);
     }
 
     body.dark-mode .logo {
@@ -585,20 +610,20 @@
     }
 
     body.dark-mode .home-btn {
-        background: rgba(37,99,235,.15);
-        color: #93c5fd;
+        background: rgba(50, 20, 95,.15);
+        color: #FFF0F6;
     }
 
     body.dark-mode .dark-toggle {
-        background: rgba(148,163,184,.12);
+        background: rgba(130, 120, 143,.12);
     }
 
     body.dark-mode .help-hero h1 {
         background:
             linear-gradient(
                 135deg,
-                #f8fafc,
-                #fb7185
+                #fbf9ff,
+                #FFF0F6
             );
 
         -webkit-background-clip: text;
@@ -608,12 +633,12 @@
     body.dark-mode .search-box input,
     body.dark-mode .help-card,
     body.dark-mode .faq-item {
-        background: #1e293b;
+        background: #102D5C;
 
         border-color:
-            rgba(148,163,184,.15);
+            rgba(130, 120, 143,.15);
 
-        color: #e2e8f0;
+        color: #DCE5F2;
     }
 
     body.dark-mode .search-box input {
@@ -622,13 +647,13 @@
 
     body.dark-mode .help-card h3,
     body.dark-mode .faq-question {
-        color: #f8fafc;
+        color: #fbf9ff;
     }
 
     body.dark-mode .help-card p,
     body.dark-mode .faq-answer,
     body.dark-mode .help-hero p {
-        color: #cbd5e1;
+        color: #DCE7FF;
     }
 
 
@@ -709,7 +734,7 @@
                 class="dark-toggle"
                 title="Mode sombre"
             >
-                🌙
+
             </button>
 
         </div>
@@ -722,10 +747,18 @@
      HERO
 ====================================================== -->
 
-<section class="help-hero">
+<section class="help-hero" data-ac-animate="scale">
 
     <div class="help-icon">
-        ❓
+        <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 24 24" width="1em" height="1em"
+             fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M9.6 9a2.5 2.5 0 1 1 4.5 1.5c-1.1 1.1-2.1 1.4-2.1 3"/>
+            <path d="M12 17h.01"/>
+        </svg>
     </div>
 
     <h1>Comment pouvons-nous vous aider ?</h1>
@@ -738,7 +771,7 @@
 
     <div class="search-box">
 
-        <span class="search-icon">🔎</span>
+        <span class="search-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg></span>
 
         <input
             type="search"
@@ -759,13 +792,13 @@
 <main class="help-container">
 
     <h2 class="section-title">
-        📚 Catégories d'aide
+        <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21Z"/><path d="M4 5.5v13"/><path d="M8 7h8M8 11h8"/></svg> Catégories d'aide
     </h2>
 
-    <div class="help-grid">
+    <div class="help-grid" data-ac-stagger>
 
         <article class="help-card">
-            <div class="help-card-icon">👤</div>
+            <div class="help-card-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div>
 
             <h3>Compte et inscription</h3>
 
@@ -777,7 +810,7 @@
 
 
         <article class="help-card">
-            <div class="help-card-icon">💬</div>
+            <div class="help-card-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
 
             <h3>Messages et discussions</h3>
 
@@ -789,7 +822,7 @@
 
 
         <article class="help-card">
-            <div class="help-card-icon">❤️</div>
+            <div class="help-card-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></div>
 
             <h3>Rencontres</h3>
 
@@ -801,7 +834,7 @@
 
 
         <article class="help-card">
-            <div class="help-card-icon">🛡️</div>
+            <div class="help-card-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
 
             <h3>Sécurité</h3>
 
@@ -813,7 +846,7 @@
 
 
         <article class="help-card">
-            <div class="help-card-icon">🔔</div>
+            <div class="help-card-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg></div>
 
             <h3>Notifications</h3>
 
@@ -825,7 +858,7 @@
 
 
         <article class="help-card">
-            <div class="help-card-icon">⚙️</div>
+            <div class="help-card-icon"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9L16 20.7h-8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1A8 8 0 0 1 4.5 13l-1.5-1v-2l1.5-1a8 8 0 0 1 0-1.5L3.1 6.4l1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9L8 2h8l.3 1.7a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 1.5l1.5 1v2l-1.5 1a8 8 0 0 1-.1 1Z"/></svg></div>
 
             <h3>Paramètres</h3>
 
@@ -843,7 +876,16 @@
     ================================================== -->
 
     <h2 class="section-title">
-        ❓ Questions fréquentes
+        <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 24 24" width="1em" height="1em"
+             fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M9.6 9a2.5 2.5 0 1 1 4.5 1.5c-1.1 1.1-2.1 1.4-2.1 3"/>
+            <path d="M12 17h.01"/>
+        </svg>
+        Questions fréquentes
     </h2>
 
     <div class="faq-list" id="faqList">
@@ -852,7 +894,12 @@
 
             <button class="faq-question">
                 <span>Comment créer un compte ?</span>
-                <span>+</span>
+                <span aria-hidden="true"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24" width="1em" height="1em"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" focusable="false">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg></span>
             </button>
 
             <div class="faq-answer">
@@ -868,7 +915,12 @@
 
             <button class="faq-question">
                 <span>Comment modifier mon profil ?</span>
-                <span>+</span>
+                <span aria-hidden="true"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24" width="1em" height="1em"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" focusable="false">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg></span>
             </button>
 
             <div class="faq-answer">
@@ -884,7 +936,12 @@
 
             <button class="faq-question">
                 <span>Comment contacter un autre membre ?</span>
-                <span>+</span>
+                <span aria-hidden="true"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24" width="1em" height="1em"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" focusable="false">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg></span>
             </button>
 
             <div class="faq-answer">
@@ -900,7 +957,12 @@
 
             <button class="faq-question">
                 <span>Que faire si je rencontre un comportement suspect ?</span>
-                <span>+</span>
+                <span aria-hidden="true"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24" width="1em" height="1em"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" focusable="false">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg></span>
             </button>
 
             <div class="faq-answer">
@@ -917,7 +979,12 @@
 
             <button class="faq-question">
                 <span>Comment protéger mon compte ?</span>
-                <span>+</span>
+                <span aria-hidden="true"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24" width="1em" height="1em"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" focusable="false">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg></span>
             </button>
 
             <div class="faq-answer">
@@ -933,7 +1000,12 @@
 
             <button class="faq-question">
                 <span>Je n'arrive plus à me connecter, que faire ?</span>
-                <span>+</span>
+                <span aria-hidden="true"><svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24" width="1em" height="1em"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" focusable="false">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg></span>
             </button>
 
             <div class="faq-answer">
@@ -1000,7 +1072,7 @@
     </p>
 
     <p>
-        Fait avec ❤️ pour la communauté chrétienne
+        Fait avec <svg class="ac-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.15em;flex-shrink:0;" ><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg> pour la communauté chrétienne
     </p>
 
 </footer>
@@ -1022,25 +1094,54 @@
     const savedDarkMode =
         localStorage.getItem('darkMode') === 'true';
 
-    if (savedDarkMode) {
+    function setHelpThemeIcon(isDark) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('width', '20');
+        svg.setAttribute('height', '20');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '1.8');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
 
-        document.body.classList.add('dark-mode');
+        if (isDark) {
+            const circle = document.createElementNS(ns, 'circle');
+            circle.setAttribute('cx', '12');
+            circle.setAttribute('cy', '12');
+            circle.setAttribute('r', '4');
+            svg.appendChild(circle);
 
-        darkModeToggle.textContent = '☀️';
+            [
+                'M12 2v2', 'M12 20v2', 'M4.93 4.93l1.42 1.42',
+                'M17.65 17.65l1.42 1.42', 'M2 12h2', 'M20 12h2',
+                'M4.93 19.07l1.42-1.42', 'M17.65 6.35l1.42-1.42'
+            ].forEach(d => {
+                const line = document.createElementNS(ns, 'path');
+                line.setAttribute('d', d);
+                svg.appendChild(line);
+            });
+        } else {
+            const path = document.createElementNS(ns, 'path');
+            path.setAttribute('d', 'M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z');
+            svg.appendChild(path);
+        }
 
+        darkModeToggle.replaceChildren(svg);
     }
 
+    if (savedDarkMode) {
+        document.body.classList.add('dark-mode');
+    }
+
+    setHelpThemeIcon(savedDarkMode);
 
     darkModeToggle.addEventListener('click', function () {
-
-        const active =
-            document.body.classList.toggle('dark-mode');
-
+        const active = document.body.classList.toggle('dark-mode');
         localStorage.setItem('darkMode', active);
-
-        darkModeToggle.textContent =
-            active ? '☀️' : '🌙';
-
+        setHelpThemeIcon(active);
     });
 
 
@@ -1102,5 +1203,6 @@
 
 </script>
 
+<script src="js/ac-animations.js"></script>
 </body>
 </html>

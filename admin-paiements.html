@@ -7,6 +7,7 @@
 <title>Paiements - Administration | Alliance Chrétienne</title>
 
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/alliance-theme.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,28 +26,28 @@
     ========================================================== */
 
     :root {
-        --primary-color: #2563eb;
-        --primary-light: #eff6ff;
+        --primary-color: #001E5B;
+        --primary-light: #EEF3FF;
 
-        --accent-pink: #f43f5e;
-        --accent-pink-light: #fff1f2;
+        --accent-pink: #E9146C;
+        --accent-pink-light: #FFF0F6;
 
-        --dark-color: #1e293b;
-        --text-color: #475569;
-        --muted-color: #64748b;
+        --dark-color: #001E5B;
+        --text-color: #52688F;
+        --muted-color: #52688F;
 
         --white: #ffffff;
-        --border-color: #e2e8f0;
+        --border-color: #DCE6F7;
 
         --success-color: #10b981;
         --warning-color: #f59e0b;
         --danger-color: #ef4444;
 
-        --dark-bg: #0f172a;
-        --dark-card: #1e293b;
-        --dark-text: #e2e8f0;
+        --dark-bg: #00123D;
+        --dark-card: #001E5B;
+        --dark-text: #DCE6F7;
 
-        --shadow: 0 20px 40px rgba(37, 99, 235, .08);
+        --shadow: 0 20px 40px rgba(0, 30, 91, .08);
         --shadow-sm: 0 4px 12px rgba(0, 0, 0, .04);
 
         --radius: 1.25rem;
@@ -64,7 +65,7 @@
 
     body {
         font-family: "Plus Jakarta Sans", sans-serif;
-        background: #fff8f8;
+        background: #F8FAFF;
         color: var(--dark-color);
         min-height: 100vh;
         overflow-x: hidden;
@@ -108,20 +109,20 @@
     }
 
     .shape-1 {
-        background: #2563eb;
+        background: #001E5B;
         top: 8%;
         left: 8%;
     }
 
     .shape-2 {
-        background: #f43f5e;
+        background: #E9146C;
         top: 55%;
         right: 8%;
         animation-delay: -4s;
     }
 
     .shape-3 {
-        background: #60a5fa;
+        background: #E9146C;
         bottom: 5%;
         left: 35%;
         animation-delay: -8s;
@@ -150,7 +151,7 @@
         background: rgba(255, 255, 255, .78);
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
-        border-bottom: 1px solid rgba(226, 232, 240, .8);
+        border-bottom: 1px solid rgba(227, 217, 239, .8);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -159,7 +160,7 @@
     }
 
     body.dark-mode .admin-header {
-        background: rgba(15, 23, 42, .82);
+        background: rgba(0, 18, 61, .82);
         border-color: rgba(255, 255, 255, .08);
     }
 
@@ -219,53 +220,64 @@
     ========================================================== */
 
     .page-hero {
-        background: linear-gradient(
-            135deg,
-            rgba(255,255,255,.96),
-            rgba(239,246,255,.92)
-        );
-        border: 1px solid rgba(226,232,240,.9);
+        background: linear-gradient(135deg, #001E5B 0%, #00123D 60%, #00123D 100%);
+        border: none;
         border-radius: var(--radius);
-        padding: 1.8rem 2rem;
-        box-shadow: var(--shadow);
+        padding: 2rem 2.2rem;
+        box-shadow: 0 25px 55px rgba(0, 30, 91, .28);
         margin-bottom: 1.5rem;
         position: relative;
         overflow: hidden;
     }
 
     body.dark-mode .page-hero {
-        background: linear-gradient(
-            135deg,
-            rgba(30,41,59,.96),
-            rgba(30,41,59,.85)
-        );
-        border-color: rgba(255,255,255,.08);
+        background: linear-gradient(135deg, #001E5B 0%, #00123D 60%, #00123D 100%);
+        border-color: transparent;
+    }
+
+    .page-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 12% 15%, rgba(233, 20, 108, .22), transparent 42%),
+            radial-gradient(circle at 92% 90%, rgba(233, 20, 108, .14), transparent 40%);
+        pointer-events: none;
     }
 
     .page-hero::after {
-        content: "💰";
+        content: "";
         position: absolute;
         right: 2rem;
         top: 50%;
         transform: translateY(-50%);
-        font-size: 5rem;
-        opacity: .08;
+        width: 5rem;
+        height: 5rem;
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 50%;
+        opacity: .14;
+        pointer-events: none;
     }
 
     .page-hero h2 {
+        position: relative;
+        z-index: 1;
         font-size: 1.65rem;
         font-weight: 800;
         margin-bottom: .45rem;
+        color: #fff;
     }
 
     .page-hero p {
-        color: var(--text-color);
+        position: relative;
+        z-index: 1;
+        color: rgba(255,255,255,0.75);
         line-height: 1.7;
         max-width: 760px;
     }
 
     body.dark-mode .page-hero p {
-        color: #94a3b8;
+        color: rgba(255,255,255,0.72);
     }
 
     /* ==========================================================
@@ -397,7 +409,7 @@
 
     body.dark-mode .filter-input,
     body.dark-mode .filter-select {
-        background: #0f172a;
+        background: #00123D;
         color: var(--dark-text);
         border-color: rgba(255,255,255,.1);
     }
@@ -405,7 +417,7 @@
     .filter-input:focus,
     .filter-select:focus {
         border-color: var(--primary-color);
-        box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+        box-shadow: 0 0 0 3px rgba(0, 30, 91,.1);
     }
 
     /* ==========================================================
@@ -424,7 +436,7 @@
     }
 
     .payments-table th {
-        background: #f8fafc;
+        background: #F8FAFF;
         color: var(--muted-color);
         font-size: .72rem;
         font-weight: 800;
@@ -436,7 +448,7 @@
     }
 
     body.dark-mode .payments-table th {
-        background: #172033;
+        background: #00123D;
     }
 
     .payments-table td {
@@ -459,7 +471,7 @@
     }
 
     body.dark-mode .payments-table tbody tr:hover {
-        background: rgba(37,99,235,.08);
+        background: rgba(0, 30, 91,.08);
     }
 
     .member-cell {
@@ -473,7 +485,7 @@
         height: 40px;
         border-radius: 50%;
         object-fit: cover;
-        background: #e2e8f0;
+        background: #DCE6F7;
     }
 
     .member-name {
@@ -499,7 +511,7 @@
     }
 
     body.dark-mode .transaction {
-        color: #cbd5e1;
+        color: #DCE6F7;
     }
 
     .payment-type {
@@ -678,7 +690,7 @@
 }
 
 .profile-back-button:hover {
-    background: #f1f5f9;
+    background: #EEF3FF;
     transform: translateX(-2px);
 }
 
@@ -734,9 +746,9 @@
 
         <!-- HERO -->
 
-        <section class="page-hero">
+        <section class="page-hero" data-ac-animate="scale">
 
-            <h2>💰 Gestion des paiements</h2>
+            <h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5"/><path d="M8 5v6M6.5 7h3M13 5.5a5 5 0 0 1 0 9.5M13 19a5 5 0 0 0 5-5"/></svg> Gestion des paiements</h2>
 
             <p>
                 Consultez et suivez les paiements effectués
@@ -749,12 +761,12 @@
 
         <!-- STATISTIQUES -->
 
-        <section class="stats-grid">
+        <section class="stats-grid" data-ac-stagger>
 
             <div class="stat-card">
 
                 <div class="stat-icon">
-                    💰
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5"/><path d="M8 5v6M6.5 7h3M13 5.5a5 5 0 0 1 0 9.5M13 19a5 5 0 0 0 5-5"/></svg>
                 </div>
 
                 <div class="stat-info">
@@ -774,7 +786,7 @@
             <div class="stat-card">
 
                 <div class="stat-icon">
-                    💳
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
                 </div>
 
                 <div class="stat-info">
@@ -794,7 +806,7 @@
             <div class="stat-card">
 
                 <div class="stat-icon">
-                    ✅
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
                 </div>
 
                 <div class="stat-info">
@@ -814,7 +826,7 @@
             <div class="stat-card">
 
                 <div class="stat-icon">
-                    ⏳
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
                 </div>
 
                 <div class="stat-info">
@@ -841,7 +853,7 @@
 
                 <div class="section-title">
 
-                    <h2>💳 Historique des paiements</h2>
+                    <h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg> Historique des paiements</h2>
 
                     <p>
                         Tous les paiements effectués par les membres.
@@ -855,7 +867,7 @@
                         type="search"
                         id="paymentSearch"
                         class="filter-input"
-                        placeholder="🔎 Rechercher..."
+                        placeholder="Rechercher..."
                     >
 
                     <select
@@ -867,15 +879,15 @@
                         </option>
 
                         <option value="confirmed">
-                            ✅ Confirmés
+                            Confirmés
                         </option>
 
                         <option value="pending">
-                            ⏳ En attente
+                            En attente
                         </option>
 
                         <option value="rejected">
-                            ❌ Rejetés
+                            Rejetés
                         </option>
                     </select>
 
@@ -928,7 +940,7 @@
                                 <div class="empty-state">
 
                                     <div class="empty-icon">
-                                        💳
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
                                     </div>
 
                                     <h3>
@@ -955,7 +967,7 @@
         </section>
 
         <footer class="admin-footer">
-            ✝️ Alliance Chrétienne · Administration
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M6 9h12"/></svg> Alliance Chrétienne · Administration
         </footer>
 
     </div>
@@ -1016,5 +1028,6 @@
 
 <script src="js/admin-paiements.js"></script>
 
+<script src="js/ac-animations.js"></script>
 </body>
 </html>

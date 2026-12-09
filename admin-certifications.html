@@ -7,26 +7,27 @@
 
     <title>Certifications - Alliance Chrétienne</title>
 
-    <style>
+    <link rel="stylesheet" href="css/alliance-theme.css">
+<style>
         :root {
-            --primary-color: #2563eb;
-            --primary-light: #eff6ff;
-            --accent-pink: #f43f5e;
-            --accent-pink-light: #fff1f2;
-            --dark-color: #1e293b;
-            --text-color: #475569;
+            --primary-color: #001E5B;
+            --primary-light: #EEF3FF;
+            --accent-pink: #E9146C;
+            --accent-pink-light: #FFF0F6;
+            --dark-color: #001E5B;
+            --text-color: #52688F;
             --white: #ffffff;
-            --border-color: #e2e8f0;
+            --border-color: #DCE6F7;
             --success-color: #10b981;
             --warning-color: #f59e0b;
             --danger-color: #ef4444;
 
-            --shadow: 0 20px 40px rgba(244, 63, 94, 0.08);
+            --shadow: 0 20px 40px rgba(233, 20, 108, 0.08);
             --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
 
-            --dark-bg: #0f172a;
-            --dark-card: #1e293b;
-            --dark-text: #e2e8f0;
+            --dark-bg: #00123D;
+            --dark-card: #001E5B;
+            --dark-text: #DCE6F7;
         }
 
         * {
@@ -44,7 +45,7 @@
             font-family: system-ui, -apple-system, BlinkMacSystemFont,
                 "Segoe UI", Roboto, sans-serif;
 
-            background: #fff8f8;
+            background: #F8FAFF;
             color: var(--text-color);
 
             position: relative;
@@ -79,8 +80,8 @@
             background:
                 linear-gradient(
                     135deg,
-                    rgba(244, 63, 94, 0.08),
-                    rgba(37, 99, 235, 0.06)
+                    rgba(233, 20, 108, 0.08),
+                    rgba(0, 30, 91, 0.06)
                 );
 
             backdrop-filter: blur(5px);
@@ -132,8 +133,8 @@
             background:
                 linear-gradient(
                     135deg,
-                    rgba(244, 63, 94, 0.12),
-                    rgba(37, 99, 235, 0.10)
+                    rgba(233, 20, 108, 0.12),
+                    rgba(0, 30, 91, 0.10)
                 );
         }
 
@@ -179,8 +180,8 @@
         }
 
         body.dark-mode header {
-            background: rgba(30, 41, 59, 0.95);
-            border-bottom-color: rgba(148, 163, 184, 0.2);
+            background: rgba(0, 18, 61, 0.95);
+            border-bottom-color: rgba(113, 131, 165, 0.2);
         }
 
         .navbar {
@@ -234,7 +235,7 @@
                 linear-gradient(
                     135deg,
                     var(--accent-pink),
-                    #ec4899
+                    #E9146C
                 );
 
             color: white;
@@ -246,7 +247,7 @@
             font-weight: 800;
 
             box-shadow:
-                0 4px 15px rgba(244, 63, 94, 0.25);
+                0 4px 15px rgba(233, 20, 108, 0.25);
         }
 
         .dark-mode-toggle {
@@ -256,7 +257,7 @@
             border: none;
             border-radius: 50%;
 
-            background: #f1f5f9;
+            background: #EEF3FF;
 
             cursor: pointer;
 
@@ -270,7 +271,7 @@
         }
 
         body.dark-mode .dark-mode-toggle {
-            background: rgba(148, 163, 184, 0.18);
+            background: rgba(113, 131, 165, 0.18);
         }
 
         .dark-mode-toggle:hover {
@@ -294,17 +295,36 @@
         }
 
         .page-intro {
+            position: relative;
+            overflow: hidden;
             text-align: center;
             margin-bottom: 2rem;
+            padding: 2.3rem 2rem;
+            border-radius: 1.6rem;
+            background: linear-gradient(135deg, var(--primary-color, #001E5B) 0%, #00123D 60%, #00123D 100%);
+            box-shadow: 0 25px 55px rgba(0, 30, 91, .28);
 
             animation: slideInUp 0.7s ease-out;
         }
 
+        .page-intro::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 12% 15%, rgba(233, 20, 108, .22), transparent 42%),
+                radial-gradient(circle at 92% 90%, rgba(233, 20, 108, .14), transparent 40%);
+            pointer-events: none;
+        }
+
+        .page-intro h2,
+        .page-intro p { position: relative; z-index: 1; }
+
         .page-intro h2 {
-            font-size: 2.35rem;
+            font-size: 2.1rem;
             font-weight: 800;
 
-            color: var(--dark-color);
+            color: #fff;
 
             margin-bottom: 0.65rem;
         }
@@ -314,30 +334,21 @@
         }
 
         .page-intro h2 span {
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--accent-pink),
-                    #ec4899
-                );
-
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--accent-pink, #E9146C);
         }
 
         .page-intro p {
             max-width: 720px;
             margin: auto;
 
-            color: var(--text-color);
+            color: rgba(255,255,255,0.75);
 
             line-height: 1.6;
             font-size: 1rem;
         }
 
         body.dark-mode .page-intro p {
-            color: #cbd5e1;
+            color: rgba(255,255,255,0.72);
         }
 
         /* =========================================================
@@ -359,7 +370,7 @@
 
             background: rgba(255, 255, 255, 0.9);
 
-            border: 1px solid rgba(244, 63, 94, 0.12);
+            border: 1px solid rgba(233, 20, 108, 0.12);
 
             border-radius: 1.25rem;
 
@@ -375,8 +386,8 @@
         }
 
         body.dark-mode .stat {
-            background: rgba(30, 41, 59, 0.82);
-            border-color: rgba(148, 163, 184, 0.15);
+            background: rgba(0, 18, 61, 0.82);
+            border-color: rgba(113, 131, 165, 0.15);
         }
 
         .stat:nth-child(1) {
@@ -395,7 +406,7 @@
             transform: translateY(-5px);
 
             box-shadow:
-                0 15px 35px rgba(244, 63, 94, 0.12);
+                0 15px 35px rgba(233, 20, 108, 0.12);
         }
 
         .stat-number {
@@ -417,14 +428,14 @@
         .stat-label {
             margin-top: 0.3rem;
 
-            color: #64748b;
+            color: #52688F;
 
             font-size: 0.9rem;
             font-weight: 600;
         }
 
         body.dark-mode .stat-label {
-            color: #94a3b8;
+            color: #7183A5;
         }
 
         /* =========================================================
@@ -449,7 +460,7 @@
 
             font-weight: 700;
 
-            border: 1px solid rgba(244, 63, 94, 0.12);
+            border: 1px solid rgba(233, 20, 108, 0.12);
 
             box-shadow: var(--shadow-sm);
         }
@@ -458,13 +469,13 @@
             background:
                 linear-gradient(
                     135deg,
-                    rgba(244, 63, 94, 0.12),
-                    rgba(37, 99, 235, 0.12)
+                    rgba(233, 20, 108, 0.12),
+                    rgba(0, 30, 91, 0.12)
                 );
 
-            color: #bfdbfe;
+            color: #DCE6F7;
 
-            border-color: rgba(244, 63, 94, 0.2);
+            border-color: rgba(233, 20, 108, 0.2);
         }
 
         /* =========================================================
@@ -500,15 +511,15 @@
         }
 
         body.dark-mode .request-card {
-            background: rgba(30, 41, 59, 0.88);
-            border-color: rgba(148, 163, 184, 0.16);
+            background: rgba(0, 18, 61, 0.88);
+            border-color: rgba(113, 131, 165, 0.16);
         }
 
         .request-card:hover {
             transform: translateY(-4px);
 
             box-shadow:
-                0 18px 40px rgba(37, 99, 235, 0.10);
+                0 18px 40px rgba(0, 30, 91, 0.10);
         }
 
         .request-card.pending {
@@ -550,7 +561,7 @@
 
             object-fit: cover;
 
-            background: #e2e8f0;
+            background: #DCE6F7;
 
             border: 3px solid white;
 
@@ -561,7 +572,7 @@
         }
 
         body.dark-mode .avatar {
-            border-color: #334155;
+            border-color: #001E5B;
         }
 
         .member-info {
@@ -583,7 +594,7 @@
         }
 
         .member-location {
-            color: #64748b;
+            color: #52688F;
 
             margin-top: 0.3rem;
 
@@ -591,7 +602,7 @@
         }
 
         body.dark-mode .member-location {
-            color: #94a3b8;
+            color: #7183A5;
         }
 
         .status-badge {
@@ -654,24 +665,24 @@
         }
 
         .info {
-            background: #f8fafc;
+            background: #F8FAFF;
 
             padding: 0.9rem;
 
             border-radius: 0.8rem;
 
-            border: 1px solid #edf0f4;
+            border: 1px solid #EEF3FF;
         }
 
         body.dark-mode .info {
-            background: rgba(15, 23, 42, 0.45);
-            border-color: rgba(148, 163, 184, 0.12);
+            background: rgba(0, 18, 61, 0.45);
+            border-color: rgba(113, 131, 165, 0.12);
         }
 
         .info-label {
             display: block;
 
-            color: #64748b;
+            color: #52688F;
 
             font-size: 0.78rem;
 
@@ -681,7 +692,7 @@
         }
 
         body.dark-mode .info-label {
-            color: #94a3b8;
+            color: #7183A5;
         }
 
         .info-value {
@@ -791,8 +802,8 @@
             background:
                 linear-gradient(
                     135deg,
-                    #64748b,
-                    #475569
+                    #52688F,
+                    #52688F
                 );
         }
 
@@ -800,8 +811,8 @@
             background:
                 linear-gradient(
                     135deg,
-                    #2563eb,
-                    #1d4ed8
+                    #001E5B,
+                    #00123D
                 );
         }
 
@@ -828,7 +839,7 @@
 
             text-align: center;
 
-            color: #64748b;
+            color: #52688F;
 
             box-shadow: var(--shadow-sm);
 
@@ -837,9 +848,9 @@
 
         body.dark-mode .loading,
         body.dark-mode .empty {
-            background: rgba(30, 41, 59, 0.85);
-            border-color: rgba(148, 163, 184, 0.15);
-            color: #94a3b8;
+            background: rgba(0, 18, 61, 0.85);
+            border-color: rgba(113, 131, 165, 0.15);
+            color: #7183A5;
         }
 
         /* =========================================================
@@ -877,7 +888,7 @@
         }
 
         body.dark-mode .alert {
-            background: #1e293b;
+            background: #001E5B;
         }
 
         .alert-success {
@@ -892,7 +903,7 @@
 
         .alert-info {
             color: #1e40af;
-            border-left: 5px solid #2563eb;
+            border-left: 5px solid #001E5B;
         }
 
         .alert-warning {
@@ -910,7 +921,7 @@
             inset: 0;
 
             background:
-                rgba(15, 23, 42, 0.72);
+                rgba(0, 18, 61, 0.72);
 
             backdrop-filter: blur(7px);
 
@@ -952,7 +963,7 @@
 
             border:
                 1px solid
-                rgba(244, 63, 94, 0.12);
+                rgba(233, 20, 108, 0.12);
 
             animation:
                 modalIn
@@ -960,8 +971,8 @@
         }
 
         body.dark-mode .modal-content {
-            background: #1e293b;
-            border-color: rgba(148, 163, 184, 0.15);
+            background: #001E5B;
+            border-color: rgba(113, 131, 165, 0.15);
             color: var(--dark-text);
         }
 
@@ -978,9 +989,9 @@
 
             border: none;
 
-            background: #f1f5f9;
+            background: #EEF3FF;
 
-            color: #334155;
+            color: #001E5B;
 
             border-radius: 50%;
 
@@ -995,7 +1006,7 @@
         }
 
         body.dark-mode .modal-close {
-            background: rgba(148, 163, 184, 0.15);
+            background: rgba(113, 131, 165, 0.15);
             color: white;
         }
 
@@ -1030,7 +1041,7 @@
 
             border-radius: 1rem;
 
-            background: #f1f5f9;
+            background: #EEF3FF;
 
             margin-top: 1rem;
 
@@ -1039,7 +1050,7 @@
         }
 
         body.dark-mode .proof-image {
-            background: #0f172a;
+            background: #00123D;
         }
 
         /* =========================================================
@@ -1053,18 +1064,18 @@
         }
 
         .profile-detail {
-            background: #f8fafc;
+            background: #F8FAFF;
 
             padding: 0.9rem;
 
             border-radius: 0.8rem;
 
-            border: 1px solid #edf0f4;
+            border: 1px solid #EEF3FF;
         }
 
         body.dark-mode .profile-detail {
-            background: rgba(15, 23, 42, 0.45);
-            border-color: rgba(148, 163, 184, 0.12);
+            background: rgba(0, 18, 61, 0.45);
+            border-color: rgba(113, 131, 165, 0.12);
         }
 
         /* =========================================================
@@ -1090,9 +1101,9 @@
 
             margin-top: 0.7rem;
 
-            background: #fafbfc;
+            background: #F8FAFF;
 
-            color: #111827;
+            color: #00123D;
 
             outline: none;
 
@@ -1100,9 +1111,9 @@
         }
 
         body.dark-mode .reject-form textarea {
-            background: rgba(148, 163, 184, 0.08);
+            background: rgba(113, 131, 165, 0.08);
             color: white;
-            border-color: rgba(148, 163, 184, 0.2);
+            border-color: rgba(113, 131, 165, 0.2);
         }
 
         .reject-form textarea:focus {
@@ -1110,7 +1121,7 @@
 
             box-shadow:
                 0 0 0 4px
-                rgba(244, 63, 94, 0.12);
+                rgba(233, 20, 108, 0.12);
         }
 
         .modal-actions {
@@ -1153,13 +1164,13 @@
         }
 
         .btn-cancel {
-            background: #e2e8f0;
+            background: #DCE6F7;
 
-            color: #1e293b;
+            color: #001E5B;
         }
 
         body.dark-mode .btn-cancel {
-            background: rgba(148, 163, 184, 0.16);
+            background: rgba(113, 131, 165, 0.16);
             color: white;
         }
 
@@ -1171,13 +1182,13 @@
                 1rem
                 2rem;
 
-            color: #64748b;
+            color: #52688F;
 
             font-size: 0.85rem;
         }
 
         body.dark-mode .admin-footer {
-            color: #94a3b8;
+            color: #7183A5;
         }
 
         .admin-footer strong {
@@ -1380,7 +1391,7 @@
 }
 
 .profile-back-button:hover {
-    background: #f1f5f9;
+    background: #EEF3FF;
     transform: translateX(-2px);
 }
 
@@ -1427,10 +1438,10 @@
     <main class="container">
 
 
-        <section class="page-intro">
+        <section class="page-intro" data-ac-animate="scale">
 
             <h2>
-                🔵 Gestion des
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#001E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><path d="M12 3 19 6v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg> Gestion des
                 <span>certifications</span>
             </h2>
 
@@ -1508,7 +1519,7 @@
             style="display:none;"
         >
 
-            ☑️
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#001E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m7 12 3 3 7-7"/></svg>
 
             <span id="selectedCount">
                 0
@@ -1523,11 +1534,11 @@
              DEMANDES
         ====================================================== -->
 
-        <div id="certificationsContainer">
+        <div id="certificationsContainer" data-ac-stagger>
 
             <div class="loading">
 
-                ⏳ Chargement des demandes de certification...
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#001E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Chargement des demandes de certification...
 
             </div>
 
@@ -1592,7 +1603,7 @@
             </button>
 
             <h2>
-                👤 Profil du membre
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#001E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg> Profil du membre
             </h2>
 
             <div
@@ -1627,7 +1638,7 @@
             </button>
 
             <h2>
-                ❌ Refuser la certification
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg> Refuser la certification
             </h2>
 
             <div class="reject-form">
@@ -1659,7 +1670,7 @@
                         class="btn-confirm-reject"
                         id="confirmRejectButton"
                     >
-                        ❌ Confirmer le refus
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg> Confirmer le refus
                     </button>
 
                 </div>
@@ -1678,7 +1689,7 @@
     <footer class="admin-footer">
 
         <p>
-            ✝️ <strong>Alliance Chrétienne</strong>
+            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E9146C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-4px;flex-shrink:0"><path d="M12 3v18M7 8h10"/></svg> <strong>Alliance Chrétienne</strong>
             — Espace administration
         </p>
 
@@ -1800,5 +1811,6 @@
 
     <script src="js/admin-certifications.js"></script>
 
+<script src="js/ac-animations.js"></script>
 </body>
 </html>

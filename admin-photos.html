@@ -16,33 +16,34 @@
         rel="stylesheet"
         href="css/style.css"
     >
+<link rel="stylesheet" href="css/alliance-theme.css">
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
 
         :root {
-            --primary-color: #2563eb;
-            --primary-light: #eff6ff;
+            --primary-color: #001E5B;
+            --primary-light: #EEF3FF;
 
-            --accent-pink: #f43f5e;
-            --accent-pink-light: #fff1f2;
+            --accent-pink: #E9146C;
+            --accent-pink-light: #FFF0F6;
 
-            --dark-color: #1e293b;
-            --text-color: #475569;
+            --dark-color: #001E5B;
+            --text-color: #52688F;
 
             --white: #ffffff;
 
-            --border-color: #e2e8f0;
+            --border-color: #DCE6F7;
 
             --success-color: #10b981;
 
-            --shadow: 0 20px 40px rgba(244, 63, 94, 0.08);
+            --shadow: 0 20px 40px rgba(233, 20, 108, 0.08);
             --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03);
 
-            --dark-bg: #0f172a;
-            --dark-card: #1e293b;
-            --dark-text: #e2e8f0;
+            --dark-bg: #00123D;
+            --dark-card: #001E5B;
+            --dark-text: #DCE6F7;
         }
 
         * {
@@ -56,7 +57,7 @@
         }
 
         body {
-            background-color: #fff8f8;
+            background-color: #F8FAFF;
             color: var(--text-color);
 
             font-family:
@@ -103,8 +104,8 @@
             background:
                 linear-gradient(
                     135deg,
-                    rgba(244, 63, 94, 0.08),
-                    rgba(37, 99, 235, 0.06)
+                    rgba(233, 20, 108, 0.08),
+                    rgba(0, 30, 91, 0.06)
                 );
 
             backdrop-filter: blur(5px);
@@ -158,8 +159,8 @@
             background:
                 linear-gradient(
                     135deg,
-                    rgba(244, 63, 94, 0.12),
-                    rgba(37, 99, 235, 0.10)
+                    rgba(233, 20, 108, 0.12),
+                    rgba(0, 30, 91, 0.10)
                 );
         }
 
@@ -235,10 +236,10 @@
 
         body.dark-mode header {
             background-color:
-                rgba(30, 41, 59, 0.95);
+                rgba(0, 18, 61, 0.95);
 
             border-bottom-color:
-                rgba(148, 163, 184, 0.2);
+                rgba(113, 131, 165, 0.2);
         }
 
         .navbar {
@@ -298,7 +299,7 @@
         }
 
         .dark-mode-toggle {
-            background: #eff6ff;
+            background: #EEF3FF;
 
             border: none;
 
@@ -321,7 +322,7 @@
 
         body.dark-mode .dark-mode-toggle {
             background:
-                rgba(148, 163, 184, 0.2);
+                rgba(113, 131, 165, 0.2);
         }
 
         .dark-mode-toggle:hover {
@@ -347,7 +348,7 @@
                 linear-gradient(
                     135deg,
                     var(--accent-pink),
-                    #e11d48
+                    #E9146C
                 );
 
             color: var(--white);
@@ -360,7 +361,7 @@
 
             box-shadow:
                 0 4px 15px
-                rgba(244, 63, 94, 0.3);
+                rgba(233, 20, 108, 0.3);
         }
 
         .btn-back:hover {
@@ -369,7 +370,7 @@
 
             box-shadow:
                 0 6px 20px
-                rgba(244, 63, 94, 0.4);
+                rgba(233, 20, 108, 0.4);
         }
 
         .photos-admin-container {
@@ -382,6 +383,8 @@
         }
 
         .photos-admin-header {
+            position: relative;
+            overflow: hidden;
             display: flex;
 
             justify-content:
@@ -392,6 +395,10 @@
             gap: 1rem;
 
             margin-bottom: 2rem;
+            padding: 2rem 2.2rem;
+            border-radius: 1.6rem;
+            background: linear-gradient(135deg, var(--primary-color, #001E5B) 0%, #00123D 60%, #00123D 100%);
+            box-shadow: 0 25px 55px rgba(0, 30, 91, .28);
 
             flex-wrap: wrap;
 
@@ -399,12 +406,24 @@
                 slideInUp 0.8s ease-out;
         }
 
+        .photos-admin-header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 12% 15%, rgba(233, 20, 108, .22), transparent 42%),
+                radial-gradient(circle at 92% 90%, rgba(233, 20, 108, .14), transparent 40%);
+            pointer-events: none;
+        }
+
+        .photos-admin-title { position: relative; z-index: 1; }
+
         .photos-admin-title h1 {
             margin: 0;
 
-            color: var(--dark-color);
+            color: #fff;
 
-            font-size: 2.3rem;
+            font-size: 2.1rem;
 
             line-height: 1.2;
 
@@ -417,23 +436,13 @@
         }
 
         .photos-admin-title h1 span {
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--accent-pink),
-                    #ec4899
-                );
-
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-
-            background-clip: text;
+            color: var(--accent-pink, #E9146C);
         }
 
         .photos-admin-title p {
             margin-top: 0.7rem;
 
-            color: var(--text-color);
+            color: rgba(255,255,255,0.75);
 
             font-size: 1rem;
 
@@ -442,7 +451,7 @@
 
         body.dark-mode
         .photos-admin-title p {
-            color: #cbd5e1;
+            color: rgba(255,255,255,0.72);
         }
 
         .photos-info-banner {
@@ -467,7 +476,7 @@
 
             border:
                 1px solid
-                rgba(244, 63, 94, 0.2);
+                rgba(233, 20, 108, 0.2);
 
             backdrop-filter: blur(10px);
 
@@ -484,12 +493,12 @@
             background:
                 linear-gradient(
                     135deg,
-                    rgba(244, 63, 94, 0.15),
-                    rgba(37, 99, 235, 0.15)
+                    rgba(233, 20, 108, 0.15),
+                    rgba(0, 30, 91, 0.15)
                 );
 
             border-color:
-                rgba(244, 63, 94, 0.3);
+                rgba(233, 20, 108, 0.3);
         }
 
         .photos-info-banner:hover {
@@ -498,7 +507,7 @@
 
             box-shadow:
                 0 8px 20px
-                rgba(244, 63, 94, 0.12);
+                rgba(233, 20, 108, 0.12);
         }
 
         .photos-info-icon {
@@ -520,14 +529,14 @@
                 linear-gradient(
                     135deg,
                     var(--accent-pink),
-                    #ec4899
+                    #E9146C
                 );
 
             color: white;
 
             box-shadow:
                 0 4px 12px
-                rgba(244, 63, 94, 0.25);
+                rgba(233, 20, 108, 0.25);
         }
 
         .photos-info-banner strong {
@@ -571,7 +580,7 @@
 
             border:
                 1px solid
-                rgba(244, 63, 94, 0.08);
+                rgba(233, 20, 108, 0.08);
 
             backdrop-filter: blur(10px);
 
@@ -585,10 +594,10 @@
         body.dark-mode
         .photo-stat-card {
             background:
-                rgba(30, 41, 59, 0.75);
+                rgba(0, 18, 61, 0.75);
 
             border-color:
-                rgba(148, 163, 184, 0.15);
+                rgba(113, 131, 165, 0.15);
         }
 
         .photo-stat-card:hover {
@@ -597,7 +606,7 @@
 
             box-shadow:
                 0 12px 25px
-                rgba(244, 63, 94, 0.12);
+                rgba(233, 20, 108, 0.12);
         }
 
         .photo-stat-card:nth-child(1) {
@@ -699,10 +708,10 @@
         body.dark-mode
         .photos-filters select {
             background:
-                rgba(30, 41, 59, 0.75);
+                rgba(0, 18, 61, 0.75);
 
             border-color:
-                rgba(148, 163, 184, 0.2);
+                rgba(113, 131, 165, 0.2);
 
             color: var(--dark-text);
         }
@@ -716,7 +725,7 @@
 
             box-shadow:
                 0 0 0 4px
-                rgba(244, 63, 94, 0.15);
+                rgba(233, 20, 108, 0.15);
 
             transform:
                 scale(1.01);
@@ -751,7 +760,7 @@
 
             border:
                 1px solid
-                rgba(244, 63, 94, 0.08);
+                rgba(233, 20, 108, 0.08);
 
             transition:
                 all 0.35s ease;
@@ -763,10 +772,10 @@
         body.dark-mode
         .photo-moderation-card {
             background:
-                rgba(30, 41, 59, 0.82);
+                rgba(0, 18, 61, 0.82);
 
             border-color:
-                rgba(148, 163, 184, 0.15);
+                rgba(113, 131, 165, 0.15);
         }
 
         .photo-moderation-card:hover {
@@ -775,7 +784,7 @@
 
             box-shadow:
                 0 18px 35px
-                rgba(244, 63, 94, 0.14);
+                rgba(233, 20, 108, 0.14);
         }
 
         .photo-preview {
@@ -788,8 +797,8 @@
             background:
                 linear-gradient(
                     135deg,
-                    #f8fafc,
-                    #fff1f2
+                    #F8FAFF,
+                    #FFF0F6
                 );
 
             overflow: hidden;
@@ -802,7 +811,7 @@
             background:
                 linear-gradient(
                     135deg,
-                    #1e293b,
+                    #001E5B,
                     #312e3b
                 );
         }
@@ -877,8 +886,8 @@
             background:
                 linear-gradient(
                     135deg,
-                    #f43f5e,
-                    #e11d48
+                    #E9146C,
+                    #E9146C
                 );
         }
 
@@ -976,20 +985,20 @@
                 linear-gradient(
                     135deg,
                     var(--accent-pink),
-                    #e11d48
+                    #E9146C
                 );
 
             color: white;
 
             box-shadow:
                 0 4px 12px
-                rgba(244, 63, 94, 0.2);
+                rgba(233, 20, 108, 0.2);
         }
 
         .photo-reject-btn:hover {
             box-shadow:
                 0 7px 18px
-                rgba(244, 63, 94, 0.3);
+                rgba(233, 20, 108, 0.3);
         }
 
         .photo-view-btn {
@@ -1001,30 +1010,30 @@
 
             border:
                 1px solid
-                rgba(37, 99, 235, 0.1);
+                rgba(0, 30, 91, 0.1);
         }
 
         body.dark-mode
         .photo-view-btn {
             background:
-                rgba(37, 99, 235, 0.15);
+                rgba(0, 30, 91, 0.15);
 
             color:
-                #93c5fd;
+                #FF8AB8;
 
             border-color:
-                rgba(37, 99, 235, 0.2);
+                rgba(0, 30, 91, 0.2);
         }
 
         .photo-view-btn:hover {
             background:
-                #dbeafe;
+                #EEF3FF;
         }
 
         body.dark-mode
         .photo-view-btn:hover {
             background:
-                rgba(37, 99, 235, 0.25);
+                rgba(0, 30, 91, 0.25);
         }
 
         .photo-modal {
@@ -1035,7 +1044,7 @@
             inset: 0;
 
             background:
-                rgba(15, 23, 42, 0.88);
+                rgba(0, 18, 61, 0.88);
 
             backdrop-filter:
                 blur(8px);
@@ -1132,7 +1141,7 @@
                 linear-gradient(
                     135deg,
                     var(--accent-pink),
-                    #e11d48
+                    #E9146C
                 );
 
             color: white;
@@ -1146,7 +1155,7 @@
 
             box-shadow:
                 0 5px 15px
-                rgba(244, 63, 94, 0.3);
+                rgba(233, 20, 108, 0.3);
         }
 
         .photo-modal-close:hover {
@@ -1172,7 +1181,7 @@
 
             border:
                 1px solid
-                rgba(244, 63, 94, 0.08);
+                rgba(233, 20, 108, 0.08);
 
             box-shadow:
                 var(--shadow-sm);
@@ -1183,18 +1192,18 @@
         body.dark-mode
         .photos-empty {
             background:
-                rgba(30, 41, 59, 0.7);
+                rgba(0, 18, 61, 0.7);
 
             border-color:
-                rgba(148, 163, 184, 0.15);
+                rgba(113, 131, 165, 0.15);
         }
 
         .admin-footer {
             background:
                 linear-gradient(
                     135deg,
-                    #1e293b,
-                    #0f172a
+                    #001E5B,
+                    #00123D
                 );
 
             color: white;
@@ -1214,7 +1223,7 @@
                 0.4rem 0;
 
             color:
-                #94a3b8;
+                #7183A5;
 
             font-size:
                 0.85rem;
@@ -1418,7 +1427,7 @@
 }
 
 .profile-back-button:hover {
-    background: #f1f5f9;
+    background: #EEF3FF;
     transform: translateX(-2px);
 }
 
@@ -1464,12 +1473,12 @@
 
     <main class="photos-admin-container">
 
-        <header class="photos-admin-header">
+        <header class="photos-admin-header" data-ac-animate="scale">
 
             <div class="photos-admin-title">
 
                 <h1>
-                    📷 Modération des
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="15" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="m8 6 1.5-2h5L16 6"/></svg> Modération des
                     <span>photos</span>
                 </h1>
 
@@ -1485,7 +1494,7 @@
         <div class="photos-info-banner">
 
             <div class="photos-info-icon">
-                🔐
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
             </div>
 
             <p>
@@ -1499,13 +1508,13 @@
 
         </div>
 
-        <section class="photos-stats-grid">
+        <section class="photos-stats-grid" data-ac-stagger>
 
 
             <div class="photo-stat-card">
 
                 <div class="photo-stat-icon">
-                    📷
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="15" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="m8 6 1.5-2h5L16 6"/></svg>
                 </div>
 
                 <div
@@ -1525,7 +1534,7 @@
             <div class="photo-stat-card">
 
                 <div class="photo-stat-icon">
-                    ⏳
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
                 </div>
 
                 <div
@@ -1545,7 +1554,7 @@
             <div class="photo-stat-card">
 
                 <div class="photo-stat-icon">
-                    ✅
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
                 </div>
 
                 <div
@@ -1565,7 +1574,7 @@
             <div class="photo-stat-card">
 
                 <div class="photo-stat-icon">
-                    ❌
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>
                 </div>
 
                 <div
@@ -1592,7 +1601,7 @@
                 <input
                     type="search"
                     id="photoSearch"
-                    placeholder="🔎 Rechercher un membre..."
+                    placeholder="Rechercher un membre..."
                 >
 
             </div>
@@ -1605,15 +1614,15 @@
                 </option>
 
                 <option value="pending">
-                    ⏳ En attente
+                    En attente
                 </option>
 
                 <option value="approved">
-                    ✅ Approuvées
+                    Approuvées
                 </option>
 
                 <option value="rejected">
-                    ❌ Rejetées
+                    Rejetées
                 </option>
 
             </select>
@@ -1628,7 +1637,7 @@
 
             <div class="photos-empty">
 
-                ⏳ Chargement des photos...
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Chargement des photos...
 
             </div>
 
@@ -1666,7 +1675,7 @@
     <footer class="admin-footer">
 
         <p>
-            ✝️ <strong>Alliance Chrétienne</strong>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M5 10h14"/></svg> <strong>Alliance Chrétienne</strong>
         </p>
 
         <p>
@@ -1763,6 +1772,7 @@
     <script src="js/admin-photos.js"></script>
 
 
+<script src="js/ac-animations.js"></script>
 </body>
 
 </html>

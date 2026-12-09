@@ -62,7 +62,13 @@ async function loadLanguage(lang = 'fr') {
 
                 if (value !== undefined && value !== null) {
 
-                    element.textContent = value;
+                    const textTarget = element.querySelector('[data-i18n-text]');
+
+                    if (textTarget) {
+                        textTarget.textContent = value;
+                    } else {
+                        element.textContent = value;
+                    }
 
                 } else {
 
