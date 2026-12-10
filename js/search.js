@@ -1,6 +1,92 @@
 let allProfiles = [];
 let currentUser = null;
 let isProfileAdvancing = false;
+let currentPresenceFilter = 'offline';
+
+
+const presenceFilterStyle = document.createElement('style');
+presenceFilterStyle.textContent = `
+.profile-presence-toolbar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: min(100%, 430px);
+    margin: 12px auto 16px;
+    padding: 10px 13px;
+    border: 1px solid rgba(190, 25, 75, .13);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(35, 20, 35, .06);
+}
+.profile-presence-toolbar.active { display: flex; }
+.profile-presence-toolbar-label {
+    color: #5b3450;
+    font-size: 13px;
+    font-weight: 700;
+}
+.profile-presence-toolbar button {
+    flex: 1;
+    border: 0;
+    border-radius: 20px;
+    padding: 11px 14px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.profile-presence-toolbar .presence-filter-offline {
+    background: #D93045;
+}
+.profile-presence-toolbar .presence-filter-online {
+    background: #168447;
+}
+.profile-stack .profile-presence-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 30px;
+    padding: 9px 13px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 14px rgba(0,0,0,.20);
+    backdrop-filter: blur(8px);
+}
+.profile-stack .profile-presence-badge.online {
+    background: rgba(20, 130, 70, .92);
+}
+.profile-stack .profile-presence-badge.offline {
+    background: rgba(217, 48, 69, .94);
+}
+.profile-presence-badge-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+    background: #fff;
+}
+.profile-stack .profile-card-country {
+    flex-wrap: wrap;
+}
+.profile-card-meta-separator {
+    opacity: .8;
+}
+.profile-card-gender {
+    color: rgba(255,255,255,.96);
+    font-size: 13px;
+    font-weight: 700;
+}
+`;
+document.head.appendChild(presenceFilterStyle);
+
 
 const allianceProfileStackStyle = document.createElement('style');
 allianceProfileStackStyle.textContent = `
@@ -439,6 +525,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 startPresence();
 
 await loadProfiles();
+    await refreshProfileStatuses();
+    document.getElementById('showOfflineProfilesBtn')?.addEventListener('click', () => setPresenceFilter('offline'));
+    document.getElementById('showOnlineProfilesBtn')?.addEventListener('click', () => setPresenceFilter('online'));
+    window.setInterval(refreshProfileStatuses, 30000);
 
     document.getElementById('searchBtn')?.addEventListener('click', filterProfiles);
     document.getElementById('resetBtn')?.addEventListener('click', resetFilters);
@@ -450,72 +540,58 @@ await loadProfiles();
 });
 
 async function refreshProfileStatuses() {
+    if (!window.supabaseClient || !Array.isArray(allProfiles) || allProfiles.length === 0) return;
 
-    const statusElements =
-        document.querySelectorAll(
-            '.online-status-dot[data-profile-status-id]'
-        );
-
-    if (statusElements.length === 0) return;
-
-    const profileIds = [...statusElements].map(
-        element => element.dataset.profileStatusId
-    );
+    const profileIds = [...new Set(allProfiles.map(p => p.id).filter(Boolean))];
+    if (profileIds.length === 0) return;
 
     try {
-
         const { data, error } = await window.supabaseClient
             .from('profiles')
             .select('id, last_seen')
             .in('id', profileIds);
 
         if (error) {
-            console.error(
-                '❌ Erreur actualisation statuts :',
-                error
-            );
+            console.error('❌ Erreur actualisation statuts :', error);
             return;
         }
 
         const profilesById = {};
-
         (data || []).forEach(profile => {
             profilesById[profile.id] = profile;
+
+            const existing = allProfiles.find(p => String(p.id) === String(profile.id));
+            if (existing) existing.last_seen = profile.last_seen;
         });
 
-        statusElements.forEach(statusElement => {
+        const statusElements = document.querySelectorAll(
+            '.online-status-dot[data-profile-status-id], .profile-presence-badge[data-profile-status-id]'
+        );
 
-            const profile =
-                profilesById[
-                    statusElement.dataset.profileStatusId
-                ];
-
+        statusElements.forEach(element => {
+            const profile = profilesById[element.dataset.profileStatusId];
             if (!profile) return;
 
             const online = isProfileOnline(profile);
+            element.classList.toggle('online', online);
+            element.classList.toggle('offline', !online);
+            element.title = online ? 'En ligne' : 'Hors ligne';
 
-            statusElement.classList.toggle(
-                'online',
-                online
-            );
+            if (element.classList.contains('profile-presence-badge')) {
+                const label = element.querySelector('.profile-presence-label');
+                if (label) label.textContent = online ? 'En ligne' : 'Hors ligne';
 
-            statusElement.classList.toggle(
-                'offline',
-                !online
-            );
-
-            statusElement.title =
-                online
-                    ? 'En ligne'
-                    : 'Hors ligne';
+                element.setAttribute(
+                    'aria-label',
+                    online
+                        ? 'En ligne : afficher les profils déconnectés'
+                        : 'Hors ligne : afficher les profils connectés'
+                );
+            }
         });
 
     } catch (error) {
-
-        console.error(
-            '❌ Erreur refreshProfileStatuses :',
-            error
-        );
+        console.error('❌ Erreur refreshProfileStatuses :', error);
     }
 }
 
@@ -577,6 +653,16 @@ loadingContainer.style.display = 'none';
         showAlert('Erreur: ' + error.message, 'error');
         loadingContainer.style.display = 'none';
     }
+}
+
+function setPresenceFilter(mode) {
+    currentPresenceFilter = mode === 'online' ? 'online' : 'offline';
+
+    const filtered = allProfiles.filter(profile =>
+        isProfileOnline(profile) === (currentPresenceFilter === 'online')
+    );
+
+    displayProfiles(filtered);
 }
 
 function displayProfiles(profiles) {
@@ -716,9 +802,19 @@ function createProfileCard(profile, age) {
             >
             <div class="profile-card-photo-shade"></div>
 
+            <button
+                type="button"
+                class="profile-presence-badge ${isProfileOnline(profile) ? 'online' : 'offline'}"
+                data-profile-status-id="${String(profile.id)}"
+                aria-label="${isProfileOnline(profile) ? 'En ligne : afficher les profils déconnectés' : 'Hors ligne : afficher les profils connectés'}"
+                title="Cliquer pour filtrer les profils selon leur statut">
+                <span class="profile-presence-badge-dot"></span>
+                <span class="profile-presence-label">${isProfileOnline(profile) ? 'En ligne' : 'Hors ligne'}</span>
+            </button>
+
             <div class="profile-card-identity">
                 <div class="profile-card-name-line">
-                    <span class="online-status-dot ${isProfileOnline(profile) ? 'online' : 'offline'}"></span>
+                    <span class="online-status-dot ${isProfileOnline(profile) ? 'online' : 'offline'}" data-profile-status-id="${String(profile.id)}"></span>
                     <span class="profile-card-title"></span>
                     ${verifiedBadge}
                 </div>
@@ -726,6 +822,8 @@ function createProfileCard(profile, age) {
                 <div class="profile-card-country">
                     <span class="profile-card-flag"></span>
                     <span class="profile-card-country-name"></span>
+                    <span class="profile-card-meta-separator" aria-hidden="true">•</span>
+                    <span class="profile-card-gender"></span>
                 </div>
             </div>
         </div>
@@ -769,14 +867,40 @@ function createProfileCard(profile, age) {
         `${profile.first_name || 'Utilisateur'}, ${age} ans`;
 
     const country = card.querySelector('.profile-card-country');
+    const flag = card.querySelector('.profile-card-flag');
+    const countryName = card.querySelector('.profile-card-country-name');
+    const separator = card.querySelector('.profile-card-meta-separator');
+    const gender = card.querySelector('.profile-card-gender');
+
     if (profile.country) {
-        card.querySelector('.profile-card-flag').textContent =
-            getCountryFlag(profile.country);
-        card.querySelector('.profile-card-country-name').textContent =
-            profile.country;
+        flag.textContent = getCountryFlag(profile.country);
+        countryName.textContent = profile.country;
     } else {
+        flag.style.display = 'none';
+        countryName.style.display = 'none';
+    }
+
+    if (profile.gender === 'Homme' || profile.gender === 'Femme') {
+        gender.textContent = profile.gender;
+    } else {
+        gender.style.display = 'none';
+    }
+
+    if (!profile.country || !profile.gender) {
+        separator.style.display = 'none';
+    }
+    if (!profile.country && !profile.gender) {
         country.style.display = 'none';
     }
+
+    const presenceBadge = card.querySelector('.profile-presence-badge');
+    presenceBadge.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const profileIsOnline = presenceBadge.classList.contains('online');
+        setPresenceFilter(profileIsOnline ? 'offline' : 'online');
+    });
 
     card.querySelector('.btn-pass').addEventListener('click', () => {
         passProfile(profile.id);
@@ -1750,7 +1874,7 @@ function resetFilters() {
     });
 
     displayProfiles(allProfiles);
-    showAlert('✅ Filtres réinitialisés', 'success');
+    showAlert('Filtres réinitialisés', 'success');
 }
 
 // ===== AFFICHER "AUCUN RÉSULTAT" =====
@@ -1759,7 +1883,7 @@ function showNoResults() {
     const noResultsContainer = document.getElementById('noResultsContainer');
 
     profilesContainer.innerHTML = '';
-    noResultsContainer.style.display = 'block';
+    noResultsContainer.style.display = 'flex';
 }
 
 // ===== CALCULER L'ÂGE =====

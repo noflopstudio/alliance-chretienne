@@ -3507,6 +3507,34 @@ body.dark-mode .notification-unread-dot {
     }
 }
 
+
+/* Carte Aucun profil trouvé : disposition compacte */
+.no-results {
+    padding: 2rem 1.5rem !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.5rem;
+}
+
+.no-results h3 {
+    margin: 0 0 0.4rem !important;
+}
+
+.no-results p {
+    margin: 0 0 0.8rem !important;
+    max-width: 480px;
+}
+
+.no-results #resetBtnAlt {
+    margin: 0 auto !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
 </style>
 
 <style id="discover-shortcuts-style">
@@ -5660,6 +5688,27 @@ body.dark-mode #alliance-soulmate-message p {
 }
 </style>
 
+
+<style id="alliance-no-results-position-fix">
+/* Supprimer la hauteur réservée aux profils lorsque la liste est vide */
+#profilesContainer:empty {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Carte vide : reprendre immédiatement la place des profils */
+#noResultsContainer {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+}
+</style>
+
 </head>
 <body>
 
@@ -5859,7 +5908,7 @@ body.dark-mode #alliance-soulmate-message p {
     style="display:none;">
 
     <h3 data-i18n="search.no_results">
-        Aucun profil trouvé 😔
+        Aucun profil trouvé
     </h3>
     <p data-i18n="search.no_results_description">
         Essayez de modifier vos critères de recherche
