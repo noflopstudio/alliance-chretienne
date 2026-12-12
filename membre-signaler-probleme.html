@@ -1013,6 +1013,82 @@ body.dark-mode .profile-back-button:hover {
 }
 </style>
 
+
+<!-- POSITIONNEMENT IDENTIQUE AU BOUTON DE CERTIFICATION -->
+<style id="member-back-arrow-alignment">
+header.simple-header,
+header.page-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+    height: 68px !important;
+    min-height: 68px !important;
+    box-sizing: border-box !important;
+    padding: 0 18px 0 72px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+header.simple-header > .container,
+header.page-header > .header-inner {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+header.simple-header .profile-back-button,
+header.page-header .profile-back-button {
+    position: absolute !important;
+    left: 18px !important;
+    top: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    transform: translateY(-50%) !important;
+    z-index: 2 !important;
+}
+
+header.simple-header .profile-back-button:hover,
+header.page-header .profile-back-button:hover {
+    transform: translateY(-50%) translateX(-2px) !important;
+}
+
+header.simple-header .profile-back-button:active,
+header.page-header .profile-back-button:active {
+    transform: translateY(-50%) scale(.92) !important;
+}
+
+@media (max-width: 600px) {
+    header.simple-header,
+    header.page-header {
+        height: 62px !important;
+        min-height: 62px !important;
+        padding: 0 12px 0 56px !important;
+    }
+
+    header.simple-header .profile-back-button,
+    header.page-header .profile-back-button {
+        left: 12px !important;
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        font-size: 24px !important;
+    }
+}
+</style>
+
 </head>
 
 <body>

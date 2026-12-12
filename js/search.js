@@ -253,6 +253,18 @@ allianceProfileStackStyle.textContent = `
     border: 1px solid #DCE5F5;
 }
 
+.profile-stack .profile-card-actions .btn-message {
+    background: #FFFFFF;
+    color: #001E5B;
+    border: 1px solid #DCE5F5;
+}
+
+.profile-stack .profile-card-actions .btn-message:hover {
+    background: #F2F5FC;
+    color: #001E5B;
+    box-shadow: 0 11px 25px rgba(0, 0, 0, .12);
+}
+
 .profile-stack .profile-card-actions button:disabled {
     opacity: .55;
     cursor: not-allowed;
@@ -852,6 +864,13 @@ function createProfileCard(profile, age) {
                             fill="none" stroke="currentColor" stroke-width="1.9"/>
                 </svg>
             </button>
+            <button type="button" class="btn-message" aria-label="Envoyer un message" title="Envoyer un message">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"
+                          fill="none" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
         </div>
     `;
 
@@ -913,6 +932,23 @@ function createProfileCard(profile, age) {
     card.querySelector('.btn-view').addEventListener('click', () => {
         window.location.href =
             `membre-profil.html?id=${encodeURIComponent(profile.id)}`;
+    });
+
+    card.querySelector('.btn-message').addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (!currentUser || !currentUser.id) {
+            showAlert('Connectez-vous pour envoyer un message.', 'info');
+            return;
+        }
+
+        if (String(currentUser.id) === String(profile.id)) {
+            showAlert('Vous ne pouvez pas vous envoyer un message à vous-même.', 'info');
+            return;
+        }
+
+        startChat(profile.id, profile.first_name || 'Utilisateur');
     });
 
     return card;
