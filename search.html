@@ -328,8 +328,8 @@ body.dark-mode {
 
     top: 18px;
 
-    width: 46px;
-    height: 46px;
+    width: 36px;
+    height: 36px;
 
     display: flex;
     align-items: center;
@@ -337,7 +337,7 @@ body.dark-mode {
 
     border: 1px solid rgba(225, 230, 242,0.9);
 
-    border-radius: 14px;
+    border-radius: 12px;
 
     background: rgba(255,255,255,0.94);
 
@@ -387,8 +387,8 @@ body.dark-mode .dark-mode-toggle {
 
 .hamburger-icon {
 
-    width: 19px;
-    height: 16px;
+    width: 15px;
+    height: 12px;
 
     display: flex;
     flex-direction: column;
@@ -2988,13 +2988,13 @@ body.dark-mode .notification-unread-dot {
             14px;
 
         width:
-            44px;
+            36px;
 
         height:
-            44px;
+            36px;
 
         border-radius:
-            13px;
+            12px;
     }
 
     .mobile-menu-toggle {
@@ -5744,21 +5744,7 @@ body.dark-mode #alliance-soulmate-message p {
 
 </button>
 
-<button
-    type="button"
-    id="darkModeToggle"
-    class="dark-mode-toggle"
-    title="Changer le thème"
-    aria-label="Changer le thème">
-    <svg xmlns="http://www.w3.org/2000/svg"
-         viewBox="0 0 24 24" width="21" height="21"
-         fill="none" stroke="currentColor" stroke-width="1.8"
-         stroke-linecap="round" stroke-linejoin="round"
-         aria-hidden="true">
-        <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5
-                 8.5 8.5 0 1 0 20.5 15.5Z"/>
-    </svg>
-</button>
+
 
 
 
@@ -6043,83 +6029,6 @@ if (ads.length > 1) {
             }
         );
     }
-const darkModeToggle =
-    document.getElementById('darkModeToggle');
-function updateDarkModeIcon() {
-    if (!darkModeToggle) return;
-
-    const isDark =
-        document.body.classList.contains('dark-mode');
-
-    const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('width', '21');
-    svg.setAttribute('height', '21');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '1.8');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('stroke-linejoin', 'round');
-    svg.setAttribute('aria-hidden', 'true');
-
-    if (isDark) {
-        const circle = document.createElementNS(ns, 'circle');
-        circle.setAttribute('cx', '12');
-        circle.setAttribute('cy', '12');
-        circle.setAttribute('r', '4');
-        svg.appendChild(circle);
-
-        [
-            'M12 2v2', 'M12 20v2',
-            'm4.93 4.93 1.42 1.42',
-            'm17.65 17.65 1.42 1.42',
-            'M2 12h2', 'M20 12h2',
-            'm4.93 19.07 1.42-1.42',
-            'm17.65 6.35 1.42-1.42'
-        ].forEach(d => {
-            const line = document.createElementNS(ns, 'path');
-            line.setAttribute('d', d);
-            svg.appendChild(line);
-        });
-    } else {
-        const moon = document.createElementNS(ns, 'path');
-        moon.setAttribute(
-            'd',
-            'M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z'
-        );
-        svg.appendChild(moon);
-    }
-
-    darkModeToggle.replaceChildren(svg);
-}
-function loadDarkMode() {
-    const savedMode =
-        localStorage.getItem('darkMode');
-    if (savedMode === 'true') {
-        document.body.classList.add('dark-mode');
-    } else {
-        document.body.classList.remove('dark-mode');
-    }
-    updateDarkModeIcon();
-}
-if (darkModeToggle) {
-    darkModeToggle.addEventListener(
-        'click',
-        function () {
-            document.body.classList.toggle('dark-mode');
-            const isDark =
-                document.body.classList.contains('dark-mode');
-            localStorage.setItem(
-                'darkMode',
-                isDark ? 'true' : 'false'
-            );
-            updateDarkModeIcon();
-        }
-    );
-}
-loadDarkMode();
 let deferredInstallPrompt = null;
 const installBanner =
     document.getElementById('installBanner');
@@ -6820,5 +6729,33 @@ window.addEventListener(
 })();
 </script>
 
+<script src="js/admob.bundle.js"></script>
 </body>
 </html>
+
+
+<style id="alliance-profile-admob-final-adjustment">
+/* Ajustement fin : carte légèrement remontée et espace régulier avec AdMob */
+@media (max-width: 600px) and (orientation: portrait) {
+    #profilesContainer.profile-grid.profile-stack {
+        height: clamp(190px, calc(100dvh - 435px), 500px) !important;
+        margin: -10px auto 10px !important;
+    }
+
+    #profilesContainer .profile-card {
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: 0 !important;
+    }
+
+    #profilesContainer .profile-card-image {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+    }
+
+    .profile-stack .profile-card-actions {
+        flex: 0 0 74px !important;
+        min-height: 74px !important;
+    }
+}
+</style>
